@@ -23,6 +23,12 @@ export const env = Object.freeze({
     from: optional('MAIL_FROM'),
     fromName: process.env.MAIL_FROM_NAME || 'Back of House',
   },
+  google: {
+    placesApiKey: optional('GOOGLE_PLACES_API_KEY'),
+    // Place Details calls allowed per day, so a busy day can never run up a bill.
+    dailyLimit: Number(process.env.GOOGLE_PLACES_DAILY_LIMIT) || 300,
+  },
 });
 
 export const isMailEnabled = Boolean(env.mail.brevoApiKey && env.mail.from);
+export const isGoogleEnabled = Boolean(env.google.placesApiKey);

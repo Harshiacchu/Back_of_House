@@ -1,0 +1,30 @@
+.star-rating {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.star-rating--small {
+  font-size: 0.9rem;
+}
+
+.star-rating--medium {
+  font-size: 1.1rem;
+}
+
+.star-rating--large {
+  font-size: 1.5rem;
+}
+
+.star-rating__off {
+  color: var(--color-border);
+}
+
+.star-rating__on {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  color: var(--color-rating);
+}

@@ -27,13 +27,13 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-text-tertiary);
+  color: var(--color-text-tertiary-on-dark);
 }
 
 .report-hero__name {
   font-size: clamp(2.4rem, 6vw, 4rem);
   font-weight: 700;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.015em;
   line-height: 1.02;
   overflow-wrap: anywhere;
   text-wrap: balance;
@@ -41,7 +41,7 @@
 
 .report-hero__address {
   font-size: 1.1rem;
-  color: var(--color-text-tertiary);
+  color: var(--color-text-tertiary-on-dark);
 }
 
 .report-hero__verdict {
@@ -63,7 +63,7 @@
   font-size: 0.8rem;
   font-weight: 400;
   letter-spacing: 0;
-  color: var(--color-text-tertiary);
+  color: var(--color-text-tertiary-on-dark);
 }
 
 .report-hero__stats {
@@ -81,7 +81,7 @@
 
 .report-hero__stats dt {
   font-size: 0.85rem;
-  color: var(--color-text-tertiary);
+  color: var(--color-text-tertiary-on-dark);
 }
 
 .report-hero__stats dd {

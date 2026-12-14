@@ -13,8 +13,9 @@ const NONE = Promise.resolve({ suggestions: [] });
 const MIN_CHARS = 2;
 
 // Name search with live suggestions (ARIA combobox). Typing filters the results below; arrow
-// keys + Enter, or a click, jump straight to one kitchen's report.
-export default function SearchBox({ value, onChange }) {
+// keys + Enter, or a click, jump straight to one kitchen's report. Suggestions stay inside the
+// chosen neighborhood, like the results do.
+export default function SearchBox({ value, onChange, neighborhood = '' }) {
   const inputId = useId();
   const listId = useId();
   const navigate = useNavigate();
@@ -25,8 +26,8 @@ export default function SearchBox({ value, onChange }) {
   const typed = useDebouncedValue(value.trim(), 150);
   const wanted = open && typed.length >= MIN_CHARS;
   const loader = useCallback(
-    (signal) => (wanted ? suggestRestaurants(typed, signal) : NONE),
-    [wanted, typed],
+    (signal) => (wanted ? suggestRestaurants(typed, neighborhood, signal) : NONE),
+    [wanted, typed, neighborhood],
   );
   const { data } = useFetch(loader);
   const suggestions = wanted ? (data?.suggestions ?? []) : [];
@@ -62,7 +63,9 @@ export default function SearchBox({ value, onChange }) {
         role="combobox"
         className="search-box__input"
         value={value}
-        placeholder="Try “oyster”, “pizza”, “north end cafe”"
+        placeholder={
+          neighborhood ? `Search in ${neighborhood}` : 'Try “oyster”, “pizza”, “north end cafe”'
+        }
         autoComplete="off"
         aria-autocomplete="list"
         aria-expanded={expanded}
@@ -111,4 +114,5 @@ export default function SearchBox({ value, onChange }) {
 SearchBox.propTypes = {
   value: PropTypes.string.isRequired,
   onChange: PropTypes.func.isRequired,
+  neighborhood: PropTypes.string,
 };

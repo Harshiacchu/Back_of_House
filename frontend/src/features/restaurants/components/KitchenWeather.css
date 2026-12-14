@@ -29,7 +29,7 @@
 .kitchen-weather__title {
   font-size: clamp(1.9rem, 3.4vw, 2.6rem);
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.015em;
   line-height: 1.08;
   text-wrap: balance;
 }
@@ -66,11 +66,11 @@
 }
 
 .kitchen-weather__swatch--medium {
-  background: color-mix(in srgb, var(--color-accent) 40%, var(--color-surface));
+  background: color-mix(in srgb, var(--color-severity-medium) 55%, var(--color-surface));
 }
 
 .kitchen-weather__swatch--high {
-  background: var(--color-accent);
+  background: var(--color-severity-high);
 }
 
 .kitchen-weather__quarter {
@@ -109,7 +109,7 @@
 }
 
 .kitchen-weather__stat--medium {
-  color: var(--color-text);
+  color: var(--color-severity-medium);
 }
 
 .kitchen-weather__stats dd,
@@ -167,7 +167,7 @@
 .kitchen-weather__hotspot-count {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--color-accent);
+  color: var(--color-severity-high);
 }
 
 .kitchen-weather__hotspot[aria-pressed='true'] .kitchen-weather__hotspot-count {

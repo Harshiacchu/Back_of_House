@@ -27,7 +27,7 @@ h3 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
   line-height: 1.08;
 }
 
@@ -114,10 +114,11 @@ code {
   background: var(--color-accent-hover);
 }
 
+/* The link blue keeps 4.5:1 on both white and the light grey page background. */
 .btn--secondary {
-  border-color: var(--color-accent);
+  border-color: var(--color-link);
   background: transparent;
-  color: var(--color-accent);
+  color: var(--color-link);
 }
 
 .btn--secondary:hover {

@@ -5,6 +5,7 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import LoginPage from './features/auth/pages/LoginPage.jsx';
 import RegisterPage from './features/auth/pages/RegisterPage.jsx';
 import VerifyPage from './features/auth/pages/VerifyPage.jsx';
+import InsightsPage from './features/insights/pages/InsightsPage.jsx';
 import IntroPage from './features/intro/pages/IntroPage.jsx';
 import PollDetailPage from './features/polls/pages/PollDetailPage.jsx';
 import PollsPage from './features/polls/pages/PollsPage.jsx';
@@ -26,6 +27,7 @@ export default function App() {
         {/* Harshitha: Kitchen Reports (public) */}
         <Route path="restaurants" element={<RestaurantsPage />} />
         <Route path="restaurants/:id" element={<RestaurantDetailPage />} />
+        <Route path="insights" element={<InsightsPage />} />
 
         {/* Private: logged-in users only */}
         <Route element={<ProtectedRoute />}>

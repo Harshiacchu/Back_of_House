@@ -14,7 +14,7 @@ const TREND_TEXT = {
 };
 
 // The top of a kitchen report: the verdict at a glance, styled like the share card.
-export default function ReportHero({ restaurant, inspections, actions }) {
+export default function ReportHero({ restaurant, inspections, google, actions }) {
   const summary = restaurant.summary ?? {};
   const score = summary.severityScore ?? 0;
   const serious = seriousInPastYear(inspections);
@@ -24,6 +24,12 @@ export default function ReportHero({ restaurant, inspections, actions }) {
     ['Serious violations, past year', String(serious)],
     ['Trend', TREND_TEXT[summary.trajectory] ?? 'Not enough history'],
   ];
+  if (google?.rating != null) {
+    stats.push([
+      'Diners on Google',
+      `${google.rating.toFixed(1)} ★ (${google.ratingCount.toLocaleString()})`,
+    ]);
+  }
 
   return (
     <header className="report-hero">
@@ -71,5 +77,6 @@ ReportHero.propTypes = {
     }),
   }).isRequired,
   inspections: PropTypes.arrayOf(inspectionShape).isRequired,
+  google: PropTypes.shape({ rating: PropTypes.number, ratingCount: PropTypes.number }),
   actions: PropTypes.node,
 };

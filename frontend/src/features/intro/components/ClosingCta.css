@@ -18,7 +18,7 @@
 .closing__title {
   font-size: clamp(3rem, 8vw, 5.5rem);
   font-weight: 700;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.015em;
   line-height: 1;
 }
 

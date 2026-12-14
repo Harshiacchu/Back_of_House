@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import RatingInput from './RatingInput.jsx';
 import ErrorMessage from '../../../components/ErrorMessage.jsx';
@@ -25,7 +25,15 @@ export default function VisitForm({ visit, initialRestaurant, onSubmit, onCancel
   const [form, setForm] = useState(() => initialState(visit, initialRestaurant));
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
+  const formRef = useRef(null);
   const set = (field) => (value) => setForm((f) => ({ ...f, [field]: value }));
+
+  // Bring the form into view and put the cursor in it, so opening it is never silent.
+  useEffect(() => {
+    const form = formRef.current;
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    form.querySelector('input, textarea')?.focus({ preventScroll: true });
+  }, []);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -50,7 +58,7 @@ export default function VisitForm({ visit, initialRestaurant, onSubmit, onCancel
   }
 
   return (
-    <form className="visit-form" onSubmit={handleSubmit}>
+    <form ref={formRef} className="visit-form" onSubmit={handleSubmit}>
       <h2 className="visit-form__title">{visit ? 'Edit visit' : 'Log a visit'}</h2>
       {error && <ErrorMessage message={error} />}
 

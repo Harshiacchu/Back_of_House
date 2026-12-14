@@ -1,0 +1,39 @@
+.key-findings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.key-findings__item {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-4);
+  border-top: 4px solid var(--color-trend-steady);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.key-findings__item--good {
+  border-top-color: var(--color-severity-low);
+}
+
+.key-findings__item--warning {
+  border-top-color: var(--color-severity-high);
+}
+
+.key-findings__title {
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.key-findings__item p {
+  color: var(--color-text-secondary);
+}
+
+.key-findings__item a {
+  font-weight: 500;
+}

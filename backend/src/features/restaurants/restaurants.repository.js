@@ -1,6 +1,7 @@
 import { ObjectId } from 'mongodb';
 
 import { SORTS, afterCursor, encodeCursor, nameFilter } from './search.js';
+import { isGoogleEnabled } from '../../config/env.js';
 import { getDb } from '../../db/connection.js';
 import { COLLECTIONS } from '../../db/collections.js';
 
@@ -60,10 +61,12 @@ export async function search({ q, neighborhood, trajectory, sort: sortKey, curso
   return { items, total, nextCursor };
 }
 
-// Autocomplete: a handful of names for what has been typed so far.
-export function suggest(q, limit) {
+// Autocomplete: a handful of names for what has been typed so far, inside the chosen
+// neighborhood when there is one.
+export function suggest(q, limit, neighborhood = '') {
   const filter = nameFilter(q);
   if (!filter.searchTokens) return Promise.resolve([]);
+  if (neighborhood) filter.neighborhood = neighborhood;
   return restaurants()
     .find(filter, { projection: { name: 1, neighborhood: 1, 'summary.severityScore': 1 } })
     .sort({ name: 1, _id: 1 })
@@ -94,7 +97,8 @@ export async function findReport(id) {
     .find({ restaurantId: id }, { projection: { restaurantId: 0, licenseNo: 0 } })
     .sort({ date: -1 })
     .toArray();
-  return { restaurant, inspections: history };
+  // googleReviews tells the page whether to ask for Google ratings at all.
+  return { restaurant, inspections: history, googleReviews: isGoogleEnabled };
 }
 
 export function exists(id) {

@@ -5,6 +5,7 @@ import './NavBar.css';
 
 const LINKS = [
   { to: '/restaurants', label: 'Kitchen Reports' },
+  { to: '/insights', label: 'Insights' },
   { to: '/visits', label: 'Visit Log' },
   { to: '/polls', label: 'Group Picks' },
   { to: '/spots', label: 'My Spots' },

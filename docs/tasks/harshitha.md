@@ -38,6 +38,15 @@ Re-run with `npm run seed`, or `npm run seed -- --refresh` to download fresh dat
 
 _(Write here when you need something changed in Ayush's files. He makes the change.)_
 
+- **Final iteration (usability fixes), please add to the README and DESIGN.md:**
+  - README features: the new **Insights** page (`/insights`, “Boston at a glance”) and the
+    **What diners say** section on each kitchen report (Google rating, price and reviews).
+  - README setup: the optional `GOOGLE_PLACES_API_KEY` (Places API (New)) and
+    `GOOGLE_PLACES_DAILY_LIMIT` in `backend/.env`; without a key the Google section is hidden.
+  - DESIGN.md typography: headings are now **Fraunces** (serif) over **Inter** body text, and
+    `--color-text-tertiary` is `#707075` (4.5:1 on the light greys) with
+    `--color-text-tertiary-on-dark` `#a1a1a6` for dark panels.
+
 - README: in the License section, add “Photos, data and fonts are under their own licenses: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).”
 - Deployment (A-7): Harshitha is deploying to Render herself, so A-7 comes off your list.
 - **Mockups for my screens (A-8 follow-up), done with your OK:** `visits.png` predated Visit Log

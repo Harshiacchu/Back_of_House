@@ -70,8 +70,9 @@ export default function KitchenWeather({ neighborhood, onPickNeighborhood }) {
           How clean was each part of Boston?
         </h2>
         <p className="kitchen-weather__lead">
-          Each dot is a few city blocks. Bigger dots had more kitchens inspected that quarter. Press
-          play to see how the city changed since 2023.
+          Each dot is a few city blocks. Bigger dots had more kitchens inspected that quarter, and
+          redder dots had more problems. For the worst areas, read “Most concerns this quarter”
+          under the timeline. Press play to see how the city changed since 2023.
         </p>
         <ul className="kitchen-weather__legend" aria-label="What the dot colors mean">
           <li>

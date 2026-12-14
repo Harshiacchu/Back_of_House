@@ -20,6 +20,7 @@ import TasteMap from '../components/TasteMap.jsx';
 import VisitForm from '../components/VisitForm.jsx';
 import VisitItem from '../components/VisitItem.jsx';
 import VisitItemSkeleton from '../components/VisitItemSkeleton.jsx';
+import VisitInsights from '../components/VisitInsights.jsx';
 import VisitStats from '../components/VisitStats.jsx';
 import { QUADRANTS, quadrantOf } from '../tasteQuadrants.js';
 import './VisitLogPage.css';
@@ -133,10 +134,9 @@ export default function VisitLogPage() {
         }
       />
 
-      {editing !== null && (
+      {editing === 'new' && (
         <VisitForm
-          key={editing === 'new' ? 'new' : editing._id}
-          visit={editing === 'new' ? undefined : editing}
+          key="new"
           initialRestaurant={fromReport ?? undefined}
           onSubmit={handleSubmit}
           onCancel={closeForm}
@@ -163,6 +163,7 @@ export default function VisitLogPage() {
       {visits.length > 0 && (
         <div className="visit-log__overview">
           <VisitStats visits={visits} />
+          <VisitInsights visits={visits} />
           <TasteMap
             visits={visits}
             quadrant={quadrant}
@@ -188,12 +189,22 @@ export default function VisitLogPage() {
           <ul className="visit-log__list">
             {group.visits.map((visit) => (
               <li key={visit._id} id={`visit-${visit._id}`}>
-                <VisitItem
-                  visit={visit}
-                  highlighted={visit._id === selectedId}
-                  onEdit={() => setEditing(visit)}
-                  onDelete={() => handleDelete(visit._id)}
-                />
+                {/* Edit happens in place, where the user clicked, not at the top of the page. */}
+                {editing?._id === visit._id ? (
+                  <VisitForm
+                    key={visit._id}
+                    visit={visit}
+                    onSubmit={handleSubmit}
+                    onCancel={closeForm}
+                  />
+                ) : (
+                  <VisitItem
+                    visit={visit}
+                    highlighted={visit._id === selectedId}
+                    onEdit={() => setEditing(visit)}
+                    onDelete={() => handleDelete(visit._id)}
+                  />
+                )}
               </li>
             ))}
           </ul>

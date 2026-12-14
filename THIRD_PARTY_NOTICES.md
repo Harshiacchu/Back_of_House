@@ -28,5 +28,11 @@ Resized and converted to WebP. Adapted images keep their original license.
 
 ## Fonts and marks
 
-- **Inter**, loaded from Google Fonts, is licensed under the
-  [SIL Open Font License 1.1](https://openfontlicense.org/). Apple devices use the system font.
+- **Fraunces** (headings) and **Inter** (body text), loaded from Google Fonts, are licensed
+  under the [SIL Open Font License 1.1](https://openfontlicense.org/).
+
+## Google ratings and reviews
+
+When the server has a Places API key, each kitchen report shows the restaurant's Google rating
+and recent reviews from Google Maps (Places API (New)). They are shown with Google's attribution
+and each author's name, and are fetched fresh on every view; only the Google place ID is stored.

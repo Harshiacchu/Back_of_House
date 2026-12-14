@@ -14,6 +14,12 @@
   cursor: pointer;
 }
 
+.card-guide__title {
+  display: inline;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
 .card-guide__summary::-webkit-details-marker {
   display: none;
 }

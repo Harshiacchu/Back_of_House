@@ -12,8 +12,9 @@ import {
 import './WeatherMap.css';
 
 const COLUMNS = 26;
-// Same mixes as the legend swatches in KitchenWeather.css.
-const SOFT_BLUE = 0.4;
+// Same mixes as the legend swatches in KitchenWeather.css. Concerns use the severity colours
+// from the report cards, so a darker, warmer dot always means more problems.
+const SOFT_AMBER = 0.55;
 const CALM_GREY = 0.6;
 const token = (name) =>
   getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
@@ -53,8 +54,8 @@ export default function WeatherMap({ data, cells, label, selected, onPick }) {
       colors: {
         empty: token('color-border'),
         low: mixColors(token('color-text-tertiary'), token('color-surface'), CALM_GREY),
-        medium: mixColors(token('color-accent'), token('color-surface'), SOFT_BLUE),
-        high: token('color-accent'),
+        medium: mixColors(token('color-severity-medium'), token('color-surface'), SOFT_AMBER),
+        high: token('color-severity-high'),
         selected: token('color-text'),
       },
     });

@@ -16,7 +16,18 @@ const withKitchenThatDay = [
       localField: 'restaurantId',
       foreignField: '_id',
       as: 'restaurant',
-      pipeline: [{ $project: { name: 1, neighborhood: 1 } }],
+      // The current summary lets the Visit Log flag places that have slipped since.
+      pipeline: [
+        {
+          $project: {
+            name: 1,
+            neighborhood: 1,
+            'summary.severityScore': 1,
+            'summary.trajectory': 1,
+            'summary.lastInspectionDate': 1,
+          },
+        },
+      ],
     },
   },
   {

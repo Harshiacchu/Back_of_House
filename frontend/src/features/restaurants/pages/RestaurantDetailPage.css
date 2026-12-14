@@ -33,9 +33,13 @@
 .restaurant-detail__section-head h2 {
   font-size: clamp(1.6rem, 3vw, 2rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
 }
 
 .restaurant-detail__section-head p {
   color: var(--color-text-secondary);
+}
+
+.report-guide {
+  margin: 0;
 }

@@ -1,16 +1,18 @@
 import { useCallback, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
-import { getRestaurant } from '../../../api/restaurants.js';
+import { getGoogleSummary, getRestaurant } from '../../../api/restaurants.js';
 import ErrorMessage from '../../../components/ErrorMessage.jsx';
 import ShareButton from '../../../components/ShareButton.jsx';
 import { useDocumentTitle } from '../../../hooks/useDocumentTitle.js';
 import { useFetch } from '../../../hooks/useFetch.js';
 import { drawKitchenCard } from '../../../utils/shareCards.js';
 import { toFileSlug } from '../../../utils/shareImage.js';
+import GoogleReviews from '../components/GoogleReviews.jsx';
 import InspectionDetail from '../components/InspectionDetail.jsx';
 import InspectionTimeline from '../components/InspectionTimeline.jsx';
 import ProblemAreas from '../components/ProblemAreas.jsx';
+import ReportGuide from '../components/ReportGuide.jsx';
 import ReportHero from '../components/ReportHero.jsx';
 import ReportSkeleton from '../components/ReportSkeleton.jsx';
 import './RestaurantDetailPage.css';
@@ -21,6 +23,13 @@ export default function RestaurantDetailPage() {
   const loader = useCallback((signal) => getRestaurant(id, signal), [id]);
   const { data, error, loading, reload } = useFetch(loader);
   const [pickedId, setPickedId] = useState(null);
+  // Google ratings load alongside the report, only when the server has a Places key.
+  const wantsGoogle = Boolean(data?.googleReviews);
+  const googleLoader = useCallback(
+    (signal) => (wantsGoogle ? getGoogleSummary(id, signal) : Promise.resolve(null)),
+    [id, wantsGoogle],
+  );
+  const google = useFetch(googleLoader);
   useDocumentTitle(data?.restaurant.name ?? 'Kitchen Report');
 
   if (error) return <ErrorMessage message={error.message} onRetry={reload} />;
@@ -47,6 +56,7 @@ export default function RestaurantDetailPage() {
       <ReportHero
         restaurant={restaurant}
         inspections={inspections}
+        google={google.data?.status === 'ok' ? google.data.place : null}
         actions={
           <>
             <Link to={visitLink} className="btn btn--primary">
@@ -65,6 +75,8 @@ export default function RestaurantDetailPage() {
         }
       />
 
+      <ReportGuide />
+
       {selected && (
         <section className="restaurant-detail__section" aria-labelledby="timeline-title">
           <div className="restaurant-detail__section-head">
@@ -78,6 +90,14 @@ export default function RestaurantDetailPage() {
           />
           <InspectionDetail key={selected._id} inspection={selected} />
         </section>
+      )}
+
+      {wantsGoogle && (
+        <GoogleReviews
+          restaurant={restaurant}
+          google={google.data}
+          loading={google.loading || !google.data}
+        />
       )}
 
       <section className="restaurant-detail__section" aria-labelledby="areas-title">

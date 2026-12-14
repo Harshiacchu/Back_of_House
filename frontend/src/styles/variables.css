@@ -1,5 +1,5 @@
 /* Design tokens. Quiet, product-page aesthetic: neutral greys, one blue for action,
-   system type. Components use these tokens, never raw colours. */
+   Fraunces headings over Inter text. Components use these tokens, never raw colours. */
 :root {
   /* Surfaces */
   --color-bg: #ffffff;
@@ -11,7 +11,10 @@
   /* Text */
   --color-text: #1d1d1f;
   --color-text-secondary: #6e6e73;
-  --color-text-tertiary: #86868b;
+  /* Tertiary text: #707075 is the lightest grey that keeps 4.5:1 on the light greys; dark
+     panels use their own lighter step so it stays readable there too. */
+  --color-text-tertiary: #707075;
+  --color-text-tertiary-on-dark: #a1a1a6;
   --color-text-inverse: #f5f5f7;
   --color-on-dark: #ffffff;
   --color-on-dark-secondary: rgb(255 255 255 / 80%);
@@ -59,12 +62,10 @@
   --color-trend-steady: #6e6e73;
   --color-trend-slipping: #c4001a;
 
-  /* Type */
-  --font-sans:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  --font-display:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial,
-    sans-serif;
+  /* Type: a warm editorial serif for headings (a menu-card feel) paired with a clean,
+     highly legible sans for body text, numbers and controls. */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   /* Space */

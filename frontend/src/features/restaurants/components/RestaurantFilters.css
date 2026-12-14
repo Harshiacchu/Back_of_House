@@ -20,7 +20,28 @@
 }
 
 .restaurant-filters__hood {
-  flex: 0 1 240px;
+  flex: 0 1 260px;
+}
+
+.restaurant-filters__trend {
+  flex: 1 1 auto;
+}
+
+.restaurant-filters__hint {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+/* Labels line up across the top, so the hint under the chips can't push them out of line. */
+.restaurant-filters__row--main {
+  align-items: flex-start;
+}
+
+/* Sort and page size matter less, so they sit quieter, under a hairline. */
+.restaurant-filters__row--quiet {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-hairline);
 }
 
 .restaurant-filters__sort {
@@ -127,6 +148,42 @@
   background: var(--color-surface);
   color: var(--color-text);
   box-shadow: var(--shadow);
+}
+
+/* Trend chips carry the same arrows and colours as the trend badges on every card. */
+.restaurant-filters__trend .restaurant-filters__chip {
+  min-height: 48px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.restaurant-filters__arrow {
+  margin-right: 6px;
+  font-weight: 700;
+}
+
+.restaurant-filters__chip--improving .restaurant-filters__arrow {
+  color: var(--color-trend-improving);
+}
+
+.restaurant-filters__chip--slipping .restaurant-filters__arrow {
+  color: var(--color-trend-slipping);
+}
+
+.restaurant-filters__chip--improving[aria-pressed='true'] {
+  background: var(--color-severity-low-tint);
+  color: var(--color-trend-improving);
+  box-shadow: inset 0 0 0 2px var(--color-trend-improving);
+}
+
+.restaurant-filters__chip--slipping[aria-pressed='true'] {
+  background: var(--color-severity-high-tint);
+  color: var(--color-trend-slipping);
+  box-shadow: inset 0 0 0 2px var(--color-trend-slipping);
+}
+
+.restaurant-filters__chip--steady[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--color-trend-steady);
 }
 
 @media (max-width: 640px) {

@@ -85,14 +85,23 @@ export default function RestaurantsPage() {
   const total = data?.total ?? pages.knownTotal;
   const from = pages.pageIndex * filters.size + 1;
 
+  const showResults = () =>
+    resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
   function pickNeighborhood(name) {
     updateParams({ neighborhood: name === filters.neighborhood ? '' : name });
-    resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showResults();
+  }
+
+  // Any filter change, or Enter in the search box, brings the results into view.
+  function changeFilters(patch) {
+    updateParams(patch);
+    showResults();
   }
 
   function goTo(move) {
     move();
-    resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showResults();
   }
 
   return (
@@ -102,17 +111,19 @@ export default function RestaurantsPage() {
         lead="Every Boston restaurant inspection, decoded. Search for a place, then open its full report."
       />
 
+      <CardGuide />
+
       <KitchenWeather neighborhood={filters.neighborhood} onPickNeighborhood={pickNeighborhood} />
 
+      {/* The results follow the filters directly, so typing a search shows them right away. */}
       <RestaurantFilters
         query={query}
         onQueryChange={setQuery}
         {...filters}
         neighborhoods={hoods?.neighborhoods ?? []}
-        onChange={updateParams}
+        onChange={changeFilters}
+        onSubmit={showResults}
       />
-
-      <CardGuide />
 
       <div ref={resultsRef} className="restaurants-page__results">
         {error && <ErrorMessage message={error.message} onRetry={reload} />}

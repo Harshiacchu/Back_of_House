@@ -1,6 +1,8 @@
 import { Router } from 'express';
 
+import { googleSummary } from './google.js';
 import { getHeatmap } from './heatmap.js';
+import { getInsights } from './insights.js';
 import { findReport, listNeighborhoods, search, suggest } from './restaurants.repository.js';
 import { TRAJECTORIES } from './scoring/trajectory.js';
 import { SORTS } from './search.js';
@@ -38,16 +40,23 @@ router.get('/', async (req, res) => {
   );
 });
 
-// GET /api/restaurants/suggest?q=  (autocomplete)
+// GET /api/restaurants/suggest?q=&neighborhood=  (autocomplete)
 router.get('/suggest', async (req, res) => {
   cacheFor(res, 300);
-  res.json({ suggestions: await suggest(asText(req.query.q, 80), SUGGESTIONS) });
+  const neighborhood = asText(req.query.neighborhood, 60);
+  res.json({ suggestions: await suggest(asText(req.query.q, 80), SUGGESTIONS, neighborhood) });
 });
 
 // GET /api/restaurants/heatmap  (Kitchen Weather map data, built once per process)
 router.get('/heatmap', async (_req, res) => {
   cacheFor(res, 3600);
   res.json(await getHeatmap());
+});
+
+// GET /api/restaurants/insights  (Boston at a glance, built once per process)
+router.get('/insights', async (_req, res) => {
+  cacheFor(res, 3600);
+  res.json(await getInsights());
 });
 
 // GET /api/restaurants/neighborhoods
@@ -62,6 +71,14 @@ router.get('/:id', async (req, res) => {
   if (!report) throw notFound('Restaurant');
   cacheFor(res, 300);
   res.json(report);
+});
+
+// GET /api/restaurants/:id/google  (Google rating and reviews; never cached, per Google's terms)
+router.get('/:id/google', async (req, res) => {
+  const summary = await googleSummary(toObjectId(req.params.id, 'Restaurant'));
+  if (!summary) throw notFound('Restaurant');
+  res.set('Cache-Control', 'no-store');
+  res.json(summary);
 });
 
 export default router;

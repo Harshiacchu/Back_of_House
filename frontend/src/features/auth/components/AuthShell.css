@@ -18,7 +18,7 @@
   max-width: 11em;
   font-size: clamp(2rem, 3.6vw, 3.2rem);
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.015em;
   line-height: 1.02;
 }
 
@@ -43,7 +43,7 @@
 .auth-shell__title {
   font-size: clamp(2rem, 3.2vw, 2.6rem);
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.015em;
 }
 
 .auth-shell__subtitle {
@@ -58,6 +58,12 @@
   font-size: 0.95rem;
   color: var(--color-text-secondary);
   text-align: center;
+}
+
+/* Links inside a sentence are underlined, so they never rely on colour alone. */
+.auth-shell__footer a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 @media (width <= 860px) {

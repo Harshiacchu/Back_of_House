@@ -15,7 +15,7 @@
 .page-header__title {
   font-size: clamp(2.5rem, 6vw, 3.5rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
 }
 
 .page-header__lead {
