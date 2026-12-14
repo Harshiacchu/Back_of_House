@@ -9,11 +9,20 @@ export default function VoteButton({ restaurantName, isMyVote, disabled, onVote 
       type="button"
       className={`btn vote-button ${isMyVote ? 'vote-button--chosen' : 'btn--secondary'}`}
       aria-pressed={isMyVote}
-      aria-label={isMyVote ? `Your vote: ${restaurantName}` : `Vote for ${restaurantName}`}
       disabled={disabled || isMyVote}
       onClick={onVote}
     >
-      {isMyVote ? '✓ Your pick' : 'Vote for this'}
+      {/* The restaurant name is read out but not shown, so the visible label stays short. */}
+      {isMyVote ? (
+        <>
+          <span aria-hidden="true">✓</span> Your pick
+          <span className="visually-hidden">: {restaurantName}</span>
+        </>
+      ) : (
+        <>
+          Vote for this<span className="visually-hidden">: {restaurantName}</span>
+        </>
+      )}
     </button>
   );
 }
