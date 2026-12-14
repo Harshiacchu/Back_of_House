@@ -17,13 +17,13 @@ in the navbar. Your pages are empty shells. See `docs/PROJECT_PLAN.md` §1a for 
 | A-4 | `PollDetailPage`: voting + side-by-side comparison (severity, trajectory, last inspection) via `findSummariesByIds` | 5 h  | ✅     |
 | A-5 | My Spots CRUD API (lists with items + notes)                                                                        | 3 h  | ✅     |
 | A-6 | `SpotsPage` + `SpotListForm` + `SpotListCard`                                                                       | 4 h  | ✅     |
-| A-7 | Deploy to Render (`render.yaml`), production env vars, run seed on prod DB                                          | 2 h  | 🟡     |
+| A-7 | Deploy to Render (`render.yaml`), production env vars, run seed on prod DB                                          | 2 h  | ✅     |
 | A-8 | Mockups for every screen in `docs/mockups/`; finish `docs/DESIGN.md`                                                | 3 h  | ✅     |
 
 ## Shared final tasks (my half)
 
 - [x] F-A4 Remove unused code/stubs in my areas; `npm run check` clean
-- [ ] F-A1 README: screenshot, live link, video link
+- [x] F-A1 README: screenshot, live link, video link
 - [ ] F-A2 Edit the narrated video (both of us present)
 - [ ] F-A3 Record my part of the video
 - [ ] F-A5 Peer review
@@ -36,7 +36,7 @@ in the navbar. Your pages are empty shells. See `docs/PROJECT_PLAN.md` §1a for 
 | F-2 | Keyboard focus: delete confirm, form open/close, status announcements; heading order      | ✅     |
 | F-3 | Red (danger) delete confirm in polls and spots (needs `.btn--danger`, see requests)       | ✅     |
 | F-4 | Vote button accessible name matches its visible text (axe `label-content-name-mismatch`)  | ✅     |
-| F-5 | `render.yaml`; deploy to Render; seed the production database                             | 🟡     |
+| F-5 | `render.yaml`; deploy to Render; seed the production database                             | ✅     |
 | F-6 | `docs/DESIGN.md`: visual system, accessibility audit, usability study protocol and report | 🟡     |
 | F-7 | Run 3 usability sessions (Ayush) and fill in the report                                   | ⬜     |
 | F-8 | README: screenshot, live link, video link, design/accessibility/usability section         | 🟡     |
