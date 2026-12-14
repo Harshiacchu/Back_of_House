@@ -5,6 +5,7 @@ import VoteButton from './VoteButton.jsx';
 import SeverityBadge from '../../../components/SeverityBadge.jsx';
 import TrajectoryBadge from '../../../components/TrajectoryBadge.jsx';
 import { formatDate } from '../../../utils/format.js';
+import { timeAgo } from '../../../utils/inspections.js';
 import { candidateShape } from '../pollShapes.js';
 import './ComparisonColumn.css';
 
@@ -66,7 +67,10 @@ export default function ComparisonColumn({
         <div>
           <dt>Last inspection</dt>
           <dd>
-            {formatDate(summary.lastInspectionDate)}
+            {timeAgo(summary.lastInspectionDate)}
+            <span className="comparison-column__result">
+              {formatDate(summary.lastInspectionDate)}
+            </span>
             {summary.lastResult && (
               <span className="comparison-column__result">{summary.lastResult}</span>
             )}

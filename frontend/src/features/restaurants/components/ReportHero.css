@@ -91,6 +91,15 @@
   letter-spacing: -0.02em;
 }
 
+.report-hero__date {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--color-text-secondary);
+}
+
 .report-hero__actions {
   display: flex;
   flex-wrap: wrap;

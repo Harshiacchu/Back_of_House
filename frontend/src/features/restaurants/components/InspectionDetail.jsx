@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { formatDate } from '../../../utils/format.js';
+import { timeAgo } from '../../../utils/inspections.js';
 import { inspectionShape } from '../../../utils/propShapes.js';
 import ScoreTile from './ScoreTile.jsx';
 import ViolationList from './ViolationList.jsx';
@@ -24,7 +25,10 @@ export default function InspectionDetail({ inspection }) {
       <header className="inspection-detail__header">
         <ScoreTile score={inspection.severityScore} size="small" />
         <div>
-          <h3 className="inspection-detail__date">{formatDate(inspection.date)}</h3>
+          <h3 className="inspection-detail__date">
+            {timeAgo(inspection.date)}
+            <span className="inspection-detail__when">{formatDate(inspection.date)}</span>
+          </h3>
           <p className="inspection-detail__result">
             {inspection.result || 'Inspected'} · {count} issue{count === 1 ? '' : 's'} found
             {serious > 0 && `, ${serious} serious`}

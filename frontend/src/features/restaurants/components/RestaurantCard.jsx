@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
 import TrajectoryBadge from '../../../components/TrajectoryBadge.jsx';
-import { formatDate } from '../../../utils/format.js';
+import { timeAgo } from '../../../utils/inspections.js';
 import { restaurantSummaryShape } from '../../../utils/propShapes.js';
 import InspectionStrip from './InspectionStrip.jsx';
 import ScoreTile from './ScoreTile.jsx';
@@ -25,7 +25,7 @@ export default function RestaurantCard({ restaurant }) {
       <span className="restaurant-card__footer">
         {summary.trajectory && <TrajectoryBadge trajectory={summary.trajectory} />}
         <span className="restaurant-card__date">
-          {[`Inspected ${formatDate(summary.lastInspectionDate)}`, summary.lastResult]
+          {[`Inspected ${timeAgo(summary.lastInspectionDate)}`, summary.lastResult]
             .filter(Boolean)
             .join(' · ')}
         </span>
