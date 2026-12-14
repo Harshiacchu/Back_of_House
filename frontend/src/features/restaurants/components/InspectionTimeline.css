@@ -7,6 +7,7 @@
   align-items: stretch;
   gap: 6px;
   min-width: min-content;
+  padding-top: 18px;
 }
 
 .inspection-timeline__slot {
@@ -43,10 +44,32 @@
   background: var(--color-severity-high);
 }
 
+.inspection-timeline__bar--failed {
+  position: relative;
+}
+
+.inspection-timeline__bar--failed::before {
+  content: '✕';
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-text);
+  transform: translateX(-50%);
+}
+
 .inspection-timeline__bar[aria-pressed='true'] {
   box-shadow:
     0 0 0 3px var(--color-surface),
     0 0 0 5px var(--color-text);
+}
+
+.inspection-timeline__key {
+  margin-top: var(--space-2);
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
 }
 
 .inspection-timeline__year {
