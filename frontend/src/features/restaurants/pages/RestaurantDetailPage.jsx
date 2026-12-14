@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { getRestaurant } from '../../../api/restaurants.js';
 import ErrorMessage from '../../../components/ErrorMessage.jsx';
+import CopyLinkButton from '../../../components/CopyLinkButton.jsx';
 import ShareButton from '../../../components/ShareButton.jsx';
 import { useDocumentTitle } from '../../../hooks/useDocumentTitle.js';
 import { useFetch } from '../../../hooks/useFetch.js';
@@ -59,8 +60,10 @@ export default function RestaurantDetailPage() {
                 blob: await drawKitchenCard(data),
                 fileName: `${toFileSlug(restaurant.name)}-kitchen-report.png`,
                 title: `${restaurant.name}: kitchen report`,
+                url: window.location.href,
               })}
             />
+            <CopyLinkButton className="btn restaurant-detail__share" />
           </>
         }
       />
