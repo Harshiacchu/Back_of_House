@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { createPoll, deletePoll, listPolls, updatePoll } from '../../../api/polls.js';
@@ -38,6 +38,24 @@ export default function PollsPage() {
   // null = closed, 'new' = creating, otherwise the poll being edited
   const [editing, setEditing] = useState(null);
   const [actionError, setActionError] = useState(null);
+  // Read out by screen readers after a save or delete.
+  const [status, setStatus] = useState('');
+  const newButtonRef = useRef(null);
+  // The button that opened the form; focus goes back there when it closes.
+  const openerRef = useRef(null);
+
+  useEffect(() => {
+    if (editing !== null || !openerRef.current) return;
+    const opener = openerRef.current.isConnected ? openerRef.current : newButtonRef.current;
+    opener?.focus();
+    openerRef.current = null;
+  }, [editing]);
+
+  function openForm(target, event) {
+    openerRef.current = event.currentTarget;
+    setStatus('');
+    setEditing(target);
+  }
 
   async function handleSubmit(body) {
     if (editing === 'new') {
@@ -47,6 +65,7 @@ export default function PollsPage() {
       return;
     }
     await updatePoll(editing._id, body);
+    setStatus('Poll saved.');
     setEditing(null);
     reload();
   }
@@ -55,6 +74,8 @@ export default function PollsPage() {
     setActionError(null);
     try {
       await deletePoll(id);
+      setStatus('Poll deleted.');
+      newButtonRef.current?.focus();
       reload();
     } catch (err) {
       setActionError(err.message);
@@ -70,7 +91,12 @@ export default function PollsPage() {
         lead="Where are we eating? Put a few places to a vote and compare their kitchens side by side."
         actions={
           editing === null && (
-            <button type="button" className="btn btn--primary" onClick={() => setEditing('new')}>
+            <button
+              ref={newButtonRef}
+              type="button"
+              className="btn btn--primary"
+              onClick={(e) => openForm('new', e)}
+            >
               + New poll
             </button>
           )
@@ -88,6 +114,9 @@ export default function PollsPage() {
         />
       )}
 
+      <p className="visually-hidden" role="status">
+        {status}
+      </p>
       {actionError && <ErrorMessage message={actionError} />}
       {error && <ErrorMessage message={error.message} onRetry={reload} />}
       {!error && loading && !data && <LoadingState label="Loading your polls…" />}
@@ -105,7 +134,7 @@ export default function PollsPage() {
             <li key={poll._id}>
               <PollCard
                 poll={poll}
-                onEdit={() => setEditing(poll)}
+                onEdit={(e) => openForm(poll, e)}
                 onDelete={() => handleDelete(poll._id)}
               />
             </li>

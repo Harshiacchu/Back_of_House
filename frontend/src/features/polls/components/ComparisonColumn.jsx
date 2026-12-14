@@ -34,9 +34,9 @@ export default function ComparisonColumn({
           )}
         </ul>
         <span className="comparison-column__hood">{restaurant.neighborhood || 'Boston'}</span>
-        <h3 className="comparison-column__name">
+        <h2 className="comparison-column__name">
           <Link to={`/restaurants/${restaurant._id}`}>{restaurant.name}</Link>
-        </h3>
+        </h2>
         {restaurant.address && (
           <span className="comparison-column__address">{restaurant.address}</span>
         )}
