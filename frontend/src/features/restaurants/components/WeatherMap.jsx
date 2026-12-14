@@ -6,6 +6,7 @@ import {
   drawDots,
   mixColors,
   neighborhoodLabels,
+  percent,
   projectPoints,
   quarterSquares,
 } from '../kitchenWeather.js';
@@ -13,7 +14,7 @@ import './WeatherMap.css';
 
 const COLUMNS = 26;
 // Same mixes as the legend swatches in KitchenWeather.css.
-const SOFT_BLUE = 0.4;
+const SOFT_RED = 0.4;
 const CALM_GREY = 0.6;
 const token = (name) =>
   getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
@@ -53,8 +54,8 @@ export default function WeatherMap({ data, cells, label, selected, onPick }) {
       colors: {
         empty: token('color-border'),
         low: mixColors(token('color-text-tertiary'), token('color-surface'), CALM_GREY),
-        medium: mixColors(token('color-accent'), token('color-surface'), SOFT_BLUE),
-        high: token('color-accent'),
+        medium: mixColors(token('color-severity-high'), token('color-surface'), SOFT_RED),
+        high: token('color-severity-high'),
         selected: token('color-text'),
       },
     });
@@ -106,7 +107,8 @@ export default function WeatherMap({ data, cells, label, selected, onPick }) {
           <strong>{hover.square.hood}</strong>
           {hover.stat ? (
             <span>
-              {hover.stat.n} inspected · {hover.stat.concerns} with concerns
+              {hover.stat.concerns} of {hover.stat.n} inspected had concerns (
+              {percent(hover.stat.concerns, hover.stat.n)})
               {hover.stat.serious > 0 && ` · ${hover.stat.serious} serious`}
             </span>
           ) : (
