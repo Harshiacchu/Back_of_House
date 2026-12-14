@@ -6,7 +6,7 @@ import ErrorMessage from '../../../components/ErrorMessage.jsx';
 import Skeleton from '../../../components/Skeleton.jsx';
 import { useFetch } from '../../../hooks/useFetch.js';
 import { useInView } from '../../../hooks/useInView.js';
-import { summarizeQuarter } from '../kitchenWeather.js';
+import { percent, summarizeQuarter } from '../kitchenWeather.js';
 import QuarterScrubber from './QuarterScrubber.jsx';
 import WeatherMap from './WeatherMap.jsx';
 import './KitchenWeather.css';
@@ -45,7 +45,7 @@ export default function KitchenWeather({ neighborhood, onPickNeighborhood }) {
   const quarter = quarters[index];
   const mapLabel = quarter
     ? `Dot map of Boston for ${quarter.title}: ${quarter.inspected} kitchens inspected, ` +
-      `${quarter.concerns} with real concerns. Most concerns: ${quarter.hotspots.map(([n]) => n).join(', ')}.`
+      `${quarter.concerns} with real concerns. Most concerns: ${quarter.hotspots.map((h) => h.name).join(', ')}.`
     : '';
 
   return (
@@ -70,8 +70,9 @@ export default function KitchenWeather({ neighborhood, onPickNeighborhood }) {
           How clean was each part of Boston?
         </h2>
         <p className="kitchen-weather__lead">
-          Each dot is a few city blocks. Bigger dots had more kitchens inspected that quarter. Press
-          play to see how the city changed since 2023.
+          Each dot is a few city blocks. Size only shows how many kitchens were inspected there; the
+          color shows what share of them had concerns. Press play to see how the city changed since
+          2023.
         </p>
         <ul className="kitchen-weather__legend" aria-label="What the dot colors mean">
           <li>
@@ -102,11 +103,19 @@ export default function KitchenWeather({ neighborhood, onPickNeighborhood }) {
                 <dt>Concerns</dt>
                 <dd className="kitchen-weather__stat--medium">
                   {quarter.concerns.toLocaleString()}
+                  <span className="kitchen-weather__rate">
+                    {percent(quarter.concerns, quarter.inspected)} of inspected
+                  </span>
                 </dd>
               </div>
               <div>
                 <dt>Serious</dt>
-                <dd className="kitchen-weather__stat--high">{quarter.serious.toLocaleString()}</dd>
+                <dd className="kitchen-weather__stat--high">
+                  {quarter.serious.toLocaleString()}
+                  <span className="kitchen-weather__rate">
+                    {percent(quarter.serious, quarter.inspected)} of inspected
+                  </span>
+                </dd>
               </div>
             </dl>
 
@@ -124,7 +133,7 @@ export default function KitchenWeather({ neighborhood, onPickNeighborhood }) {
             <div className="kitchen-weather__hotspots">
               <span className="kitchen-weather__hotspots-title">Most concerns this quarter</span>
               <ul>
-                {quarter.hotspots.map(([name, count]) => (
+                {quarter.hotspots.map(({ name, concerns, n }) => (
                   <li key={name}>
                     <button
                       type="button"
@@ -133,7 +142,9 @@ export default function KitchenWeather({ neighborhood, onPickNeighborhood }) {
                       onClick={() => onPickNeighborhood(name)}
                     >
                       <span>{name}</span>
-                      <span className="kitchen-weather__hotspot-count">{count}</span>
+                      <span className="kitchen-weather__hotspot-count">
+                        {concerns} of {n} ({percent(concerns, n)})
+                      </span>
                     </button>
                   </li>
                 ))}
