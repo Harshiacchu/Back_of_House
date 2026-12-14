@@ -12,9 +12,23 @@ import LoadingState from '../../../components/LoadingState.jsx';
 import PageHeader from '../../../components/PageHeader.jsx';
 import { useDocumentTitle } from '../../../hooks/useDocumentTitle.js';
 import { useFetch } from '../../../hooks/useFetch.js';
+import HowItWorks from '../../polls/components/HowItWorks.jsx';
 import SpotListCard from '../components/SpotListCard.jsx';
 import SpotListForm from '../components/SpotListForm.jsx';
 import './SpotsPage.css';
+
+const STEPS = [
+  { title: 'Make a list.', text: 'Name it, like “Date night” or “Want to try”.' },
+  {
+    title: 'Add restaurants.',
+    text: 'Search and add up to 50, each with a note of your own.',
+  },
+  {
+    title: 'Check back.',
+    text: 'Each place shows today’s kitchen score and trend, so you’ll see if a favourite starts slipping.',
+  },
+];
+const NOTE = 'Your lists are private. Only you can see them.';
 
 export default function SpotsPage() {
   useDocumentTitle('My Spots');
@@ -55,6 +69,8 @@ export default function SpotsPage() {
           )
         }
       />
+
+      <HowItWorks steps={STEPS} note={NOTE} />
 
       {editing !== null && (
         <SpotListForm

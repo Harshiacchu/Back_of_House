@@ -8,9 +8,28 @@ import LoadingState from '../../../components/LoadingState.jsx';
 import PageHeader from '../../../components/PageHeader.jsx';
 import { useDocumentTitle } from '../../../hooks/useDocumentTitle.js';
 import { useFetch } from '../../../hooks/useFetch.js';
+import HowItWorks from '../components/HowItWorks.jsx';
 import PollCard from '../components/PollCard.jsx';
 import PollForm from '../components/PollForm.jsx';
 import './PollsPage.css';
+
+const STEPS = [
+  { title: 'Start a poll.', text: 'Give it a title and pick 2 to 5 restaurants.' },
+  {
+    title: 'Share the link.',
+    text: 'Open the poll and tap Share link to copy it. Send it to your group.',
+  },
+  {
+    title: 'Everyone votes.',
+    text: 'Friends sign in, land on the poll and pick one place. They can change their vote anytime.',
+  },
+  {
+    title: 'Pick the winner.',
+    text: 'Kitchens sit side by side, with the most votes and the cleanest kitchen tagged.',
+  },
+];
+const NOTE =
+  'Polls you started and polls you voted in show up here. Only the person who started a poll can edit or delete it, and removing a restaurant also removes its votes.';
 
 export default function PollsPage() {
   useDocumentTitle('Group Picks');
@@ -57,6 +76,8 @@ export default function PollsPage() {
           )
         }
       />
+
+      <HowItWorks steps={STEPS} note={NOTE} />
 
       {editing !== null && (
         <PollForm
