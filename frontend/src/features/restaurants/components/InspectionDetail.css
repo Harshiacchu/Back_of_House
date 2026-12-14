@@ -27,6 +27,14 @@
   color: var(--color-text-secondary);
 }
 
+.inspection-detail__note {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-alt);
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
 .inspection-detail__more {
   justify-self: start;
 }

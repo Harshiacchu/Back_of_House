@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { formatDate } from '../../../utils/format.js';
 import { timeAgo } from '../../../utils/inspections.js';
 import { inspectionShape } from '../../../utils/propShapes.js';
+import { severityLevel } from '../../../utils/severity.js';
 import ScoreTile from './ScoreTile.jsx';
 import ViolationList from './ViolationList.jsx';
 import './InspectionDetail.css';
@@ -19,6 +20,8 @@ export default function InspectionDetail({ inspection }) {
   const count = sorted.length;
   const shown = showAll ? sorted : sorted.slice(0, FIRST);
   const serious = sorted.filter((v) => v.level === 'Serious').length;
+  const minorFail =
+    inspection.result?.startsWith('Fail') && severityLevel(inspection.severityScore) === 'low';
 
   return (
     <article className="inspection-detail" aria-live="polite">
@@ -35,6 +38,12 @@ export default function InspectionDetail({ inspection }) {
           </p>
         </div>
       </header>
+      {minorFail && (
+        <p className="inspection-detail__note">
+          Failed even though the problems were minor: the city fails a kitchen for any violation
+          that was not fixed during the visit.
+        </p>
+      )}
       <ViolationList violations={shown} />
       {count > FIRST && (
         <button
