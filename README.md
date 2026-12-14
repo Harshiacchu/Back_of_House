@@ -56,6 +56,14 @@ npm run build   # builds frontend/dist
 npm start       # Express serves the API and the React build on PORT
 ```
 
+### Deploying (Render)
+
+The live demo runs on Render as one web service: Express serves the API and the React build.
+[`render.yaml`](render.yaml) records its setup, so it can be recreated with **New → Blueprint**:
+pick this repo, then fill in `MONGODB_URI`, `APP_URL` (the Render URL) and, for real emails,
+`BREVO_API_KEY` and `MAIL_FROM`. `SESSION_SECRET` is generated for you. Run `npm run seed` once
+against the production database.
+
 ### Scripts (run from the repo root)
 
 | Command          | What it does                                |
@@ -70,10 +78,36 @@ npm start       # Express serves the API and the React build on PORT
 
 ## How to use
 
-1. Open **Kitchen Reports** and search by name, neighborhood or trajectory.
-2. Open a restaurant to read its decoded violations, severity score and trajectory.
-3. Create an account to keep a private **Visit Log** and **My Spots** lists.
-4. Start a **Group Picks** poll, share the link, and let friends vote once each.
+1. **Kitchen Reports**: search by name, or filter by neighborhood or trajectory. Open a
+   restaurant to read its decoded violations, its severity score (0 = clean, 100 = serious
+   problems) and whether it is Improving, Steady or Slipping.
+2. **Sign up** with your email; we send a six-digit code to confirm it.
+3. **Visit Log**: log a meal with a rating and notes. Each visit records what the kitchen's last
+   inspection looked like on that day.
+4. **Group Picks**: start a poll with 2 to 5 restaurants, press **Share link** and send it to
+   friends. Everyone signs in and votes once (and can change their vote). The kitchens sit side by
+   side so the group can compare them.
+5. **My Spots**: keep your own lists, like "Date night", with a note on each place and today's
+   kitchen score next to it.
+
+Group Picks and My Spots each open with a short **How it works** panel. The whole app works with
+the keyboard alone: Tab through it, use Enter or Space on buttons, and use **Skip to content** to
+jump past the menu.
+
+## Design, accessibility and usability
+
+The final iteration focused on design, accessibility and usability. Details are in
+[docs/DESIGN.md](docs/DESIGN.md).
+
+- **Design** ([§5](docs/DESIGN.md#5-visual-design-system)): the main answer sits top-left on
+  every page, spacing follows one scale, blue is for approve, white/grey for cancel, red for
+  delete, and severity colours only carry meaning. Fraunces headings are paired with Inter text.
+- **Accessibility** ([§6](docs/DESIGN.md#6-accessibility)): checked with axe-core on every route,
+  signed in and out. Semantic HTML, one `h1` per page, labelled inputs, focus moved into forms
+  and confirms, and live announcements after saves and deletes.
+- **Usability** ([§7](docs/DESIGN.md#7-usability-study)): six think-aloud sessions (three per
+  author) on six tasks, with completion, time, ease ratings, severity-rated findings and the
+  changes we made.
 
 ## Project structure
 
