@@ -26,7 +26,7 @@
 }
 
 .poll-form__count {
-  color: var(--color-text-tertiary);
+  color: var(--color-text-secondary);
   font-variant-numeric: tabular-nums;
 }
 

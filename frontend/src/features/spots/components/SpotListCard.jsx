@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 import SpotItem from './SpotItem.jsx';
 import { formatDate } from '../../../utils/format.js';
@@ -9,6 +9,21 @@ import './SpotListCard.css';
 // One saved list with its restaurants, and Edit / Delete for the list.
 export default function SpotListCard({ list, onEdit, onDelete }) {
   const [confirming, setConfirming] = useState(false);
+  const promptId = useId();
+  const confirmRef = useRef(null);
+  const deleteRef = useRef(null);
+  const toggled = useRef(false);
+
+  // Keep keyboard focus on the swapped-in buttons instead of dropping it to the page.
+  useEffect(() => {
+    if (!toggled.current) return;
+    (confirming ? confirmRef : deleteRef).current?.focus();
+  }, [confirming]);
+
+  function toggleConfirm(next) {
+    toggled.current = true;
+    setConfirming(next);
+  }
   const count = list.items.length;
 
   return (
@@ -25,14 +40,20 @@ export default function SpotListCard({ list, onEdit, onDelete }) {
         <div className="spot-list-card__actions">
           {confirming ? (
             <>
-              <span>Delete this list?</span>
-              <button type="button" className="btn btn--small btn--primary" onClick={onDelete}>
+              <span id={promptId}>Delete this list?</span>
+              <button
+                ref={confirmRef}
+                type="button"
+                className="btn btn--small btn--danger"
+                aria-describedby={promptId}
+                onClick={onDelete}
+              >
                 Yes, delete
               </button>
               <button
                 type="button"
                 className="btn btn--small btn--ghost"
-                onClick={() => setConfirming(false)}
+                onClick={() => toggleConfirm(false)}
               >
                 Keep
               </button>
@@ -43,9 +64,10 @@ export default function SpotListCard({ list, onEdit, onDelete }) {
                 Edit
               </button>
               <button
+                ref={deleteRef}
                 type="button"
                 className="btn btn--small btn--ghost"
-                onClick={() => setConfirming(true)}
+                onClick={() => toggleConfirm(true)}
               >
                 Delete
               </button>
