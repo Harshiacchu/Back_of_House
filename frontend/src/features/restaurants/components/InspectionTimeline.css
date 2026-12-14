@@ -7,7 +7,7 @@
   align-items: stretch;
   gap: 6px;
   min-width: min-content;
-  padding-top: 18px;
+  padding-top: 22px;
 }
 
 .inspection-timeline__slot {
@@ -51,7 +51,7 @@
 .inspection-timeline__bar--failed::before {
   content: '✕';
   position: absolute;
-  bottom: calc(100% + 2px);
+  bottom: calc(100% + 8px);
   left: 50%;
   font-size: 0.7rem;
   font-weight: 700;
