@@ -12,7 +12,7 @@ import './ComparisonColumn.css';
 // One restaurant in the side-by-side comparison: its kitchen, its votes, and a vote button.
 export default function ComparisonColumn({
   candidate,
-  totalVotes,
+  voterCount,
   isMyVote,
   isCleanest,
   isLeading,
@@ -21,7 +21,8 @@ export default function ComparisonColumn({
 }) {
   const { restaurant, voteCount, voterNames } = candidate;
   const { summary = {} } = restaurant;
-  const share = totalVotes > 0 ? Math.round((voteCount / totalVotes) * 100) : 0;
+  // Voters can pick several places, so this is the share of the group that picked this one.
+  const share = voterCount > 0 ? Math.round((voteCount / voterCount) * 100) : 0;
 
   return (
     <article className={`comparison-column${isMyVote ? ' comparison-column--mine' : ''}`}>
@@ -87,7 +88,7 @@ export default function ComparisonColumn({
           min={0}
           max={100}
           value={share}
-          aria-label={`${share}% of votes`}
+          aria-label={`Picked by ${share}% of voters`}
         />
         <p className="comparison-column__voters">
           {voterNames.length > 0 ? voterNames.join(', ') : 'No votes yet'}
@@ -106,7 +107,7 @@ export default function ComparisonColumn({
 
 ComparisonColumn.propTypes = {
   candidate: candidateShape.isRequired,
-  totalVotes: PropTypes.number.isRequired,
+  voterCount: PropTypes.number.isRequired,
   isMyVote: PropTypes.bool.isRequired,
   isCleanest: PropTypes.bool.isRequired,
   isLeading: PropTypes.bool.isRequired,

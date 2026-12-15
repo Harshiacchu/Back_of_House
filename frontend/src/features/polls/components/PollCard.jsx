@@ -6,8 +6,6 @@ import { formatDate } from '../../../utils/format.js';
 import { pollShape } from '../pollShapes.js';
 import './PollCard.css';
 
-const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
-
 // One poll in the list. Only the creator sees Edit and Delete.
 export default function PollCard({ poll, onEdit, onDelete }) {
   const [confirming, setConfirming] = useState(false);
@@ -44,7 +42,9 @@ export default function PollCard({ poll, onEdit, onDelete }) {
         ))}
       </ul>
 
-      <p className="poll-card__votes">{plural(poll.totalVotes, 'vote')} so far</p>
+      <p className="poll-card__votes">
+        {poll.voterCount} {poll.voterCount === 1 ? 'person has' : 'people have'} voted so far
+      </p>
 
       <footer className="poll-card__actions">
         {confirming ? (

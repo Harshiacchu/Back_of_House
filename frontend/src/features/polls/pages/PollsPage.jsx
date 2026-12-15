@@ -21,7 +21,7 @@ const STEPS = [
   },
   {
     title: 'Everyone votes.',
-    text: 'Friends sign in, land on the poll and pick one place. They can change their vote anytime.',
+    text: 'Friends sign in, land on the poll and vote for every place they’d be happy with. Tapping a pick again takes it back.',
   },
   {
     title: 'Pick the winner.',

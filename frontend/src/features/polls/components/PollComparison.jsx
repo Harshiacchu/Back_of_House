@@ -5,7 +5,7 @@ import { candidateShape } from '../pollShapes.js';
 import './PollComparison.css';
 
 // Every candidate side by side, flagging the cleanest kitchen and the current leader.
-export default function PollComparison({ candidates, totalVotes, myVote, voting, onVote }) {
+export default function PollComparison({ candidates, voterCount, myVotes, voting, onVote }) {
   const scores = candidates
     .map((c) => c.restaurant.summary?.severityScore)
     .filter((score) => score != null);
@@ -18,8 +18,8 @@ export default function PollComparison({ candidates, totalVotes, myVote, voting,
         <li key={candidate.restaurant._id}>
           <ComparisonColumn
             candidate={candidate}
-            totalVotes={totalVotes}
-            isMyVote={candidate.restaurant._id === myVote}
+            voterCount={voterCount}
+            isMyVote={myVotes.includes(candidate.restaurant._id)}
             isCleanest={
               cleanest !== null && candidate.restaurant.summary?.severityScore === cleanest
             }
@@ -35,8 +35,8 @@ export default function PollComparison({ candidates, totalVotes, myVote, voting,
 
 PollComparison.propTypes = {
   candidates: PropTypes.arrayOf(candidateShape).isRequired,
-  totalVotes: PropTypes.number.isRequired,
-  myVote: PropTypes.string,
+  voterCount: PropTypes.number.isRequired,
+  myVotes: PropTypes.arrayOf(PropTypes.string).isRequired,
   voting: PropTypes.bool.isRequired,
   onVote: PropTypes.func.isRequired,
 };

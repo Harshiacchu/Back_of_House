@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
-import { castVote, getPoll } from '../../../api/polls.js';
+import { getPoll, toggleVote } from '../../../api/polls.js';
 import ErrorMessage from '../../../components/ErrorMessage.jsx';
 import LoadingState from '../../../components/LoadingState.jsx';
 import PageHeader from '../../../components/PageHeader.jsx';
@@ -27,7 +27,7 @@ export default function PollDetailPage() {
     setVoting(true);
     setVoteError(null);
     try {
-      setAfterVote(await castVote(id, restaurantId));
+      setAfterVote(await toggleVote(id, restaurantId));
     } catch (err) {
       setVoteError(err.message);
     } finally {
@@ -39,11 +39,13 @@ export default function PollDetailPage() {
   if (loading && !detail) return <LoadingState label="Loading poll…" />;
   if (!detail) return null;
 
-  const { poll, candidates, myVote } = detail;
+  const { poll, candidates, myVotes } = detail;
   const asker = poll.isCreator ? 'You' : poll.creatorName;
-  const lead = myVote
-    ? 'Your vote is in. You can switch it any time before the group decides.'
-    : 'Compare the kitchens, then pick where you’d like to eat.';
+  const voted = `${poll.voterCount} ${poll.voterCount === 1 ? 'person' : 'people'} voted`;
+  const lead =
+    myVotes.length > 0
+      ? 'Your votes are in. Pick every place you’d be happy with; tap a pick again to take it back.'
+      : 'Compare the kitchens, then vote for every place you’d be happy to eat at.';
 
   return (
     <section className="poll-detail">
@@ -52,7 +54,7 @@ export default function PollDetailPage() {
       </Link>
 
       <PageHeader
-        eyebrow={`${asker} asked · ${poll.totalVotes} ${poll.totalVotes === 1 ? 'vote' : 'votes'}`}
+        eyebrow={`${asker} asked · ${voted}`}
         title={poll.title}
         lead={lead}
         actions={<ShareLinkButton />}
@@ -61,8 +63,8 @@ export default function PollDetailPage() {
       {voteError && <ErrorMessage message={voteError} />}
       <PollComparison
         candidates={candidates}
-        totalVotes={poll.totalVotes}
-        myVote={myVote}
+        voterCount={poll.voterCount}
+        myVotes={myVotes}
         voting={voting}
         onVote={handleVote}
       />
