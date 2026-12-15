@@ -18,3 +18,5 @@ export const forbidden = (message = 'You do not have access to this') =>
   new HttpError(403, message);
 export const notFound = (what = 'Resource') => new HttpError(404, `${what} not found`);
 export const conflict = (message) => new HttpError(409, message);
+export const tooManyRequests = (what = 'requests', retryAfter = 60) =>
+  new HttpError(429, `Too many ${what}. Try again in ${retryAfter} seconds.`);

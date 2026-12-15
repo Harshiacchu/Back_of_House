@@ -9,6 +9,7 @@ import {
   remove,
   update,
 } from './visits.repository.js';
+import { decodeCursor } from './visits.cursor.js';
 import { parseVisitInput } from './visits.validation.js';
 import { notFound } from '../../lib/errors.js';
 import { toObjectId } from '../../lib/validation.js';
@@ -17,6 +18,8 @@ import { exists as restaurantExists } from '../restaurants/restaurants.repositor
 // Every route runs behind requireAuth; every query is scoped to the signed-in user.
 const router = Router();
 const userIdOf = (req) => new ObjectId(req.user.id);
+const DEFAULT_LIMIT = 200;
+const MAX_LIMIT = 500;
 
 async function parseWithRestaurant(body) {
   const input = parseVisitInput(body);
@@ -25,8 +28,14 @@ async function parseWithRestaurant(body) {
   return { ...input, restaurantId };
 }
 
+// GET /api/visits?limit=&cursor=  -> { items, nextCursor }  (newest first, one page)
 router.get('/', async (req, res) => {
-  res.json({ items: await listForUser(userIdOf(req)) });
+  const n = Number.parseInt(req.query.limit, 10);
+  const limit = Number.isInteger(n) && n > 0 ? Math.min(n, MAX_LIMIT) : DEFAULT_LIMIT;
+  const cursor = typeof req.query.cursor === 'string' ? req.query.cursor.slice(0, 200) : '';
+  const after = decodeCursor(cursor, (id) => toObjectId(id, 'Visit'));
+  res.set('Cache-Control', 'private, no-cache');
+  res.json(await listForUser(userIdOf(req), { limit, after }));
 });
 
 // GET /api/visits/recap?year=2026 -> { year, meals, neighborhoods, cleanShare, ... }

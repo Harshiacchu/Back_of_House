@@ -1,5 +1,6 @@
 import { env, isMailEnabled } from '../config/env.js';
 import { HttpError } from './errors.js';
+import { logger } from './logger.js';
 
 const BREVO_URL = 'https://api.brevo.com/v3/smtp/email';
 
@@ -26,10 +27,13 @@ export async function sendMail({ to, subject, text, html }) {
       textContent: text,
       htmlContent: html,
     }),
+    // A slow mail provider must not hold the sign-up request open indefinitely.
+    signal: AbortSignal.timeout(10_000),
   });
 
   if (!response.ok) {
-    console.error('Email send failed:', response.status, await response.text().catch(() => ''));
+    const detail = await response.text().catch(() => '');
+    logger.error('email send failed', { status: response.status, detail });
     throw new HttpError(502, 'We couldn’t send the email. Try again in a minute.');
   }
 }

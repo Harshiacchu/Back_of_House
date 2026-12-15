@@ -1,8 +1,13 @@
 import { getDb } from '../../db/connection.js';
 import { COLLECTIONS } from '../../db/collections.js';
+import { encodeCursor } from './visits.cursor.js';
 
 export const visitsIndexes = {
-  [COLLECTIONS.visits]: [{ key: { userId: 1, visitDate: -1 } }, { key: { restaurantId: 1 } }],
+  [COLLECTIONS.visits]: [
+    // Serves the Visit Log's newest-first pages: equality on userId, then the sort keys.
+    { key: { userId: 1, visitDate: -1, _id: -1 } },
+    { key: { restaurantId: 1 } },
+  ],
 };
 
 const visits = () => getDb().collection(COLLECTIONS.visits);
@@ -57,14 +62,29 @@ const withKitchenThatDay = [
   { $project: { userId: 0, restaurantId: 0 } },
 ];
 
-export function listForUser(userId) {
-  return visits()
+// Cursor = the last visit of the previous page (its date and id), so a page never skips or
+// repeats a visit even when visits are added in between. Returns one page plus the next cursor.
+export async function listForUser(userId, { limit, after = null }) {
+  const match = { userId };
+  if (after) {
+    match.$or = [
+      { visitDate: { $lt: after.visitDate } },
+      { visitDate: after.visitDate, _id: { $lt: after.id } },
+    ];
+  }
+  const rows = await visits()
     .aggregate([
-      { $match: { userId } },
-      { $sort: { visitDate: -1, createdAt: -1 } },
+      { $match: match },
+      { $sort: { visitDate: -1, _id: -1 } },
+      { $limit: limit + 1 },
       ...withKitchenThatDay,
     ])
     .toArray();
+  const items = rows.slice(0, limit);
+  const last = items.at(-1);
+  const nextCursor =
+    rows.length > limit && last ? encodeCursor(new Date(last.visitDate), last._id) : null;
+  return { items, nextCursor };
 }
 
 export async function findForUser(id, userId) {
