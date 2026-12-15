@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import {
@@ -29,6 +29,8 @@ import { QUADRANTS, quadrantOf } from '../tasteQuadrants.js';
 import './VisitLogPage.css';
 
 const SKELETONS = 3;
+// Visit cards render a page at a time, so a long log stays quick to scroll.
+const PAGE_SIZE = 20;
 const monthFormat = new Intl.DateTimeFormat('en-US', {
   month: 'long',
   year: 'numeric',
@@ -36,6 +38,15 @@ const monthFormat = new Intl.DateTimeFormat('en-US', {
 });
 
 // Visits arrive newest first; keep that order and start a new group at each month.
+// The server's list with optimistic saves merged in (newest first) and deletes taken out.
+function applyOptimistic(items, { saved, removed }) {
+  const merged = items.map((v) => saved[v._id] ?? v);
+  const added = Object.values(saved).filter((v) => !items.some((item) => item._id === v._id));
+  return [...added, ...merged]
+    .filter((v) => !removed.includes(v._id))
+    .sort((a, b) => b.visitDate.localeCompare(a.visitDate));
+}
+
 function groupByMonth(visits) {
   const groups = [];
   for (const visit of visits) {
@@ -70,7 +81,11 @@ export default function VisitLogPage() {
     : null;
 
   const { data, error, loading, reload } = useFetch(listVisits);
-  const visits = data?.items ?? [];
+  // Optimistic changes: a saved or deleted visit shows at once, before the reload lands. They
+  // belong to one response, so a fresh response from the server replaces them.
+  const [optimistic, setOptimistic] = useState({ data: null, saved: {}, removed: [] });
+  const pending = optimistic.data === data ? optimistic : { saved: {}, removed: [] };
+  const visits = applyOptimistic(data?.items ?? [], pending);
   const passport = passportFrom(visits);
   const stampedHoods = passport.stamps.map((stamp) => stamp.neighborhood);
   // null = closed, 'new' = creating, otherwise the visit being edited
@@ -78,8 +93,23 @@ export default function VisitLogPage() {
   const [actionError, setActionError] = useState(null);
   const [quadrant, setQuadrant] = useState('all');
   const [selectedId, setSelectedId] = useState(null);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  // When the form closes, put keyboard focus back on what opened it: the visit's own Edit
+  // button, or "+ Log a visit".
+  const newButtonRef = useRef(null);
+  const returnFocusTo = useRef(null);
+  useEffect(() => {
+    if (editing !== null || !returnFocusTo.current) return;
+    const target = returnFocusTo.current;
+    returnFocusTo.current = null;
+    const editButton =
+      target !== 'new' && document.querySelector(`#visit-${target} [data-edit-visit]`);
+    (editButton || newButtonRef.current)?.focus();
+  }, [editing]);
 
   function closeForm() {
+    returnFocusTo.current = editing === 'new' ? 'new' : editing?._id;
     setEditing(null);
     if (fromReport) setParams({}, { replace: true });
   }
@@ -95,16 +125,20 @@ export default function VisitLogPage() {
     const after = passportFrom([saved, ...visits.filter((v) => v._id !== saved._id)]);
     const gained = newlyEarned(before, after);
     if (gained.stamps.length || gained.stickers.length) setEarned(gained);
+    setOptimistic({ ...pending, data, saved: { ...pending.saved, [saved._id]: saved } });
     closeForm();
     reload();
   }
 
+  // The visit disappears straight away; if the server refuses, it comes back with the error.
   async function handleDelete(id) {
     setActionError(null);
+    setOptimistic({ ...pending, data, removed: [...pending.removed, id] });
     try {
       await deleteVisit(id);
       reload();
     } catch (err) {
+      setOptimistic({ ...pending, data, removed: pending.removed.filter((r) => r !== id) });
       setActionError(err.message);
     }
   }
@@ -113,6 +147,9 @@ export default function VisitLogPage() {
   function handleSelect(visit) {
     setSelectedId(visit._id);
     setQuadrant(quadrantOf(visit));
+    // Make sure the picked visit's card is rendered, even if it sits past the first page.
+    const inQuadrant = visits.filter((v) => quadrantOf(v) === quadrantOf(visit));
+    setVisibleCount(Math.max(PAGE_SIZE, inQuadrant.indexOf(visit) + 1));
     requestAnimationFrame(() =>
       document
         .getElementById(`visit-${visit._id}`)
@@ -120,7 +157,9 @@ export default function VisitLogPage() {
     );
   }
 
-  const shown = quadrant === 'all' ? visits : visits.filter((v) => quadrantOf(v) === quadrant);
+  const matching = quadrant === 'all' ? visits : visits.filter((v) => quadrantOf(v) === quadrant);
+  const shown = matching.slice(0, visibleCount);
+  const hiddenCount = matching.length - shown.length;
   const filterOptions = [
     { key: 'all', label: 'All visits', count: visits.length },
     ...QUADRANTS.map((q) => ({
@@ -143,7 +182,12 @@ export default function VisitLogPage() {
                   makeImage={makeRecapImage}
                 />
               )}
-              <button type="button" className="btn btn--primary" onClick={() => setEditing('new')}>
+              <button
+                ref={newButtonRef}
+                type="button"
+                className="btn btn--primary"
+                onClick={() => setEditing('new')}
+              >
                 + Log a visit
               </button>
             </>
@@ -198,11 +242,12 @@ export default function VisitLogPage() {
             onChange={(key) => {
               setQuadrant(key);
               setSelectedId(null);
+              setVisibleCount(PAGE_SIZE);
             }}
           />
         </div>
       )}
-      {visits.length > 0 && shown.length === 0 && (
+      {visits.length > 0 && matching.length === 0 && (
         <p className="visit-log__none">No visits in this corner yet.</p>
       )}
       {groupByMonth(shown).map((group) => (
@@ -233,6 +278,20 @@ export default function VisitLogPage() {
           </ul>
         </section>
       ))}
+      {hiddenCount > 0 && (
+        <div className="visit-log__more">
+          <p className="visit-log__more-count">
+            Showing {shown.length} of {matching.length} visits
+          </p>
+          <button
+            type="button"
+            className="btn btn--ghost"
+            onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+          >
+            Show {Math.min(PAGE_SIZE, hiddenCount)} more
+          </button>
+        </div>
+      )}
       {earned && <StampEarned earned={earned} onClose={closeEarned} />}
     </section>
   );

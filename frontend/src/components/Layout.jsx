@@ -1,7 +1,9 @@
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation, useNavigationType } from 'react-router-dom';
 
+import LoadingState from './LoadingState.jsx';
 import NavBar from './NavBar.jsx';
+import { prefetchPage } from '../pageLoaders.js';
 import './Layout.css';
 
 // Pages that draw edge to edge (no centred content column).
@@ -17,6 +19,20 @@ export default function Layout() {
     if (navigationType !== 'POP') window.scrollTo(0, 0);
   }, [pathname, navigationType]);
 
+  // Prefetch a page's code when a pointer rests on, or keyboard focus reaches, a link to it.
+  useEffect(() => {
+    const onIntent = (event) => {
+      const link = event.target.closest?.('a[href^="/"]');
+      if (link) prefetchPage(link.getAttribute('href'));
+    };
+    document.addEventListener('pointerover', onIntent, { passive: true });
+    document.addEventListener('focusin', onIntent);
+    return () => {
+      document.removeEventListener('pointerover', onIntent);
+      document.removeEventListener('focusin', onIntent);
+    };
+  }, []);
+
   return (
     <div className={fullBleed ? 'layout' : 'layout layout--app'}>
       <a className="layout__skip" href="#main">
@@ -24,7 +40,9 @@ export default function Layout() {
       </a>
       <NavBar />
       <main id="main" className={fullBleed ? 'layout__main--bleed' : 'layout__main'}>
-        <Outlet />
+        <Suspense fallback={<LoadingState label="Loading page…" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <footer className="layout__footer">
         <div className="layout__footer-inner">
