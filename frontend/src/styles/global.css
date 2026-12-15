@@ -75,6 +75,9 @@ code {
   width: 1px;
   height: 1px;
   overflow: hidden;
+  margin: -1px;
+  padding: 0;
+  border: 0;
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
@@ -134,6 +137,16 @@ code {
 
 .btn--ghost:hover {
   border-color: var(--color-text-tertiary);
+}
+
+/* Destructive confirms are red, so they never look like Save. */
+.btn--danger {
+  background: var(--color-danger);
+  color: var(--color-on-dark);
+}
+
+.btn--danger:hover {
+  background: var(--color-danger-hover);
 }
 
 .btn--small {

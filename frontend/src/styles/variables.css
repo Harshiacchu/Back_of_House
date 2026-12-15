@@ -15,6 +15,8 @@
   /* Lighter tertiary step for text on dark panels and share cards. */
   --color-text-tertiary-on-dark: #a1a1a6;
   --color-text-inverse: #f5f5f7;
+  --color-danger: #c4001a;
+  --color-danger-hover: #a30016;
   --color-on-dark: #ffffff;
   --color-on-dark-secondary: rgb(255 255 255 / 80%);
   --color-hairline-dark: rgb(255 255 255 / 20%);
@@ -63,7 +65,7 @@
 
   /* Type: a warm editorial serif for headings (a menu-card feel) paired with a clean,
      highly legible sans for body text, numbers and controls. */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif;
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   /* High-contrast serif for the dark 'noir' features: the homepage flyover and the passport. */
   --font-noir: 'Bodoni Moda', 'Didot', Georgia, serif;

@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import SeverityBadge from '../../../components/SeverityBadge.jsx';
@@ -10,7 +10,22 @@ import './VisitItem.css';
 // One visit: the meal, and what the kitchen looked like that day.
 export default function VisitItem({ visit, highlighted = false, onEdit, onDelete }) {
   const [confirming, setConfirming] = useState(false);
+  const promptId = useId();
+  const confirmRef = useRef(null);
+  const deleteRef = useRef(null);
+  const toggled = useRef(false);
   const inspection = visit.inspectionAtVisit;
+
+  // Keep keyboard focus on the swapped-in buttons instead of dropping it to the page.
+  useEffect(() => {
+    if (!toggled.current) return;
+    (confirming ? confirmRef : deleteRef).current?.focus();
+  }, [confirming]);
+
+  function toggleConfirm(next) {
+    toggled.current = true;
+    setConfirming(next);
+  }
 
   return (
     <article className={highlighted ? 'visit-item visit-item--highlighted' : 'visit-item'}>
@@ -45,27 +60,39 @@ export default function VisitItem({ visit, highlighted = false, onEdit, onDelete
       <footer className="visit-item__actions">
         {confirming ? (
           <>
-            <span>Delete this visit?</span>
-            <button type="button" className="btn btn--small btn--primary" onClick={onDelete}>
+            <span id={promptId}>Delete this visit?</span>
+            <button
+              ref={confirmRef}
+              type="button"
+              className="btn btn--small btn--danger"
+              aria-describedby={promptId}
+              onClick={onDelete}
+            >
               Yes, delete
             </button>
             <button
               type="button"
               className="btn btn--small btn--ghost"
-              onClick={() => setConfirming(false)}
+              onClick={() => toggleConfirm(false)}
             >
               Keep
             </button>
           </>
         ) : (
           <>
-            <button type="button" className="btn btn--small btn--ghost" onClick={onEdit}>
-              Edit
-            </button>
             <button
               type="button"
               className="btn btn--small btn--ghost"
-              onClick={() => setConfirming(true)}
+              data-edit-visit
+              onClick={onEdit}
+            >
+              Edit
+            </button>
+            <button
+              ref={deleteRef}
+              type="button"
+              className="btn btn--small btn--ghost"
+              onClick={() => toggleConfirm(true)}
             >
               Delete
             </button>

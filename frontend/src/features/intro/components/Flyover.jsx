@@ -280,7 +280,7 @@ export default function Flyover({ children }) {
                 {isActive && (
                   <span className="flyover__head" aria-hidden="true">
                     {photo ? (
-                      <img src={photo.src} alt="" />
+                      <img src={photo.src} alt="" width="160" height="160" decoding="async" />
                     ) : (
                       <span className="flyover__head-stat">
                         {percent(stop.clean, stop.kitchens)}
