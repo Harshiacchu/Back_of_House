@@ -45,7 +45,8 @@ export default function KitchenWeather({ neighborhood, onPickNeighborhood }) {
   const quarter = quarters[index];
   const mapLabel = quarter
     ? `Dot map of Boston for ${quarter.title}: ${quarter.inspected} kitchens inspected, ` +
-      `${quarter.concerns} with real concerns. Most concerns: ${quarter.hotspots.map((h) => h.name).join(', ')}.`
+      `${quarter.concerns} with real concerns. Most concerns: ${quarter.hotspots.map((h) => h.name).join(', ')}. ` +
+      `Cleanest: ${quarter.cleanest.map((h) => h.name).join(', ')}.`
     : '';
 
   return (
@@ -149,6 +150,28 @@ export default function KitchenWeather({ neighborhood, onPickNeighborhood }) {
                   </li>
                 ))}
               </ul>
+              {quarter.cleanest.length > 0 && (
+                <>
+                  <span className="kitchen-weather__hotspots-title">Cleanest this quarter</span>
+                  <ul>
+                    {quarter.cleanest.map(({ name, concerns, n }) => (
+                      <li key={name}>
+                        <button
+                          type="button"
+                          className="kitchen-weather__hotspot"
+                          aria-pressed={neighborhood === name}
+                          onClick={() => onPickNeighborhood(name)}
+                        >
+                          <span>{name}</span>
+                          <span className="kitchen-weather__hotspot-count kitchen-weather__hotspot-count--clean">
+                            {concerns} of {n} ({percent(concerns, n)})
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
               <span className="kitchen-weather__hint">
                 Pick a neighborhood here or on the map to list its kitchens below.
               </span>

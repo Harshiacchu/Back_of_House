@@ -129,3 +129,10 @@
     display: none;
   }
 }
+
+/* Phones: tighter links so all four fit without scrolling sideways. */
+@media (width <= 420px) {
+  .navbar__link {
+    padding: 0 10px;
+  }
+}

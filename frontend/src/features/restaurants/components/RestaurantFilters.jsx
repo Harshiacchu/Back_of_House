@@ -21,7 +21,7 @@ export default function RestaurantFilters({
     <form className="restaurant-filters" role="search" onSubmit={(e) => e.preventDefault()}>
       <div className="restaurant-filters__row">
         <div className="restaurant-filters__query">
-          <SearchBox value={query} onChange={onQueryChange} />
+          <SearchBox value={query} neighborhood={neighborhood} onChange={onQueryChange} />
         </div>
         <label className="restaurant-filters__field restaurant-filters__hood">
           <span className="restaurant-filters__label">Neighborhood</span>

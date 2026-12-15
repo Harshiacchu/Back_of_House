@@ -60,10 +60,12 @@ export async function search({ q, neighborhood, trajectory, sort: sortKey, curso
   return { items, total, nextCursor };
 }
 
-// Autocomplete: a handful of names for what has been typed so far.
-export function suggest(q, limit) {
+// Autocomplete: a handful of names for what has been typed so far, inside the chosen
+// neighborhood when there is one.
+export function suggest(q, limit, neighborhood) {
   const filter = nameFilter(q);
   if (!filter.searchTokens) return Promise.resolve([]);
+  if (neighborhood) filter.neighborhood = neighborhood;
   return restaurants()
     .find(filter, { projection: { name: 1, neighborhood: 1, 'summary.severityScore': 1 } })
     .sort({ name: 1, _id: 1 })

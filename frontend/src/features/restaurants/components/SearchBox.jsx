@@ -10,11 +10,11 @@ import MatchHighlight from './MatchHighlight.jsx';
 import './SearchBox.css';
 
 const NONE = Promise.resolve({ suggestions: [] });
-const MIN_CHARS = 2;
+const MIN_CHARS = 1;
 
 // Name search with live suggestions (ARIA combobox). Typing filters the results below; arrow
 // keys + Enter, or a click, jump straight to one kitchen's report.
-export default function SearchBox({ value, onChange }) {
+export default function SearchBox({ value, neighborhood = '', onChange }) {
   const inputId = useId();
   const listId = useId();
   const navigate = useNavigate();
@@ -25,8 +25,8 @@ export default function SearchBox({ value, onChange }) {
   const typed = useDebouncedValue(value.trim(), 150);
   const wanted = open && typed.length >= MIN_CHARS;
   const loader = useCallback(
-    (signal) => (wanted ? suggestRestaurants(typed, signal) : NONE),
-    [wanted, typed],
+    (signal) => (wanted ? suggestRestaurants(typed, neighborhood, signal) : NONE),
+    [wanted, typed, neighborhood],
   );
   const { data } = useFetch(loader);
   const suggestions = wanted ? (data?.suggestions ?? []) : [];
@@ -110,5 +110,6 @@ export default function SearchBox({ value, onChange }) {
 
 SearchBox.propTypes = {
   value: PropTypes.string.isRequired,
+  neighborhood: PropTypes.string,
   onChange: PropTypes.func.isRequired,
 };
