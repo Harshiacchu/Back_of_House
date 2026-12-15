@@ -43,8 +43,9 @@ router.get('/', async (req, res) => {
 // GET /api/restaurants/suggest?q=&neighborhood=  (autocomplete)
 router.get('/suggest', async (req, res) => {
   cacheFor(res, 300);
+  const q = asText(req.query.q, 80);
   const neighborhood = asText(req.query.neighborhood, 60);
-  res.json({ suggestions: await suggest(asText(req.query.q, 80), SUGGESTIONS, neighborhood) });
+  res.json({ suggestions: await suggest(q, SUGGESTIONS, neighborhood) });
 });
 
 // GET /api/restaurants/heatmap  (Kitchen Weather map data, built once per process)

@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import SpotItemField from './SpotItemField.jsx';
 import ErrorMessage from '../../../components/ErrorMessage.jsx';
@@ -22,6 +22,7 @@ export default function SpotListForm({ list, onSubmit, onCancel }) {
   const [description, setDescription] = useState(list?.description ?? '');
   const [items, setItems] = useState(() => initialItems(list));
   const [error, setError] = useState(null);
+  const firstFieldRef = useRef(null);
   const [saving, setSaving] = useState(false);
   const submitLabel = list ? 'Save changes' : 'Create list';
 
@@ -39,6 +40,11 @@ export default function SpotListForm({ list, onSubmit, onCancel }) {
   function removeItem(id) {
     setItems((current) => current.filter((item) => item.restaurant._id !== id));
   }
+
+  // Opening the form moves keyboard focus straight into it.
+  useEffect(() => {
+    firstFieldRef.current?.focus();
+  }, []);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -65,6 +71,7 @@ export default function SpotListForm({ list, onSubmit, onCancel }) {
         <label className="field">
           Name
           <input
+            ref={firstFieldRef}
             required
             maxLength={60}
             placeholder="e.g. Date night, Want to try"

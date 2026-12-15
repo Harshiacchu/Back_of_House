@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import CandidateList from './CandidateList.jsx';
 import ErrorMessage from '../../../components/ErrorMessage.jsx';
@@ -15,6 +15,7 @@ export default function PollForm({ poll, onSubmit, onCancel }) {
   const [title, setTitle] = useState(poll?.title ?? '');
   const [restaurants, setRestaurants] = useState(poll?.restaurants ?? []);
   const [error, setError] = useState(null);
+  const firstFieldRef = useRef(null);
   const [saving, setSaving] = useState(false);
   const isFull = restaurants.length >= MAX_CANDIDATES;
   const submitLabel = poll ? 'Save changes' : 'Create poll';
@@ -27,6 +28,11 @@ export default function PollForm({ poll, onSubmit, onCancel }) {
   function removeRestaurant(id) {
     setRestaurants((list) => list.filter((r) => r._id !== id));
   }
+
+  // Opening the form moves keyboard focus straight into it.
+  useEffect(() => {
+    firstFieldRef.current?.focus();
+  }, []);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -52,6 +58,7 @@ export default function PollForm({ poll, onSubmit, onCancel }) {
       <label className="field">
         Question
         <input
+          ref={firstFieldRef}
           required
           maxLength={80}
           placeholder="e.g. Friday dinner after the game?"

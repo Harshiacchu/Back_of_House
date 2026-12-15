@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 
 import { formatDate } from '../../../utils/format.js';
-import { seriousInPastYear } from '../../../utils/inspections.js';
+import { seriousInPastYear, timeAgo } from '../../../utils/inspections.js';
 import { inspectionShape } from '../../../utils/propShapes.js';
 import { SEVERITY_LABELS, severityLevel } from '../../../utils/severity.js';
 import ScoreTile from './ScoreTile.jsx';
@@ -19,7 +19,7 @@ export default function ReportHero({ restaurant, inspections, google, actions })
   const score = summary.severityScore ?? 0;
   const serious = seriousInPastYear(inspections);
   const stats = [
-    ['Last inspected', formatDate(summary.lastInspectionDate)],
+    ['Last inspected', timeAgo(summary.lastInspectionDate), formatDate(summary.lastInspectionDate)],
     ['Result', summary.lastResult || '—'],
     ['Serious violations, past year', String(serious)],
     ['Trend', TREND_TEXT[summary.trajectory] ?? 'Not enough history'],
@@ -51,10 +51,13 @@ export default function ReportHero({ restaurant, inspections, google, actions })
       </div>
 
       <dl className="report-hero__stats">
-        {stats.map(([label, value]) => (
+        {stats.map(([label, value, date]) => (
           <div key={label}>
             <dt>{label}</dt>
-            <dd>{value}</dd>
+            <dd>
+              {value}
+              {date && <span className="report-hero__date">{date}</span>}
+            </dd>
           </div>
         ))}
       </dl>

@@ -15,7 +15,23 @@
   letter-spacing: -0.03em;
 }
 
+.inspection-detail__when {
+  margin-left: var(--space-2);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--color-text-secondary);
+}
+
 .inspection-detail__result {
+  color: var(--color-text-secondary);
+}
+
+.inspection-detail__note {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-alt);
+  font-size: 0.9rem;
   color: var(--color-text-secondary);
 }
 

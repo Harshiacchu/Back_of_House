@@ -5,13 +5,14 @@ import VoteButton from './VoteButton.jsx';
 import SeverityBadge from '../../../components/SeverityBadge.jsx';
 import TrajectoryBadge from '../../../components/TrajectoryBadge.jsx';
 import { formatDate } from '../../../utils/format.js';
+import { timeAgo } from '../../../utils/inspections.js';
 import { candidateShape } from '../pollShapes.js';
 import './ComparisonColumn.css';
 
 // One restaurant in the side-by-side comparison: its kitchen, its votes, and a vote button.
 export default function ComparisonColumn({
   candidate,
-  totalVotes,
+  voterCount,
   isMyVote,
   isCleanest,
   isLeading,
@@ -20,7 +21,8 @@ export default function ComparisonColumn({
 }) {
   const { restaurant, voteCount, voterNames } = candidate;
   const { summary = {} } = restaurant;
-  const share = totalVotes > 0 ? Math.round((voteCount / totalVotes) * 100) : 0;
+  // Voters can pick several places, so this is the share of the group that picked this one.
+  const share = voterCount > 0 ? Math.round((voteCount / voterCount) * 100) : 0;
 
   return (
     <article className={`comparison-column${isMyVote ? ' comparison-column--mine' : ''}`}>
@@ -34,9 +36,9 @@ export default function ComparisonColumn({
           )}
         </ul>
         <span className="comparison-column__hood">{restaurant.neighborhood || 'Boston'}</span>
-        <h3 className="comparison-column__name">
+        <h2 className="comparison-column__name">
           <Link to={`/restaurants/${restaurant._id}`}>{restaurant.name}</Link>
-        </h3>
+        </h2>
         {restaurant.address && (
           <span className="comparison-column__address">{restaurant.address}</span>
         )}
@@ -66,7 +68,10 @@ export default function ComparisonColumn({
         <div>
           <dt>Last inspection</dt>
           <dd>
-            {formatDate(summary.lastInspectionDate)}
+            {timeAgo(summary.lastInspectionDate)}
+            <span className="comparison-column__result">
+              {formatDate(summary.lastInspectionDate)}
+            </span>
             {summary.lastResult && (
               <span className="comparison-column__result">{summary.lastResult}</span>
             )}
@@ -83,7 +88,7 @@ export default function ComparisonColumn({
           min={0}
           max={100}
           value={share}
-          aria-label={`${share}% of votes`}
+          aria-label={`Picked by ${share}% of voters`}
         />
         <p className="comparison-column__voters">
           {voterNames.length > 0 ? voterNames.join(', ') : 'No votes yet'}
@@ -102,7 +107,7 @@ export default function ComparisonColumn({
 
 ComparisonColumn.propTypes = {
   candidate: candidateShape.isRequired,
-  totalVotes: PropTypes.number.isRequired,
+  voterCount: PropTypes.number.isRequired,
   isMyVote: PropTypes.bool.isRequired,
   isCleanest: PropTypes.bool.isRequired,
   isLeading: PropTypes.bool.isRequired,

@@ -2,6 +2,7 @@
 // The city is cut into small squares; each square with restaurants is one flat dot.
 //   size   = how many kitchens were inspected there that quarter
 //   colour = the share of them with real concerns: grey (fine), soft red (some), red (many)
+// Size is volume, not risk: a big grey dot is a busy area that is mostly fine.
 
 export const CONCERNS_FROM = 20; // matches utils/severity.js
 export const SERIOUS_FROM = 50;
@@ -11,6 +12,8 @@ const FULL_DOT_AT = 14; // kitchens in one square for the biggest dot
 // can't paint its whole square red.
 const CITY_RATE = 0.25;
 const PRIOR_KITCHENS = 3;
+// A neighborhood needs this many inspections in a quarter to be called one of the cleanest.
+const CLEANEST_MIN_INSPECTED = 20;
 
 export const concernShare = ({ n, concerns }) =>
   (concerns + CITY_RATE * PRIOR_KITCHENS) / (n + PRIOR_KITCHENS);
@@ -27,6 +30,9 @@ export function mixColors(a, b, amountOfA) {
   return `rgb(${x.map((v, i) => Math.round(v * amountOfA + y[i] * (1 - amountOfA))).join(' ')})`;
 }
 
+// 0.183 -> "18%"
+export const percent = (part, whole) => (whole > 0 ? `${Math.round((part / whole) * 100)}%` : '0%');
+
 export function shareLevel(share) {
   if (share >= SHARE_BANDS.high) return 'high';
   if (share >= SHARE_BANDS.medium) return 'medium';
@@ -37,14 +43,17 @@ export function shareLevel(share) {
 export function summarizeQuarter(quarter, data, isLatest) {
   let concerns = 0;
   let serious = 0;
-  const byHood = new Map();
+  const byHood = new Map(); // name -> { concerns, n }
   for (let i = 0; i < quarter.cells.length; i += 2) {
     const score = quarter.cells[i + 1];
+    const hood = data.hoods[data.points[quarter.cells[i]][2]];
+    const entry = byHood.get(hood) ?? { concerns: 0, n: 0 };
+    entry.n += 1;
+    byHood.set(hood, entry);
     if (score < CONCERNS_FROM) continue;
+    entry.concerns += 1;
     concerns += 1;
     if (score >= SERIOUS_FROM) serious += 1;
-    const hood = data.hoods[data.points[quarter.cells[i]][2]];
-    byHood.set(hood, (byHood.get(hood) ?? 0) + 1);
   }
   const now = new Date();
   const current = `${now.getFullYear()} Q${Math.ceil((now.getMonth() + 1) / 3)}`;
@@ -54,7 +63,17 @@ export function summarizeQuarter(quarter, data, isLatest) {
     inspected: quarter.cells.length / 2,
     concerns,
     serious,
-    hotspots: [...byHood.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3),
+    hotspots: [...byHood.entries()]
+      .filter(([, h]) => h.concerns > 0)
+      .sort((a, b) => b[1].concerns - a[1].concerns)
+      .slice(0, 3)
+      .map(([name, h]) => ({ name, concerns: h.concerns, n: h.n })),
+    // Lowest share with concerns, among neighborhoods with enough inspections to be fair.
+    cleanest: [...byHood.entries()]
+      .filter(([, h]) => h.n >= CLEANEST_MIN_INSPECTED)
+      .sort((a, b) => a[1].concerns / a[1].n - b[1].concerns / b[1].n || b[1].n - a[1].n)
+      .slice(0, 3)
+      .map(([name, h]) => ({ name, concerns: h.concerns, n: h.n })),
   };
 }
 

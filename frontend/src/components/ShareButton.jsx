@@ -7,7 +7,7 @@ import './ShareButton.css';
 const DONE = { shared: 'Shared', downloaded: 'Saved to your downloads', cancelled: '' };
 
 // Draws an image on demand and opens the share sheet, or downloads it on desktop.
-// makeImage: async () => ({ blob, fileName, title }). Nothing is drawn or fetched until clicked.
+// makeImage: async () => ({ blob, fileName, title, url? }). Nothing is drawn or fetched until clicked.
 export default function ShareButton({
   label = 'Share',
   makeImage,

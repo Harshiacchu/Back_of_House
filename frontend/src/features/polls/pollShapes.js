@@ -14,6 +14,7 @@ export const pollShape = PropTypes.shape({
   creatorName: PropTypes.string,
   isCreator: PropTypes.bool.isRequired,
   totalVotes: PropTypes.number.isRequired,
+  voterCount: PropTypes.number.isRequired,
   updatedAt: PropTypes.string,
   restaurants: PropTypes.arrayOf(restaurantNameShape),
 });

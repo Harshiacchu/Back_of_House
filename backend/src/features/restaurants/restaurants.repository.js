@@ -63,7 +63,7 @@ export async function search({ q, neighborhood, trajectory, sort: sortKey, curso
 
 // Autocomplete: a handful of names for what has been typed so far, inside the chosen
 // neighborhood when there is one.
-export function suggest(q, limit, neighborhood = '') {
+export function suggest(q, limit, neighborhood) {
   const filter = nameFilter(q);
   if (!filter.searchTokens) return Promise.resolve([]);
   if (neighborhood) filter.neighborhood = neighborhood;

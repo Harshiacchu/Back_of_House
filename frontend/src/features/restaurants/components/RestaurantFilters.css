@@ -188,7 +188,20 @@
 
 @media (max-width: 640px) {
   .restaurant-filters__hood,
-  .restaurant-filters__sort {
+  .restaurant-filters__sort,
+  .restaurant-filters__group {
     flex-basis: 100%;
+  }
+
+  /* All four trend choices on one row instead of wrapping one onto its own line. */
+  .restaurant-filters__toggle {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+
+  .restaurant-filters__chip {
+    flex: 1 1 auto;
+    padding: 0 10px;
+    font-size: 0.85rem;
   }
 }

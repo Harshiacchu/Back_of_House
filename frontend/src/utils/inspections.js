@@ -33,6 +33,7 @@ export function problemAreas(inspections) {
 
 // "today", "12 days ago", "5 months ago", "2 years ago"
 export function timeAgo(value, now = Date.now()) {
+  if (!value) return '—';
   const days = Math.max(0, Math.round((now - time(value)) / DAY_MS));
   if (days === 0) return 'today';
   if (days < 60) return `${days} day${days === 1 ? '' : 's'} ago`;

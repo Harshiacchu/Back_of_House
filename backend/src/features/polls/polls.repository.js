@@ -55,19 +55,19 @@ export async function update(id, creatorId, fields) {
   return matchedCount > 0;
 }
 
-// One vote per user: change it if they already voted, otherwise add it. The $ne filter on the
-// push keeps two quick clicks from ever adding a second vote.
-export async function castVote(id, voter, restaurantId) {
+// A voter may pick several places, at most one vote each. Voting for a place they already
+// picked takes that vote back. The $elemMatch filter on the push keeps two quick clicks from
+// ever adding the same vote twice.
+export async function toggleVote(id, voter, restaurantId) {
   const now = new Date();
-  const changed = await polls().updateOne(
-    { _id: id, 'votes.userId': voter.id },
-    {
-      $set: { 'votes.$.restaurantId': restaurantId, 'votes.$.votedAt': now, updatedAt: now },
-    },
+  const mine = { userId: voter.id, restaurantId };
+  const removed = await polls().updateOne(
+    { _id: id, votes: { $elemMatch: mine } },
+    { $pull: { votes: mine }, $set: { updatedAt: now } },
   );
-  if (changed.matchedCount > 0) return;
+  if (removed.modifiedCount > 0) return;
   await polls().updateOne(
-    { _id: id, 'votes.userId': { $ne: voter.id } },
+    { _id: id, votes: { $not: { $elemMatch: mine } } },
     {
       $push: {
         votes: { userId: voter.id, voterName: voter.displayName, restaurantId, votedAt: now },

@@ -41,6 +41,7 @@ export default function RestaurantsPage() {
   const [query, setQuery] = useState(() => params.get('q') ?? '');
   const q = useDebouncedValue(query.trim(), 300);
   const resultsRef = useRef(null);
+  const filtersRef = useRef(null);
 
   const updateParams = useCallback(
     (patch) =>
@@ -90,13 +91,8 @@ export default function RestaurantsPage() {
 
   function pickNeighborhood(name) {
     updateParams({ neighborhood: name === filters.neighborhood ? '' : name });
-    showResults();
-  }
-
-  // Any filter change, or Enter in the search box, brings the results into view.
-  function changeFilters(patch) {
-    updateParams(patch);
-    showResults();
+    // Land on the filters, so the chosen neighborhood and its list show together.
+    filtersRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function goTo(move) {
@@ -111,66 +107,80 @@ export default function RestaurantsPage() {
         lead="Every Boston restaurant inspection, decoded. Search for a place, then open its full report."
       />
 
-      <CardGuide />
-
       <KitchenWeather neighborhood={filters.neighborhood} onPickNeighborhood={pickNeighborhood} />
 
-      {/* The results follow the filters directly, so typing a search shows them right away. */}
-      <RestaurantFilters
-        query={query}
-        onQueryChange={setQuery}
-        {...filters}
-        neighborhoods={hoods?.neighborhoods ?? []}
-        onChange={changeFilters}
-        onSubmit={showResults}
-      />
+      <CardGuide />
 
-      <div ref={resultsRef} className="restaurants-page__results">
-        {error && <ErrorMessage message={error.message} onRetry={reload} />}
+      {/* Filters and results are one block, so changing a filter visibly changes the list. */}
+      <div ref={filtersRef} className="restaurants-page__finder">
+        <RestaurantFilters
+          query={query}
+          onQueryChange={setQuery}
+          {...filters}
+          neighborhoods={hoods?.neighborhoods ?? []}
+          onChange={updateParams}
+          onSubmit={showResults}
+        />
 
-        {!error && !data && (
-          <ul className="restaurants-page__grid" aria-busy="true">
-            <li className="visually-hidden">Loading restaurants…</li>
-            {Array.from({ length: Math.min(filters.size, MAX_SKELETONS) }, (_, i) => (
-              <li key={i} aria-hidden="true">
-                <RestaurantCardSkeleton />
-              </li>
-            ))}
-          </ul>
-        )}
+        <div ref={resultsRef} className="restaurants-page__results">
+          {error && <ErrorMessage message={error.message} onRetry={reload} />}
 
-        {!error && data && (
-          <>
-            {total != null && (
-              <p className="restaurants-page__count" aria-live="polite">
-                {total.toLocaleString()} restaurant{total === 1 ? '' : 's'}
-                {q && ` matching “${q}”`}
-              </p>
-            )}
-            {items.length === 0 ? (
-              <EmptyState title="No restaurants found">
-                <p>Try fewer letters, another neighborhood, or clear the trajectory filter.</p>
-              </EmptyState>
-            ) : (
-              <ul className="restaurants-page__grid" aria-busy={loading}>
-                {items.map((restaurant) => (
-                  <li key={restaurant._id}>
-                    <RestaurantCard restaurant={restaurant} />
-                  </li>
-                ))}
-              </ul>
-            )}
-            <Pagination
-              from={from}
-              to={from + items.length - 1}
-              total={total}
-              hasPrevious={pages.pageIndex > 0}
-              hasNext={Boolean(data.nextCursor)}
-              onPrevious={() => goTo(pages.previous)}
-              onNext={() => goTo(() => pages.next(data.nextCursor, total))}
-            />
-          </>
-        )}
+          {!error && !data && (
+            <ul className="restaurants-page__grid" aria-busy="true">
+              <li className="visually-hidden">Loading restaurants…</li>
+              {Array.from({ length: Math.min(filters.size, MAX_SKELETONS) }, (_, i) => (
+                <li key={i} aria-hidden="true">
+                  <RestaurantCardSkeleton />
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {!error && data && (
+            <>
+              {total != null && (
+                <div className="restaurants-page__count-row">
+                  <p className="restaurants-page__count" aria-live="polite">
+                    {total.toLocaleString()} restaurant{total === 1 ? '' : 's'}
+                    {filters.neighborhood && ` in ${filters.neighborhood}`}
+                    {q && ` matching “${q}”`}
+                  </p>
+                  {filters.neighborhood && (
+                    <button
+                      type="button"
+                      className="btn btn--ghost btn--small"
+                      onClick={() => updateParams({ neighborhood: '' })}
+                    >
+                      Show all neighborhoods
+                    </button>
+                  )}
+                </div>
+              )}
+              {items.length === 0 ? (
+                <EmptyState title="No restaurants found">
+                  <p>Try fewer letters, another neighborhood, or clear the trajectory filter.</p>
+                </EmptyState>
+              ) : (
+                <ul className="restaurants-page__grid" aria-busy={loading}>
+                  {items.map((restaurant) => (
+                    <li key={restaurant._id}>
+                      <RestaurantCard restaurant={restaurant} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <Pagination
+                from={from}
+                to={from + items.length - 1}
+                total={total}
+                hasPrevious={pages.pageIndex > 0}
+                hasNext={Boolean(data.nextCursor)}
+                onPrevious={() => goTo(pages.previous)}
+                onNext={() => goTo(() => pages.next(data.nextCursor, total))}
+              />
+            </>
+          )}
+        </div>
       </div>
     </section>
   );

@@ -2,18 +2,28 @@ import PropTypes from 'prop-types';
 
 import './VoteButton.css';
 
-// Vote for one candidate. Pressed when it's the user's current pick.
+// Vote for a candidate. Pressed when it's one of the user's picks; pressing it again takes the
+// vote back.
 export default function VoteButton({ restaurantName, isMyVote, disabled, onVote }) {
   return (
     <button
       type="button"
       className={`btn vote-button ${isMyVote ? 'vote-button--chosen' : 'btn--secondary'}`}
       aria-pressed={isMyVote}
-      aria-label={isMyVote ? `Your vote: ${restaurantName}` : `Vote for ${restaurantName}`}
-      disabled={disabled || isMyVote}
+      disabled={disabled}
       onClick={onVote}
     >
-      {isMyVote ? '✓ Your pick' : 'Vote for this'}
+      {/* The restaurant name is read out but not shown, so the visible label stays short. */}
+      {isMyVote ? (
+        <>
+          <span aria-hidden="true">✓</span> Your pick
+          <span className="visually-hidden">: {restaurantName}</span>
+        </>
+      ) : (
+        <>
+          Vote for this<span className="visually-hidden">: {restaurantName}</span>
+        </>
+      )}
     </button>
   );
 }
