@@ -38,6 +38,10 @@ Re-run with `npm run seed`, or `npm run seed -- --refresh` to download fresh dat
 
 _(Write here when you need something changed in Ayush's files. He makes the change.)_
 
+- **CI: run the tests.** `.github/workflows/ci.yml` (yours): after `npm run format:check`, add
+  `- run: npm test`. It needs no database or secrets (37 unit tests, about a second). The
+  integration tests (`npm run test:integration`) need MongoDB, so they stay local for now.
+
 - **Final iteration (usability fixes), please add to the README and DESIGN.md:**
   - README features: the new **Insights** page (`/insights`, “Boston at a glance”) and the
     **What diners say** section on each kitchen report (Google rating, price and reviews).
@@ -67,6 +71,13 @@ _(Write here when you need something changed in Ayush's files. He makes the chan
     `- **Slides:** [Google Slides](https://docs.google.com/presentation/d/1iMGqt6Wa3bbmrpkO99h1jIDTV9JVM1bI1avUeHUzhRQ/edit?usp=sharing)`
 
 ## Notes
+
+- Done for Ayush's requests (R-1 to R-8 in `docs/tasks/ayush.md`): R-3 `.btn--danger` style and
+  red "Yes, delete" in Visit Log; R-4 Inter first in `--font-sans` (no system font ahead of it);
+  R-5 keyboard focus in Visit Log (Delete/Keep keep focus, closing a form returns focus to the
+  button that opened it); R-6 `.visually-hidden` resets. R-1, R-2 and R-8 were already in.
+- Engineering checklist (indexes, pagination, caching, rate limits, tests, logging, code
+  splitting, benchmark): see `docs/ENGINEERING.md`.
 
 - Tested end to end (API + browser): sign-up with code, sign in/out, visits CRUD with owner
   scoping, both share cards, search and paging, polls (vote, re-vote, creator-only edit/delete)
