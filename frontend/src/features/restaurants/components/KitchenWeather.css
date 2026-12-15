@@ -178,6 +178,10 @@
   color: var(--color-severity-high);
 }
 
+.kitchen-weather__hotspot-count--clean {
+  color: var(--color-severity-low);
+}
+
 .kitchen-weather__hotspot[aria-pressed='true'] .kitchen-weather__hotspot-count {
   color: inherit;
 }

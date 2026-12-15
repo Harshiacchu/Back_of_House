@@ -16,6 +16,10 @@ import ReportHero from '../components/ReportHero.jsx';
 import ReportSkeleton from '../components/ReportSkeleton.jsx';
 import './RestaurantDetailPage.css';
 
+// Google Maps search for the restaurant at its address; works on phones and desktops alike.
+const directionsUrl = ({ name, address }) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name}, ${address}, Boston, MA`)}`;
+
 export default function RestaurantDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -64,6 +68,17 @@ export default function RestaurantDetailPage() {
               })}
             />
             <CopyLinkButton className="btn restaurant-detail__share" />
+            {restaurant.address && (
+              <a
+                className="btn restaurant-detail__share"
+                href={directionsUrl(restaurant)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span aria-hidden="true">↗</span> Directions
+                <span className="visually-hidden"> (opens Google Maps in a new tab)</span>
+              </a>
+            )}
           </>
         }
       />

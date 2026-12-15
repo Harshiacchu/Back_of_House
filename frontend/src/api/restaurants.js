@@ -5,9 +5,9 @@ import { request, toQuery } from './client.js';
 export const searchRestaurants = (params, signal) =>
   request(`/restaurants${toQuery(params)}`, { signal });
 
-// GET /api/restaurants/suggest?q= -> { suggestions: [{ _id, name, neighborhood, summary }] }
-export const suggestRestaurants = (q, signal) =>
-  request(`/restaurants/suggest${toQuery({ q })}`, { signal });
+// GET /api/restaurants/suggest?q=&neighborhood= -> { suggestions: [{ _id, name, neighborhood, summary }] }
+export const suggestRestaurants = (q, neighborhood, signal) =>
+  request(`/restaurants/suggest${toQuery({ q, neighborhood })}`, { signal });
 
 // GET /api/restaurants/heatmap -> { hoods, points: [[lng, lat, hood]], quarters: [{ label, cells: [point, score, …] }] }
 export const getHeatmap = (signal) => request('/restaurants/heatmap', { signal });

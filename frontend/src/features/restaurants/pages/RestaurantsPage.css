@@ -1,9 +1,37 @@
+.restaurants-page__finder {
+  scroll-margin-top: calc(var(--nav-height) + var(--space-3));
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.restaurants-page__finder .restaurant-filters {
+  margin-bottom: var(--space-3);
+  padding: 0 0 var(--space-4);
+  border-bottom: 1px solid var(--color-hairline);
+  border-radius: 0;
+}
+
+/* Cards sit on the white block, so they take the page's grey to stay distinct. */
+.restaurants-page__finder .restaurant-card {
+  background: var(--color-bg-alt);
+}
+
+.restaurants-page__count-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
 .restaurants-page__results {
   scroll-margin-top: calc(var(--nav-height) + var(--space-3));
 }
 
 .restaurants-page__count {
-  margin-bottom: var(--space-3);
   font-size: 0.9rem;
   color: var(--color-text-secondary);
 }

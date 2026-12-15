@@ -12,6 +12,8 @@ const FULL_DOT_AT = 14; // kitchens in one square for the biggest dot
 // can't paint its whole square red.
 const CITY_RATE = 0.25;
 const PRIOR_KITCHENS = 3;
+// A neighborhood needs this many inspections in a quarter to be called one of the cleanest.
+const CLEANEST_MIN_INSPECTED = 20;
 
 export const concernShare = ({ n, concerns }) =>
   (concerns + CITY_RATE * PRIOR_KITCHENS) / (n + PRIOR_KITCHENS);
@@ -64,6 +66,12 @@ export function summarizeQuarter(quarter, data, isLatest) {
     hotspots: [...byHood.entries()]
       .filter(([, h]) => h.concerns > 0)
       .sort((a, b) => b[1].concerns - a[1].concerns)
+      .slice(0, 3)
+      .map(([name, h]) => ({ name, concerns: h.concerns, n: h.n })),
+    // Lowest share with concerns, among neighborhoods with enough inspections to be fair.
+    cleanest: [...byHood.entries()]
+      .filter(([, h]) => h.n >= CLEANEST_MIN_INSPECTED)
+      .sort((a, b) => a[1].concerns / a[1].n - b[1].concerns / b[1].n || b[1].n - a[1].n)
       .slice(0, 3)
       .map(([name, h]) => ({ name, concerns: h.concerns, n: h.n })),
   };
