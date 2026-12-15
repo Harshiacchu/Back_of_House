@@ -2,49 +2,32 @@
   --section-pad: clamp(3.5rem, 8vw, 5.5rem);
 }
 
-.intro__hero {
-  display: flex;
-  align-items: flex-end;
-  min-height: min(88vh, 820px);
-  padding: 22px 22px clamp(3.5rem, 8vw, 5.5rem);
-  background:
-    linear-gradient(
-      180deg,
-      var(--color-scrim-soft) 0%,
-      var(--color-scrim) 55%,
-      var(--color-bg-dark) 100%
-    ),
-    var(--hero-photo) center 30% / cover no-repeat;
-  color: var(--color-on-dark);
-}
-
 .intro__hero-text {
   display: grid;
   gap: var(--space-3);
-  width: 100%;
-  max-width: var(--wide-width);
-  margin: 0 auto;
 }
 
 .intro__eyebrow {
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--color-highlight);
+  letter-spacing: 0.04em;
+  color: #d8c8b0;
 }
 
 .intro__title {
-  max-width: 11em;
-  font-size: clamp(3rem, 8.5vw, 6.5rem);
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 0.98;
+  max-width: 12em;
+  font-family: var(--font-noir);
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
 }
 
 .intro__lead {
   max-width: 30em;
-  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
-  line-height: 1.35;
-  color: var(--color-on-dark-secondary);
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  line-height: 1.45;
+  color: rgb(243 237 226 / 78%);
 }
 
 .intro__ctas {

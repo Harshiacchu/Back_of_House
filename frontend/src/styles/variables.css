@@ -66,6 +66,8 @@
      highly legible sans for body text, numbers and controls. */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  /* High-contrast serif for the dark 'noir' features: the homepage flyover and the passport. */
+  --font-noir: 'Bodoni Moda', 'Didot', Georgia, serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   /* Space */
