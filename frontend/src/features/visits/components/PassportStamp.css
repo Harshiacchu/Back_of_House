@@ -1,0 +1,55 @@
+.passport-stamp {
+  display: block;
+  overflow: visible;
+  transform: rotate(var(--stamp-tilt));
+  /* Ink sits in the paper rather than on top of it. */
+  mix-blend-mode: multiply;
+}
+
+.passport-stamp__ink {
+  fill: var(--stamp-ink);
+  stroke: var(--stamp-ink);
+  opacity: 0.86;
+}
+
+.passport-stamp__lines {
+  fill: none;
+  stroke-width: 3;
+}
+
+.passport-stamp__lines > :last-child {
+  stroke-width: 1.4;
+}
+
+.passport-stamp line {
+  stroke-width: 1.4;
+}
+
+.passport-stamp text {
+  stroke: none;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-anchor: middle;
+}
+
+.passport-stamp__arc--small {
+  font-size: 8px;
+  letter-spacing: 0.3em;
+}
+
+.passport-stamp__date {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.passport-stamp__small {
+  font-size: 7px;
+  letter-spacing: 0.2em;
+}
+
+.passport-stamp__name {
+  font-family: var(--font-noir);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}

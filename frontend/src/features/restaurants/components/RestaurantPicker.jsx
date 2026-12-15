@@ -9,7 +9,7 @@ import './RestaurantPicker.css';
 const EMPTY = Promise.resolve({ items: [] });
 
 // Search-and-pick a restaurant. Public contract: other features may import this (read-only).
-// value: { _id, name } | null; onChange(restaurant | null).
+// value: { _id, name } | null; onChange({ _id, name, neighborhood } | null).
 export default function RestaurantPicker({ label = 'Restaurant', value, onChange }) {
   const inputId = useId();
   const [query, setQuery] = useState('');
@@ -65,7 +65,7 @@ export default function RestaurantPicker({ label = 'Restaurant', value, onChange
               <button
                 type="button"
                 className="restaurant-picker__option"
-                onClick={() => onChange({ _id: r._id, name: r.name })}
+                onClick={() => onChange({ _id: r._id, name: r.name, neighborhood: r.neighborhood })}
               >
                 <strong>{r.name}</strong>
                 <span>{r.neighborhood}</span>
@@ -80,6 +80,10 @@ export default function RestaurantPicker({ label = 'Restaurant', value, onChange
 
 RestaurantPicker.propTypes = {
   label: PropTypes.string,
-  value: PropTypes.shape({ _id: PropTypes.string.isRequired, name: PropTypes.string.isRequired }),
+  value: PropTypes.shape({
+    _id: PropTypes.string.isRequired,
+    name: PropTypes.string.isRequired,
+    neighborhood: PropTypes.string,
+  }),
   onChange: PropTypes.func.isRequired,
 };

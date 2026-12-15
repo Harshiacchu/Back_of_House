@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import {
@@ -15,13 +15,16 @@ import ShareButton from '../../../components/ShareButton.jsx';
 import { useDocumentTitle } from '../../../hooks/useDocumentTitle.js';
 import { useFetch } from '../../../hooks/useFetch.js';
 import { drawRecapCard } from '../../../utils/shareCards.js';
+import PassportBook from '../components/PassportBook.jsx';
 import QuadrantFilter from '../components/QuadrantFilter.jsx';
+import StampEarned from '../components/StampEarned.jsx';
 import TasteMap from '../components/TasteMap.jsx';
 import VisitForm from '../components/VisitForm.jsx';
 import VisitItem from '../components/VisitItem.jsx';
 import VisitItemSkeleton from '../components/VisitItemSkeleton.jsx';
 import VisitInsights from '../components/VisitInsights.jsx';
 import VisitStats from '../components/VisitStats.jsx';
+import { newlyEarned, passportFrom } from '../passport.js';
 import { QUADRANTS, quadrantOf } from '../tasteQuadrants.js';
 import './VisitLogPage.css';
 
@@ -59,10 +62,17 @@ export default function VisitLogPage() {
   useDocumentTitle('Visit Log');
   const [params, setParams] = useSearchParams();
   const fromReport = params.get('restaurant')
-    ? { _id: params.get('restaurant'), name: params.get('name') || 'Selected restaurant' }
+    ? {
+        _id: params.get('restaurant'),
+        name: params.get('name') || 'Selected restaurant',
+        neighborhood: params.get('hood') || undefined,
+      }
     : null;
 
   const { data, error, loading, reload } = useFetch(listVisits);
+  const visits = data?.items ?? [];
+  const passport = passportFrom(visits);
+  const stampedHoods = passport.stamps.map((stamp) => stamp.neighborhood);
   // null = closed, 'new' = creating, otherwise the visit being edited
   const [editing, setEditing] = useState(fromReport ? 'new' : null);
   const [actionError, setActionError] = useState(null);
@@ -74,9 +84,17 @@ export default function VisitLogPage() {
     if (fromReport) setParams({}, { replace: true });
   }
 
+  const [earned, setEarned] = useState(null);
+  const closeEarned = useCallback(() => setEarned(null), []);
+
+  // Saving a review can earn a passport stamp or seal; compare the passport before and after.
   async function handleSubmit(body) {
-    if (editing === 'new') await createVisit(body);
-    else await updateVisit(editing._id, body);
+    const before = passport;
+    const { visit: saved } =
+      editing === 'new' ? await createVisit(body) : await updateVisit(editing._id, body);
+    const after = passportFrom([saved, ...visits.filter((v) => v._id !== saved._id)]);
+    const gained = newlyEarned(before, after);
+    if (gained.stamps.length || gained.stickers.length) setEarned(gained);
     closeForm();
     reload();
   }
@@ -102,7 +120,6 @@ export default function VisitLogPage() {
     );
   }
 
-  const visits = data?.items ?? [];
   const shown = quadrant === 'all' ? visits : visits.filter((v) => quadrantOf(v) === quadrant);
   const filterOptions = [
     { key: 'all', label: 'All visits', count: visits.length },
@@ -138,6 +155,7 @@ export default function VisitLogPage() {
         <VisitForm
           key="new"
           initialRestaurant={fromReport ?? undefined}
+          stampedHoods={stampedHoods}
           onSubmit={handleSubmit}
           onCancel={closeForm}
         />
@@ -157,11 +175,15 @@ export default function VisitLogPage() {
       )}
       {!error && data && visits.length === 0 && (
         <EmptyState title="No visits yet">
-          <p>Log your first visit and we’ll show how the kitchen was doing that day.</p>
+          <p>
+            Log your first visit and we’ll show how the kitchen was doing that day. Write a review
+            with it to earn the first stamp in your food passport.
+          </p>
         </EmptyState>
       )}
       {visits.length > 0 && (
         <div className="visit-log__overview">
+          <PassportBook passport={passport} />
           <VisitStats visits={visits} />
           <VisitInsights visits={visits} />
           <TasteMap
@@ -194,6 +216,7 @@ export default function VisitLogPage() {
                   <VisitForm
                     key={visit._id}
                     visit={visit}
+                    stampedHoods={stampedHoods}
                     onSubmit={handleSubmit}
                     onCancel={closeForm}
                   />
@@ -210,6 +233,7 @@ export default function VisitLogPage() {
           </ul>
         </section>
       ))}
+      {earned && <StampEarned earned={earned} onClose={closeEarned} />}
     </section>
   );
 }

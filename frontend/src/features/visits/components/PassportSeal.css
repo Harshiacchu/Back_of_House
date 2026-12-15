@@ -1,0 +1,145 @@
+.passport-seal {
+  --seal-a: #e9e9ec;
+  --seal-b: #a7a8ad;
+  --seal-c: #d6d7db;
+  --seal-text: #3d3e42;
+
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  text-align: center;
+}
+
+.passport-seal--navy {
+  --seal-a: #4d6c95;
+  --seal-b: #1c3150;
+  --seal-c: #36557d;
+  --seal-text: #eef2f8;
+}
+
+.passport-seal--emerald {
+  --seal-a: #5f9c7c;
+  --seal-b: #1f4b36;
+  --seal-c: #3d7a5b;
+  --seal-text: #eef6f1;
+}
+
+.passport-seal--garnet {
+  --seal-a: #a5475a;
+  --seal-b: #5a1624;
+  --seal-c: #86303f;
+  --seal-text: #fbeff1;
+}
+
+.passport-seal--copper {
+  --seal-a: #d6a084;
+  --seal-b: #7c4a33;
+  --seal-c: #b67a5c;
+  --seal-text: #2c1a12;
+}
+
+.passport-seal--champagne {
+  --seal-a: #efe4d2;
+  --seal-b: #a8957a;
+  --seal-c: #d8c8b0;
+  --seal-text: #3a3126;
+}
+
+.passport-seal__disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  filter: drop-shadow(0 1px 0 rgb(255 255 255 / 60%)) drop-shadow(0 4px 6px rgb(40 30 20 / 28%));
+}
+
+.passport-seal__disc svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Foil: a metallic sweep plus a soft highlight, so it catches light like a real seal. */
+.passport-seal__disc::before {
+  position: absolute;
+  inset: 6%;
+  z-index: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgb(255 255 255 / 55%), transparent 38%),
+    conic-gradient(
+      from 210deg,
+      var(--seal-a),
+      var(--seal-b),
+      var(--seal-c),
+      var(--seal-a),
+      var(--seal-b),
+      var(--seal-a)
+    );
+  content: '';
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.passport-seal__edge {
+  fill: var(--seal-c);
+  stroke: var(--seal-b);
+  stroke-width: 0.8;
+}
+
+.passport-seal__ring {
+  fill: none;
+  stroke: var(--seal-text);
+  stroke-opacity: 0.45;
+  stroke-width: 1.2;
+}
+
+.passport-seal__ring--thin {
+  stroke-width: 0.5;
+  stroke-dasharray: 1 1.6;
+}
+
+.passport-seal__title {
+  position: relative;
+  z-index: 2;
+  max-width: 62px;
+  font-family: var(--font-noir);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--seal-text);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 25%);
+}
+
+.passport-seal__caption {
+  max-width: 9rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: #6b6152;
+}
+
+/* Not yet earned: pressed into the paper with no foil. */
+.passport-seal--blind .passport-seal__disc {
+  filter: drop-shadow(0 -1px 0 rgb(80 60 40 / 18%)) drop-shadow(0 1px 0 rgb(255 255 255 / 80%));
+}
+
+.passport-seal--blind .passport-seal__disc::before {
+  display: none;
+}
+
+.passport-seal--blind .passport-seal__edge {
+  fill: #ece4d4;
+  stroke: #d8ccb6;
+}
+
+.passport-seal--blind .passport-seal__ring {
+  stroke: #b9aa90;
+}
+
+.passport-seal--blind .passport-seal__title {
+  color: #76674c;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 80%);
+}

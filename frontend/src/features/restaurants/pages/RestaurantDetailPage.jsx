@@ -37,7 +37,7 @@ export default function RestaurantDetailPage() {
 
   const { restaurant, inspections } = data;
   const selected = inspections.find((i) => i._id === pickedId) ?? inspections[0];
-  const visitLink = `/visits?restaurant=${restaurant._id}&name=${encodeURIComponent(restaurant.name)}`;
+  const visitLink = `/visits?restaurant=${restaurant._id}&name=${encodeURIComponent(restaurant.name)}&hood=${encodeURIComponent(restaurant.neighborhood ?? '')}`;
 
   // Back keeps the search the user came from (its filters live in the URL).
   function handleBack(event) {
@@ -60,7 +60,7 @@ export default function RestaurantDetailPage() {
         actions={
           <>
             <Link to={visitLink} className="btn btn--primary">
-              Log a visit
+              Log a visit &amp; review
             </Link>
             <ShareButton
               label="Share report"
