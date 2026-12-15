@@ -27,7 +27,6 @@
 .score-tile__unit {
   margin-left: 1px;
   font-weight: 600;
-  opacity: 0.8;
 }
 
 .score-tile--small .score-tile__unit {
