@@ -1,7 +1,7 @@
 import { ObjectId } from 'mongodb';
 import { Router } from 'express';
 
-import { castVote, create, findById, listForUser, remove, update } from './polls.repository.js';
+import { create, findById, listForUser, remove, toggleVote, update } from './polls.repository.js';
 import { parsePollInput, parseVoteInput } from './polls.validation.js';
 import { ValidationError, forbidden, notFound } from '../../lib/errors.js';
 import { toObjectId } from '../../lib/validation.js';
@@ -12,7 +12,9 @@ import { findSummariesByIds } from '../restaurants/restaurants.repository.js';
 const router = Router();
 const userIdOf = (req) => new ObjectId(req.user.id);
 
-// Voter ids never leave the server; the client only learns counts and its own vote.
+// Voter ids never leave the server; the client only learns counts and its own votes.
+const countVoters = (votes) => new Set(votes.map((vote) => String(vote.userId))).size;
+
 function toPublicPoll(poll, userId) {
   return {
     _id: poll._id,
@@ -21,6 +23,7 @@ function toPublicPoll(poll, userId) {
     isCreator: poll.creatorId.equals(userId),
     restaurantIds: poll.restaurantIds,
     totalVotes: poll.votes.length,
+    voterCount: countVoters(poll.votes),
     createdAt: poll.createdAt,
     updatedAt: poll.updatedAt,
   };
@@ -31,7 +34,7 @@ function toPublicPoll(poll, userId) {
 async function toPollDetail(poll, userId) {
   const summaries = await findSummariesByIds(poll.restaurantIds);
   const byId = new Map(summaries.map((r) => [String(r._id), r]));
-  const myVote = poll.votes.find((vote) => vote.userId.equals(userId));
+  const myVotes = poll.votes.filter((vote) => vote.userId.equals(userId));
   const candidates = poll.restaurantIds
     .filter((id) => byId.has(String(id)))
     .map((id) => {
@@ -45,7 +48,7 @@ async function toPollDetail(poll, userId) {
   return {
     poll: toPublicPoll(poll, userId),
     candidates,
-    myVote: myVote ? myVote.restaurantId : null,
+    myVotes: myVotes.map((vote) => vote.restaurantId),
   };
 }
 
@@ -116,7 +119,11 @@ router.post('/:id/vote', async (req, res) => {
   if (!poll.restaurantIds.some((id) => id.equals(restaurantId))) {
     throw new ValidationError({ restaurantId: 'That restaurant isn’t on this poll' });
   }
-  await castVote(poll._id, { id: userIdOf(req), displayName: req.user.displayName }, restaurantId);
+  await toggleVote(
+    poll._id,
+    { id: userIdOf(req), displayName: req.user.displayName },
+    restaurantId,
+  );
   res.json(await toPollDetail(await findById(poll._id), userIdOf(req)));
 });
 
