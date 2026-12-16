@@ -3,6 +3,7 @@
 //   target:  CSS selector of the control to light up (none: the card sits in the middle).
 //   action:  'click' waits for the visitor to press it, 'type' waits for them to type
 //            `demo` into it, 'next' just explains. "Show me" does the action for them.
+//   who:     'member' (signed in only) or 'guest' (signed out only); unset shows to everyone.
 const ANY = /./;
 const DETAIL = /^\/restaurants\/[^/]+$/;
 
@@ -90,26 +91,91 @@ export const TOUR_STEPS = [
     title: 'Neighborhoods, ranked',
     body: 'Cleanest to messiest. Pick any neighborhood to list its kitchens.',
   },
+  // Signed in: open each of your own pages and point at the button that starts it.
   {
+    who: 'member',
+    path: ANY,
+    target: '[data-tour="nav-/visits"]',
+    action: 'click',
+    title: 'Open your Visit Log',
+    body: 'Your meals, each pinned to the kitchen’s record that day. Press Visit Log.',
+  },
+  {
+    who: 'member',
+    path: /^\/visits$/,
+    go: '/visits',
+    target: '.page-header .btn--primary',
+    action: 'next',
+    title: 'Log a meal',
+    body: 'Pick the restaurant, the date, stars and a review. You can edit or delete any visit later from its card.',
+  },
+  {
+    who: 'member',
+    path: /^\/visits$/,
+    go: '/visits',
+    target: '.passport',
+    action: 'next',
+    title: 'Your food passport',
+    body: 'Every review stamps that neighborhood, and milestones earn seals. Below it, a chart plots taste against kitchen cleanliness.',
+  },
+  {
+    who: 'member',
+    path: ANY,
+    target: '[data-tour="nav-/polls"]',
+    action: 'click',
+    title: 'Open Group Picks',
+    body: 'Can’t agree where to eat? Press Group Picks.',
+  },
+  {
+    who: 'member',
+    path: /^\/polls$/,
+    go: '/polls',
+    target: '.page-header .btn--primary',
+    action: 'next',
+    title: 'Start a poll',
+    body: 'Put 2 to 5 places to a vote and share the link. Friends see the kitchens compared side by side.',
+  },
+  {
+    who: 'member',
+    path: ANY,
+    target: '[data-tour="nav-/spots"]',
+    action: 'click',
+    title: 'Open My Spots',
+    body: 'Lists of places you love or want to try. Press My Spots.',
+  },
+  {
+    who: 'member',
+    path: /^\/spots$/,
+    go: '/spots',
+    target: '.page-header .btn--primary',
+    action: 'next',
+    title: 'Make a list',
+    body: 'Name it, like “Date night”, add places with a note, and each shows today’s kitchen score.',
+  },
+  // Signed out: these pages need an account, so the tour points at them and says so.
+  {
+    who: 'guest',
     path: ANY,
     target: '[data-tour="nav-/visits"]',
     action: 'next',
     title: 'Your Visit Log',
-    body: 'Your meals, each pinned to the kitchen’s record that day, plus your food passport and travel chart.',
+    body: 'Log meals pinned to the kitchen’s record that day, and fill a food passport. Sign in to start.',
   },
   {
+    who: 'guest',
     path: ANY,
     target: '[data-tour="nav-/polls"]',
     action: 'next',
     title: 'Group Picks',
-    body: 'Can’t agree where to eat? Put a few places to a vote and compare their kitchens side by side.',
+    body: 'Put a few places to a vote and compare their kitchens side by side. Sign in to start a poll.',
   },
   {
+    who: 'guest',
     path: ANY,
     target: '[data-tour="nav-/spots"]',
     action: 'next',
     title: 'My Spots',
-    body: 'Lists of places you love or want to try, each with today’s kitchen score.',
+    body: 'Lists of places you love or want to try, each with today’s kitchen score. Sign in to make one.',
   },
   {
     path: ANY,

@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { useAuth } from '../hooks/useAuth.js';
 import { TOUR_STEPS } from './tourSteps.js';
 import './Tour.css';
 
@@ -59,11 +60,17 @@ function cardPosition(rect, height) {
 export default function Tour() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const { user } = useAuth();
+  // Signed-in visitors get stops on their own pages; guests get a pointer to each instead.
+  const steps = useMemo(
+    () => TOUR_STEPS.filter((s) => !s.who || s.who === (user ? 'member' : 'guest')),
+    [user],
+  );
   const [index, setIndex] = useState(null);
   const [rect, setRect] = useState(null);
   const [cardHeight, setCardHeight] = useState(260);
   const cardRef = useRef(null);
-  const step = index === null ? null : TOUR_STEPS[index];
+  const step = index === null ? null : steps[index];
   const here = step ? step.path.test(pathname) : false;
 
   const close = useCallback(() => {
@@ -72,8 +79,8 @@ export default function Tour() {
     setRect(null);
   }, []);
   const next = useCallback(() => {
-    setIndex((i) => (i === null || i >= TOUR_STEPS.length - 1 ? null : i + 1));
-  }, []);
+    setIndex((i) => (i === null || i >= steps.length - 1 ? null : i + 1));
+  }, [steps]);
 
   // Start on a first visit to the homepage, and whenever "Take the tour" is pressed.
   useEffect(() => {
@@ -93,8 +100,8 @@ export default function Tour() {
   }, []);
 
   useEffect(() => {
-    if (index === TOUR_STEPS.length - 1) markSeen();
-  }, [index]);
+    if (index === steps.length - 1) markSeen();
+  }, [index, steps.length]);
 
   // Follow the lit control as the page scrolls, resizes or animates.
   useLayoutEffect(() => {
@@ -185,7 +192,7 @@ export default function Tour() {
 
   const lit = here && step.target ? rect : null;
   const card = cardPosition(lit, cardHeight);
-  const last = index === TOUR_STEPS.length - 1;
+  const last = index === steps.length - 1;
   let nextLabel = 'Next';
   if (index === 0) nextLabel = 'Start the tour';
   else if (last) nextLabel = 'Finish';
@@ -223,10 +230,10 @@ export default function Tour() {
         <div className="tour__band">
           <span>Your itinerary</span>
           <span>
-            Stop {index + 1} of {TOUR_STEPS.length}
+            Stop {index + 1} of {steps.length}
           </span>
         </div>
-        <span className="tour__progress" style={{ '--done': (index + 1) / TOUR_STEPS.length }} />
+        <span className="tour__progress" style={{ '--done': (index + 1) / steps.length }} />
         <h2 id="tour-title" className="tour__title">
           {step.title}
         </h2>
