@@ -273,7 +273,11 @@ export default function VisitLogPage() {
           <h2 className="visit-log__month-title">{group.label}</h2>
           <ul className="visit-log__list">
             {group.visits.map((visit) => (
-              <li key={visit._id} id={`visit-${visit._id}`}>
+              <li
+                key={visit._id}
+                id={`visit-${visit._id}`}
+                className={editing?._id === visit._id ? 'visit-log__editing' : undefined}
+              >
                 {/* Edit happens in place, where the user clicked, not at the top of the page. */}
                 {editing?._id === visit._id ? (
                   <VisitForm

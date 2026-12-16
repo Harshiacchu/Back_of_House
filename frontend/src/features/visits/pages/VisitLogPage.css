@@ -7,6 +7,11 @@
   list-style: none;
 }
 
+/* The edit form needs the whole row: a 300px card is too narrow for its fields and stamp stub. */
+.visit-log__editing {
+  grid-column: 1 / -1;
+}
+
 .visit-log__overview {
   display: grid;
   gap: 20px;
