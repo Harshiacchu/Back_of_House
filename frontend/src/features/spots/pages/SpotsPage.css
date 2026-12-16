@@ -2,3 +2,8 @@
   display: grid;
   gap: var(--space-4);
 }
+
+/* Header to first section is 40px on every page: 16px margin + the 24px grid gap. */
+.spots-page > .page-header {
+  margin-bottom: var(--space-3);
+}

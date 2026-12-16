@@ -162,12 +162,6 @@
 
 .tour__skip {
   margin-right: auto;
-  padding: 6px 2px;
-  border: 0;
-  background: none;
-  color: var(--color-text-secondary);
-  font-size: 0.875rem;
-  text-decoration: underline;
 }
 
 @media (prefers-reduced-motion: reduce) {

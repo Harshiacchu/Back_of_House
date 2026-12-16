@@ -55,22 +55,27 @@ over time.
 
 ## 4. Design mockups
 
-Mockups live in [`docs/mockups/`](mockups/). They are captured from the working app, using demo
-accounts for the three personas, so they show the design as built: system type, near-black text
-on white and light grey, one blue for actions, and colour only where it carries meaning
-(green / orange / red for severity, arrows for trajectory).
+Mockups live in [`docs/mockups/`](mockups/). They are captured from the working app (day theme,
+1280 px wide), using demo accounts for the three personas, so they show the design as built:
+Fraunces headings and Inter text on warm paper, one copper accent for actions, and colour only
+where it carries meaning (green / amber / red for severity, arrows for trajectory).
 
 | Screen                | Persona | Mockup                                                   |
 | --------------------- | ------- | -------------------------------------------------------- |
 | Home + instructions   | Anyone  | [`home.png`](mockups/home.png)                           |
+| Night theme           | Anyone  | [`home-dark.png`](mockups/home-dark.png)                 |
+| Guided tour           | Anyone  | [`tour.png`](mockups/tour.png)                           |
 | Sign in               | Anyone  | [`login.png`](mockups/login.png)                         |
 | Sign up               | Anyone  | [`register.png`](mockups/register.png)                   |
 | Email code            | Anyone  | [`verify.png`](mockups/verify.png)                       |
 | Kitchen Reports       | Priya   | [`restaurants.png`](mockups/restaurants.png)             |
 | Kitchen Weather       | Priya   | [`kitchen-weather.png`](mockups/kitchen-weather.png)     |
 | Kitchen Report detail | Priya   | [`restaurant-detail.png`](mockups/restaurant-detail.png) |
+| Google reviews        | Priya   | [`google-reviews.png`](mockups/google-reviews.png)       |
+| Insights              | Priya   | [`insights.png`](mockups/insights.png)                   |
 | Visit Log             | Dana    | [`visits.png`](mockups/visits.png)                       |
-| Taste × Kitchen map   | Dana    | [`visits-taste-map.png`](mockups/visits-taste-map.png)   |
+| Food passport         | Dana    | [`passport.png`](mockups/passport.png)                   |
+| Travel chart          | Dana    | [`visits-taste-map.png`](mockups/visits-taste-map.png)   |
 | Log a visit           | Dana    | [`visit-form.png`](mockups/visit-form.png)               |
 | Group Picks           | Marcus  | [`polls.png`](mockups/polls.png)                         |
 | Poll + comparison     | Priya   | [`poll-detail.png`](mockups/poll-detail.png)             |
@@ -79,9 +84,21 @@ on white and light grey, one blue for actions, and colour only where it carries 
 
 ### Home + instructions
 
-The product-page intro: what Back of House does and where to start.
+The homepage is one trip across Boston. It opens on a flyover of the real city map, where every
+light is a kitchen coloured by its latest inspection, and continues down the page as a departures
+board (violation codes decoded), a boarding pass (how the score works), postcards (the features)
+and a passport (where to start).
 
 ![Home page](mockups/home.png)
+
+Every page has a tuned night theme; the toggle sits in the top bar.
+
+![Home page, night theme](mockups/home-dark.png)
+
+A first-visit guided tour lights up one real control at a time and waits for the visitor to use
+it, or shows them with **Show me**. It can be restarted from the footer on every page.
+
+![Guided tour](mockups/tour.png)
 
 ### Sign in and sign up
 
@@ -111,6 +128,16 @@ every violation decoded into plain English.
 
 ![Kitchen Report detail](mockups/restaurant-detail.png)
 
+Below the inspection record, Google's rating and recent reviews sit beside a verdict that weighs
+both, such as "Two sides of the story: solid reviews and a clean kitchen."
+
+![Google reviews on a report](mockups/google-reviews.png)
+
+Insights answers "how is the whole city doing?": headline numbers, key findings, where kitchens
+are heading, neighborhoods ranked, and inspections over time.
+
+![Insights](mockups/insights.png)
+
 ### Visit Log (story 3)
 
 Dana's meals, each paired with what the kitchen's inspection record looked like on that day,
@@ -119,13 +146,19 @@ Add, edit and delete visits from this page.
 
 ![Visit Log](mockups/visits.png)
 
-The Taste × Kitchen map plots every meal by rating and kitchen score. Picking a dot or a corner
+Each review stamps its neighborhood in a food passport and earns seals such as First review and
+Explorer.
+
+![Food passport](mockups/passport.png)
+
+The travel chart (Taste × Kitchen) plots every meal by rating and kitchen score. Picking a dot or a corner
 (Keepers, Worth a second look, Clean but forgettable, Skip next time) filters the log and jumps
 to that visit.
 
-![Taste × Kitchen map](mockups/visits-taste-map.png)
+![Travel chart](mockups/visits-taste-map.png)
 
-Logging a visit: pick the restaurant, then the date, dish, stars and notes.
+Logging a visit: pick the restaurant, then the date, dish, stars and review. A live preview shows
+the passport stamp it will earn.
 
 ![Log a visit form](mockups/visit-form.png)
 
@@ -138,7 +171,7 @@ voted in (view and vote only).
 
 The shared poll page. Each candidate's severity, trend and last inspection sit side by side,
 with live vote counts, who voted for what, and "Most votes" / "Cleanest kitchen" highlights.
-The blue outline marks the viewer's own vote, which they can change any time.
+The filled copper button marks the viewer's own pick, which they can change any time.
 
 ![Poll with side-by-side comparison](mockups/poll-detail.png)
 
@@ -164,21 +197,25 @@ comparison or your lists. Secondary information (dates, counts, footnotes) is sm
 On a restaurant report, the severity score and trajectory sit above the violation list because
 they answer "is this kitchen clean?" at a glance.
 
-**Alignment and spacing.** Content sits in one centred column (`--content-width`, 1024 px) with
+**Alignment and spacing.** Content sits in one centred column (`--content-width`, 1200 px) with
 left-aligned text. Spacing comes from a seven-step scale (`--space-1` to `--space-7`, 4 px to
-112 px), so gaps repeat instead of drifting. Cards are white, rounded 18 to 28 px, with no
-borders, on the light-grey app background.
+112 px), so gaps repeat instead of drifting: every page header sits 40 px above its first section,
+and sections sit 24 px apart. Cards are rounded surfaces a shade lighter than the page, so they
+lift off the background without heavy borders.
 
-**Colour.** The palette is neutral, so the colours that do appear carry meaning:
+**Colour.** The palette is warm and food-led: paper and ink by day, deep harbour navy by night,
+with one copper accent taken from the route line on the homepage map. Because everything else is
+neutral, the colours that do appear carry meaning, and each role looks the same on every page:
 
-| Role               | Token                                   | Used for                                 |
-| ------------------ | --------------------------------------- | ---------------------------------------- |
-| Approve / primary  | `--color-accent` (blue)                 | Save, Create, Vote, Share                |
-| Cancel / secondary | `.btn--ghost` (white, grey outline)     | Cancel, Keep, Edit                       |
-| Destructive        | `--color-danger` (red, `.btn--danger`)  | "Yes, delete" in polls, lists and visits |
-| Links              | `--color-link`                          | Navigation inside text                   |
-| Severity           | green / orange / red with a tinted fill | Low, medium and high kitchen severity    |
-| Trajectory         | green / grey / red with ↑ → ↓ arrows    | Improving, Steady, Slipping              |
+| Role              | Token                                  | Used for                                 |
+| ----------------- | -------------------------------------- | ---------------------------------------- |
+| Approve / primary | `--color-accent` (copper, white text)  | Save, Create, Sign in, Log a visit       |
+| Secondary         | `.btn--secondary` (copper outline)     | Share, Copy link, Directions, Vote       |
+| Cancel / neutral  | `.btn--ghost` (surface, grey outline)  | Cancel, Keep, Edit, Skip tour            |
+| Destructive       | `--color-danger` (red, `.btn--danger`) | "Yes, delete" in polls, lists and visits |
+| Links             | `--color-link`                         | Navigation inside text                   |
+| Severity          | green / amber / red with a tinted fill | Low, medium and high kitchen severity    |
+| Trajectory        | green / grey / red with ↑ → ↓ arrows   | Improving, Steady, Slipping              |
 
 Colour never carries meaning alone: severity badges also print the score and a word, and
 trajectory badges print an arrow and a label.
@@ -210,9 +247,12 @@ order. Landmarks: `header`/`nav`, `main`, `footer`. Every input has a `<label>`.
 images use `alt=""`. Vote buttons read "Vote for this: _restaurant_" so the spoken name matches
 the visible label.
 
-**Results.** Group Picks and My Spots pass axe with no violations. The remaining shared-style
-issues (one grey token below 4.5:1, one link without an underline) are listed with fixes in
-[`docs/tasks/ayush.md`](tasks/ayush.md#requests-for-harshitha).
+**Results.** axe-core reports no violations on any page, in both themes, signed in and out, with
+forms, confirms and the guided tour open. The earlier shared-style issues (one grey token below
+4.5:1, one link without an underline) are fixed. Every feature was also run with the keyboard
+alone, reaching each control only with Tab: search and suggestions, filters, reports, the visit
+form, polls and votes, lists, the map controls and the tour. **Escape** closes the visit form and
+returns focus to the button that opened it.
 
 ## 7. Usability study
 

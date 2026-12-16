@@ -69,7 +69,7 @@ export default function RestaurantDetailPage() {
             </Link>
             <ShareButton
               label="Share report"
-              className="btn restaurant-detail__share"
+              className="btn btn--secondary"
               makeImage={async () => ({
                 blob: await drawKitchenCard(data),
                 fileName: `${toFileSlug(restaurant.name)}-kitchen-report.png`,
@@ -77,10 +77,10 @@ export default function RestaurantDetailPage() {
                 url: window.location.href,
               })}
             />
-            <CopyLinkButton className="btn restaurant-detail__share" />
+            <CopyLinkButton className="btn btn--secondary" />
             {restaurant.address && (
               <a
-                className="btn restaurant-detail__share"
+                className="btn btn--secondary"
                 href={directionsUrl(restaurant)}
                 target="_blank"
                 rel="noreferrer"

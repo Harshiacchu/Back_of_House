@@ -17,7 +17,7 @@ export default function ShareLinkButton() {
 
   return (
     <div className="share-link">
-      <button type="button" className="btn btn--primary" onClick={handleCopy}>
+      <button type="button" className="btn btn--secondary" onClick={handleCopy}>
         {status === 'copied' ? '✓ Link copied' : 'Copy share link'}
       </button>
       <output className="share-link__hint">

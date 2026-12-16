@@ -5,7 +5,7 @@
   background: linear-gradient(
     90deg,
     var(--color-bg-alt) 25%,
-    var(--color-hairline) 37%,
+    color-mix(in srgb, var(--color-accent) 14%, var(--color-bg-alt)) 37%,
     var(--color-bg-alt) 63%
   );
   background-size: 400% 100%;

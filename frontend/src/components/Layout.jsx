@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation, useNavigationType } from 'react-router-dom';
 
 import LoadingState from './LoadingState.jsx';
@@ -9,6 +9,9 @@ import './Layout.css';
 
 // Pages that draw edge to edge (no centred content column).
 const FULL_BLEED = new Set(['/', '/login', '/register', '/verify']);
+
+const firstPath = window.location.pathname;
+let hasNavigated = false;
 
 export default function Layout() {
   const { pathname } = useLocation();
@@ -24,11 +27,12 @@ export default function Layout() {
   // page, and Tab carries on from there instead of from the link that was clicked. A page
   // that already put focus inside itself (an opened form, say) keeps it. Lazy pages and
   // pages that fetch before showing their title get up to two seconds to render it.
-  const firstPage = useRef(true);
   useEffect(() => {
-    if (firstPage.current) {
-      firstPage.current = false;
-      return undefined;
+    // The page the visitor arrived on keeps the browser's own focus, so the first Tab lands on
+    // "Skip to content". Tracked at module level: Layout can mount more than once on load.
+    if (!hasNavigated) {
+      if (pathname === firstPath) return undefined;
+      hasNavigated = true;
     }
     let tries = 0;
     let timer;
