@@ -26,6 +26,11 @@ const DWELL_S = 4.2; // time spent over each neighborhood
 const TILT = 52;
 const MIN_KITCHENS = 5; // smaller groups (e.g. two Chestnut Hill kitchens) get no pin
 const LABEL_GAP = 26;
+// The raised photo over the visited pin (see .flyover__head): 88px across, its bottom 164px
+// tall with the stem, plus a little air. Labels start 12px right of their pin.
+const HEAD_HALF_WIDTH = 50;
+const HEAD_HEIGHT = 172;
+const LABEL_OFFSET = 12;
 
 const percent = (part, whole) => (whole ? Math.round((part / whole) * 100) : 0);
 const prefersReducedMotion = () =>
@@ -81,6 +86,7 @@ export default function Flyover({ children }) {
   const planeRef = useRef(null);
   const jetRef = useRef(null);
   const pinRefs = useRef([]);
+  const labelWidths = useRef([]);
   // Mutable animation state, read by the frame loop without re-rendering.
   const anim = useRef({ start: 0, flightStart: 0, from: null, prev: 0, size: [0, 0], active: 0 });
 
@@ -208,13 +214,23 @@ export default function Flyover({ children }) {
         .sort(
           (p, q) => (q.i === a.active) - (p.i === a.active) || q.stop.kitchens - p.stop.kitchens,
         );
+      let head = null;
       for (const { i, p } of order) {
         const el = pinRefs.current[i];
         if (!el) continue;
         const onScreen = p.x > view.panelEdge && p.x < width + 40 && p.y > -40 && p.y < height + 40;
-        const clear = placed.every(
-          ([x, y]) => Math.abs(x - p.x) > 90 || Math.abs(y - p.y) > LABEL_GAP,
-        );
+        // A label also has to stay out from under the raised photo over the visited pin.
+        labelWidths.current[i] ??= el.querySelector('.flyover__label')?.offsetWidth ?? 120;
+        const underHead =
+          head &&
+          p.y > head.y - HEAD_HEIGHT &&
+          p.y < head.y + LABEL_GAP &&
+          p.x + LABEL_OFFSET < head.x + HEAD_HALF_WIDTH &&
+          p.x + LABEL_OFFSET + labelWidths.current[i] > head.x - HEAD_HALF_WIDTH;
+        const clear =
+          !underHead &&
+          placed.every(([x, y]) => Math.abs(x - p.x) > 90 || Math.abs(y - p.y) > LABEL_GAP);
+        if (i === a.active) head = p;
         if (onScreen && (clear || i === a.active)) placed.push([p.x, p.y]);
         el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
         el.style.zIndex = String(i === a.active ? 2000 : Math.round(1000 + p.z));
