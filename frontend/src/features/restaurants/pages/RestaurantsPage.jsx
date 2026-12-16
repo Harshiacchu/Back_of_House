@@ -6,7 +6,7 @@ import EmptyState from '../../../components/EmptyState.jsx';
 import ErrorMessage from '../../../components/ErrorMessage.jsx';
 import PageHeader from '../../../components/PageHeader.jsx';
 import Pagination from '../../../components/Pagination.jsx';
-import { useCursorPagination } from '../../../hooks/useCursorPagination.js';
+import { PAGE_KEYS, useCursorPagination } from '../../../hooks/useCursorPagination.js';
 import { useDebouncedValue } from '../../../hooks/useDebouncedValue.js';
 import { useDocumentTitle } from '../../../hooks/useDocumentTitle.js';
 import { useFetch } from '../../../hooks/useFetch.js';
@@ -20,6 +20,7 @@ import { DEFAULT_PAGE_SIZE, PAGE_SIZES, SORT_OPTIONS } from '../searchOptions.js
 import './RestaurantsPage.css';
 
 const MAX_SKELETONS = 6;
+const NO_COUNT = Promise.resolve(null);
 
 // Filters live in the URL, so Back from a report returns to the same search.
 function readFilters(params) {
@@ -48,9 +49,14 @@ export default function RestaurantsPage() {
       setParams(
         (prev) => {
           const next = new URLSearchParams(prev);
-          Object.entries(patch).forEach(([key, value]) =>
-            value ? next.set(key, value) : next.delete(key),
-          );
+          let changed = false;
+          Object.entries(patch).forEach(([key, value]) => {
+            if ((prev.get(key) ?? '') !== (value || '')) changed = true;
+            if (value) next.set(key, value);
+            else next.delete(key);
+          });
+          // A different search starts again at page 1.
+          if (changed) PAGE_KEYS.forEach((key) => next.delete(key));
           return next;
         },
         { replace: true },
@@ -61,8 +67,7 @@ export default function RestaurantsPage() {
     updateParams({ q });
   }, [q, updateParams]);
 
-  const searchKey = JSON.stringify({ q, ...filters });
-  const pages = useCursorPagination(searchKey);
+  const pages = useCursorPagination();
 
   const { data: hoods } = useFetch(getNeighborhoods);
   const loader = useCallback(
@@ -82,8 +87,29 @@ export default function RestaurantsPage() {
   );
   const { data, error, loading, reload } = useFetch(loader);
 
+  // The API counts matches on page 1 only. A shared link that opens on a later page asks for
+  // the count once (one row, cached on the server) so the page can still say "of 3,334".
+  const needsCount = Boolean(pages.cursor) && pages.knownTotal == null;
+  const countLoader = useCallback(
+    (signal) =>
+      needsCount
+        ? searchRestaurants(
+            {
+              q,
+              neighborhood: filters.neighborhood,
+              trajectory: filters.trajectory,
+              sort: filters.sort,
+              limit: 1,
+            },
+            signal,
+          )
+        : NO_COUNT,
+    [needsCount, q, filters],
+  );
+  const { data: counted } = useFetch(countLoader);
+
   const items = data?.items ?? [];
-  const total = data?.total ?? pages.knownTotal;
+  const total = data?.total ?? pages.knownTotal ?? counted?.total ?? null;
   const from = pages.pageIndex * filters.size + 1;
 
   const showResults = () =>
@@ -175,6 +201,7 @@ export default function RestaurantsPage() {
                 total={total}
                 hasPrevious={pages.pageIndex > 0}
                 hasNext={Boolean(data.nextCursor)}
+                previousLabel={pages.previousLabel}
                 onPrevious={() => goTo(pages.previous)}
                 onNext={() => goTo(() => pages.next(data.nextCursor, total))}
               />
