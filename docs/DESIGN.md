@@ -295,8 +295,8 @@ for and what you expect to happen. There are no wrong answers, and you can stop 
 
 - What each participant did, said and struggled with in each module (from the notes and the
   recording).
-- Post-test questionnaire on a 1 to 5 Likert scale: how effective and how easy to use the
-  application was, and final comments.
+- Post-test questionnaire on a 1 to 5 Likert scale: one rating per task (T1 to T6, sent as a
+  short follow-up after the session), the overall effectiveness and ease, and final comments.
 - Each finding is given a MoSCoW priority and traced to the change it led to.
 
 ### Participants
@@ -317,6 +317,19 @@ for and what you expect to happen. There are no wrong answers, and you can stop 
 | Rutul       | Effective 4, easy 4  | Green bar on a failed inspection; dot sizes  | Not stated                        |
 | Priya       | 4.5                  | Score read like a decimal or a temperature   | Official data source; Group Picks |
 | Kunj        | 4.5                  | Dot meaning on the map; filters vs. the list | Map timeline playback             |
+
+Per-task ratings (1-5):
+
+| Task | Rutul | Priya | Kunj | Mean |
+| ---- | ----- | ----- | ---- | ---- |
+| T1   | 4     | 4.5   | 4.5  | 4.33 |
+| T2   | 5     | 4.5   | 4.5  | 4.67 |
+| T3   | 5     | 4.5   | 5    | 4.83 |
+| T4   | 5     | 5     | 5    | 5.00 |
+| T5   | 4.5   | 4.5   | 4.5  | 4.50 |
+| T6   | 5     | 5     | 5    | 5.00 |
+
+T1 (Kitchen Reports) scored lowest, which is where most findings came from.
 
 All three worked through Kitchen Reports, Visit Log, Group Picks and My Spots. Every first
 confusion was on Kitchen Reports (the map or the score).
