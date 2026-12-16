@@ -20,9 +20,9 @@ import {
 import FlyoverMap from './FlyoverMap.jsx';
 import './Flyover.css';
 
-const INTRO_S = 3.2; // top-down city view tilting into the first stop
-const FLIGHT_S = 1.5; // flying between two neighborhoods
-const DWELL_S = 4.2; // time spent over each neighborhood
+const INTRO_S = 2.2; // top-down city view tilting into the first stop
+const FLIGHT_S = 1.4; // flying between two neighborhoods
+const DWELL_S = 2.6; // time spent over each neighborhood
 const TILT = 52;
 const MIN_KITCHENS = 5; // smaller groups (e.g. two Chestnut Hill kitchens) get no pin
 const LABEL_GAP = 26;
@@ -31,6 +31,9 @@ const LABEL_GAP = 26;
 const HEAD_HALF_WIDTH = 50;
 const HEAD_HEIGHT = 172;
 const LABEL_OFFSET = 12;
+
+// How long the current stop lasts before the plane leaves for the next one.
+const legSeconds = (firstLeg) => (firstLeg ? INTRO_S : 0) + FLIGHT_S + DWELL_S;
 
 const percent = (part, whole) => (whole ? Math.round((part / whole) * 100) : 0);
 const prefersReducedMotion = () =>
@@ -81,6 +84,8 @@ export default function Flyover({ children }) {
   const { dots, counts, stops, error } = useCityData();
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(() => !prefersReducedMotion());
+  // Whether the plane has left the opening view yet (the first leg includes the tilt-in).
+  const [flown, setFlown] = useState(false);
 
   const stageRef = useRef(null);
   const planeRef = useRef(null);
@@ -102,6 +107,7 @@ export default function Flyover({ children }) {
       a.active = (index + stopCount) % stopCount;
       a.flightStart = performance.now();
       setActive(a.active);
+      setFlown(true);
     },
     [stopCount],
   );
@@ -109,10 +115,9 @@ export default function Flyover({ children }) {
   // Auto-advance through the neighborhoods while playing.
   useEffect(() => {
     if (!playing || !stopCount) return undefined;
-    const intro = anim.current.flightStart === 0 ? INTRO_S : 0;
-    const timer = setTimeout(() => goTo(active + 1), (intro + FLIGHT_S + DWELL_S) * 1000);
+    const timer = setTimeout(() => goTo(active + 1), legSeconds(!flown) * 1000);
     return () => clearTimeout(timer);
-  }, [playing, active, stopCount, goTo]);
+  }, [playing, active, stopCount, goTo, flown]);
 
   // The frame loop: moves the camera, the plane and the pins by writing styles directly.
   useEffect(() => {
@@ -321,6 +326,14 @@ export default function Flyover({ children }) {
         <div className="flyover__card" aria-live="polite">
           {current ? (
             <>
+              {playing && (
+                <span
+                  key={active}
+                  className="flyover__progress"
+                  style={{ animationDuration: `${legSeconds(!flown)}s` }}
+                  aria-hidden="true"
+                />
+              )}
               <p className="flyover__card-kicker">
                 Now over · stop {active + 1} of {stopCount}
               </p>
@@ -369,7 +382,11 @@ export default function Flyover({ children }) {
           <button
             type="button"
             className="flyover__ctrl flyover__ctrl--wide"
-            onClick={() => setPlaying((p) => !p)}
+            onClick={() => {
+              // Play takes off for the next stop at once instead of waiting out this one.
+              if (!playing) goTo(active + 1);
+              setPlaying((p) => !p);
+            }}
             disabled={!stopCount}
           >
             {playing ? 'Pause tour' : 'Play tour'}

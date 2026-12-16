@@ -5,7 +5,13 @@
 }
 
 .layout--app {
-  background: var(--color-bg-alt);
+  background:
+    radial-gradient(1200px 500px at 85% -10%, var(--color-focus-ring), transparent 70%),
+    var(--color-bg);
+}
+
+.layout__page {
+  animation: page-in 0.5s var(--ease-out) backwards;
 }
 
 .layout__skip {
@@ -37,6 +43,7 @@
 .layout__footer {
   border-top: 1px solid var(--color-hairline);
   background: var(--color-bg-alt);
+  transition: background-color 0.4s ease;
   color: var(--color-text-tertiary);
   font-size: 0.75rem;
   line-height: 1.5;
@@ -48,5 +55,12 @@
   gap: var(--space-2);
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-4) 22px;
+  padding: var(--space-5) 22px;
+}
+
+.layout__footer-brand {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0;
+  color: var(--color-text);
 }

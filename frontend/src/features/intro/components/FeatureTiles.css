@@ -1,39 +1,54 @@
 .tiles {
-  padding: var(--section-pad) 22px;
-  background: var(--color-bg);
-}
-
-.tiles__inner {
   display: grid;
-  gap: var(--space-5);
-  max-width: var(--wide-width);
-  margin: 0 auto;
+  gap: var(--space-6);
 }
 
-.tiles__title {
-  max-width: 12em;
-  font-size: clamp(2.6rem, 6vw, 4.5rem);
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1;
-}
-
-.tiles__grid {
+/* Four destinations on one stretch of route: the dashed line runs through their stops. */
+.tiles__route {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.tiles__grid > .reveal {
+.tiles__route::before {
+  position: absolute;
+  /* Through the stops: a 190px photo (always full size where this line shows) plus its stem. */
+  top: 245px;
+  right: 12.5%;
+  left: 12.5%;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--color-route) 0 6px, transparent 6px 14px);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s var(--ease-out);
+  content: '';
+}
+
+.tiles__route.is-in::before {
+  transform: scaleX(1);
+}
+
+.tiles__route > li {
   display: grid;
 }
 
-.tiles .feature-tile {
-  background: var(--color-bg-alt);
+@media (width <= 1100px) {
+  .tiles__route {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-6);
+  }
+
+  .tiles__route::before {
+    display: none;
+  }
 }
 
-@media (width <= 760px) {
-  .tiles__grid {
+@media (width <= 560px) {
+  .tiles__route {
     grid-template-columns: 1fr;
   }
 }

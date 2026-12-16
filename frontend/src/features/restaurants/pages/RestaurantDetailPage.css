@@ -9,12 +9,14 @@
 }
 
 .restaurant-detail__share {
-  background: color-mix(in srgb, var(--color-text-inverse) 14%, transparent);
-  color: var(--color-text-inverse);
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 .restaurant-detail__share:hover {
-  background: color-mix(in srgb, var(--color-text-inverse) 22%, transparent);
+  border-color: var(--color-accent);
+  background: var(--color-track);
 }
 
 .restaurant-detail__section {

@@ -5,9 +5,11 @@ import { useAuth } from '../../../hooks/useAuth.js';
 import { useDocumentTitle } from '../../../hooks/useDocumentTitle.js';
 import AuthShell from '../components/AuthShell.jsx';
 import FormAlert from '../components/FormAlert.jsx';
+import PasswordChecklist from '../components/PasswordChecklist.jsx';
 import PasswordField from '../components/PasswordField.jsx';
 import SubmitButton from '../components/SubmitButton.jsx';
 import TextField from '../components/TextField.jsx';
+import { passwordProblem } from '../passwordRules.js';
 import './RegisterPage.css';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -18,7 +20,8 @@ function checkFields({ displayName, email, password }) {
   const errors = {};
   if (!displayName.trim()) errors.displayName = 'Enter your name';
   if (!EMAIL.test(email.trim())) errors.email = 'Enter a valid email address';
-  if (password.length < 8) errors.password = 'Use at least 8 characters';
+  const problem = passwordProblem(password, email.trim());
+  if (problem) errors.password = problem;
   return errors;
 }
 
@@ -29,6 +32,7 @@ export default function RegisterPage() {
   const [error, setError] = useState(null);
   const [fieldErrors, setFieldErrors] = useState({});
   const [busy, setBusy] = useState(false);
+  const [password, setPassword] = useState('');
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -88,9 +92,11 @@ export default function RegisterPage() {
         />
         <PasswordField
           autoComplete="new-password"
-          hint="At least 8 characters."
           error={fieldErrors.password}
+          describedBy="password-needs"
+          onChange={(e) => setPassword(e.target.value)}
         />
+        <PasswordChecklist id="password-needs" password={password} />
         <SubmitButton busy={busy} busyLabel="Creating account…">
           Continue
         </SubmitButton>

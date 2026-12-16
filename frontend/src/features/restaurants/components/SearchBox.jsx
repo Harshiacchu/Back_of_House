@@ -45,9 +45,15 @@ export default function SearchBox({ value, neighborhood = '', onChange }) {
       setActive((i) => Math.max(i - 1, -1));
     } else if (event.key === 'Escape') {
       setOpen(false);
-    } else if (event.key === 'Enter' && activeIndex >= 0) {
+    } else if (event.key === 'Enter') {
       event.preventDefault();
-      navigate(`/restaurants/${suggestions[activeIndex]._id}`);
+      // A highlighted suggestion opens its report; otherwise Enter means "show me the
+      // results", so the list closes and the filtered cards below stay in view.
+      if (activeIndex >= 0) navigate(`/restaurants/${suggestions[activeIndex]._id}`);
+      else {
+        setOpen(false);
+        setActive(-1);
+      }
     }
   }
 

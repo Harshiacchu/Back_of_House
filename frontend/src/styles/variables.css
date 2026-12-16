@@ -1,76 +1,81 @@
-/* Design tokens. Quiet, product-page aesthetic: neutral greys, one blue for action,
-   Fraunces headings over Inter text. Components use these tokens, never raw colours.
-   Dark mode (below) swaps the colour tokens only; spacing, type and shape stay the same. */
+/* Design tokens. Back of House reads like a city map of its kitchens: by day an ivory paper
+   map in ink, by night the flyover's navy-black with champagne light. Bodoni headings over
+   Inter text. Components use these tokens, never raw colours. Night (below) swaps colour
+   tokens only; spacing, type and shape stay the same. */
 :root {
   color-scheme: light;
+  /* Day: the city on paper. Ivory stock, ink type, copper for action (a kitchen's pots). */
   /* Surfaces */
-  --color-bg: #ffffff;
-  --color-bg-alt: #f5f5f7;
-  --color-bg-dark: #000000;
-  --color-surface: #ffffff;
-  --color-surface-dark: #1d1d1f;
+  --color-bg: #f6f1e7;
+  --color-bg-alt: #efe8da;
+  --color-bg-dark: #0b1015;
+  --color-surface: #fcf9f3;
+  --color-surface-dark: #161513;
 
   /* Text */
-  --color-text: #1d1d1f;
-  --color-text-secondary: #6e6e73;
-  --color-text-tertiary: #6e6e73;
+  --color-text: #1b1a18;
+  --color-text-secondary: #57524a;
+  --color-text-tertiary: #645e54;
   /* Lighter tertiary step for text on dark panels and share cards. */
-  --color-text-tertiary-on-dark: #a1a1a6;
-  --color-text-inverse: #f5f5f7;
-  --color-danger: #c4001a;
-  --color-danger-hover: #a30016;
+  --color-text-tertiary-on-dark: #b3aa9b;
+  --color-text-inverse: #f6f1e7;
+  --color-danger: #a8322a;
+  --color-danger-hover: #8c271f;
   /* Text on a solid status colour (trend bars and the like). */
   --color-on-solid: #ffffff;
   --color-on-dark: #ffffff;
   --color-on-dark-secondary: rgb(255 255 255 / 80%);
-  --color-hairline-dark: rgb(255 255 255 / 20%);
-  --color-highlight: #ffb340;
-  --color-border: #d2d2d7;
-  --color-hairline: rgb(0 0 0 / 8%);
-  --color-track: rgb(0 0 0 / 6%);
-  --color-nav-bg: rgb(255 255 255 / 80%);
-  --color-nav-link: rgb(0 0 0 / 72%);
-  --color-glass: rgb(255 255 255 / 88%);
-  --color-dark-hover: #424245;
-  --color-scrim-soft: rgb(0 0 0 / 15%);
-  --color-scrim: rgb(0 0 0 / 62%);
-  --color-scrim-strong: rgb(0 0 0 / 80%);
+  --color-hairline-dark: rgb(243 237 226 / 18%);
+  --color-highlight: #c98a4b;
+  --color-border: #b9ae9b;
+  --color-hairline: rgb(27 26 24 / 11%);
+  --color-track: rgb(27 26 24 / 7%);
+  --color-nav-bg: rgb(246 241 231 / 84%);
+  --color-nav-link: rgb(27 26 24 / 74%);
+  --color-glass: rgb(252 249 243 / 92%);
+  --color-dark-hover: #3a3631;
+  --color-scrim-soft: rgb(11 16 21 / 15%);
+  --color-scrim: rgb(11 16 21 / 62%);
+  --color-scrim-strong: rgb(11 16 21 / 82%);
 
-  /* Action */
-  --color-accent: #0071e3;
-  --color-accent-hover: #0077ed;
-  --color-link: #0066cc;
-  --color-link-dark: #2997ff;
-  --color-focus: rgb(0 113 227 / 60%);
-  --color-focus-ring: rgb(0 113 227 / 15%);
+  /* Action: copper, with white text on it in both themes. */
+  --color-accent: #8a5320;
+  --color-accent-hover: #74441a;
+  --color-link: #7d4a1c;
+  --color-link-dark: #d8c8b0;
+  --color-focus: rgb(138 83 32 / 70%);
+  --color-focus-ring: rgb(138 83 32 / 18%);
+  /* Champagne: kickers, rules and the route line that runs through every page. */
+  --color-champagne: #7a5a2e;
+  --color-route: rgb(138 83 32 / 55%);
 
-  /* Severity */
-  --color-severity-low: #1f7a37;
-  --color-severity-low-tint: #e9f6ec;
-  --color-severity-medium: #a14a00;
-  --color-severity-medium-tint: #fff2e3;
-  --color-severity-high: #c4001a;
-  --color-severity-high-tint: #ffeaed;
+  /* Severity: the map's own colours (sage clean, amber issues, terracotta serious). */
+  --color-severity-low: #3d6a37;
+  --color-severity-low-tint: #e4ebd9;
+  --color-severity-medium: #8d5212;
+  --color-severity-medium-tint: #f3e5cf;
+  --color-severity-high: #a8322a;
+  --color-severity-high-tint: #f4ddd5;
 
   /* Star ratings */
-  --color-rating: #bf8b2e;
+  --color-rating: #9a6a1c;
 
-  /* Taste map (Visit Log): blue-grey night panel */
-  --color-map-bg: #18212f;
-  --color-map-bg-deep: #0f1622;
-  --color-map-line: rgb(255 255 255 / 14%);
-  --color-map-text: rgb(226 234 245 / 72%);
-  --color-map-zone: rgb(0 113 227 / 22%);
+  /* Taste map (Visit Log): the night map panel */
+  --color-map-bg: #121b23;
+  --color-map-bg-deep: #0b1015;
+  --color-map-line: rgb(216 200 176 / 16%);
+  --color-map-text: rgb(243 237 226 / 74%);
+  --color-map-zone: rgb(201 138 75 / 22%);
 
   /* Trajectory */
-  --color-trend-improving: #1f7a37;
-  --color-trend-steady: #6e6e73;
-  --color-trend-slipping: #c4001a;
+  --color-trend-improving: #3d6a37;
+  --color-trend-steady: #645e54;
+  --color-trend-slipping: #a8322a;
 
-  /* Type: a warm editorial serif for headings (a menu-card feel) paired with a clean,
-     highly legible sans for body text, numbers and controls. */
+  /* Type: Bodoni Moda for every heading, the flyover's high-contrast serif, over Inter for
+     body text, numbers and controls. */
   --font-sans: 'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif;
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-display: 'Bodoni Moda', 'Didot', Georgia, 'Times New Roman', serif;
   /* High-contrast serif for the dark 'noir' features: the homepage flyover and the passport. */
   --font-noir: 'Bodoni Moda', 'Didot', Georgia, serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
@@ -88,10 +93,10 @@
   --radius-sm: 10px;
   --radius: 18px;
   --radius-lg: 28px;
-  --shadow-sm: 0 1px 4px rgb(0 0 0 / 12%);
-  --shadow: 0 2px 12px rgb(0 0 0 / 6%);
-  --shadow-lg: 0 30px 80px rgb(0 0 0 / 14%);
-  --content-width: 1024px;
+  --shadow-sm: 0 1px 3px rgb(27 26 24 / 12%);
+  --shadow: 0 1px 2px rgb(27 26 24 / 5%), 0 10px 30px -12px rgb(27 26 24 / 18%);
+  --shadow-lg: 0 30px 80px -20px rgb(27 26 24 / 30%);
+  --content-width: 1200px;
   --wide-width: 1200px;
   --nav-height: 52px;
   --tap: 44px;
@@ -100,49 +105,57 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Dark mode: set on <html data-theme="dark"> by the theme toggle, or from the system setting.
-   Text colours are lifted so each keeps at least 4.5:1 on the dark surfaces, status tints
-   become deep washes, and the blue action colour stays the same so white button text holds. */
+/* Night: set on <html data-theme="dark"> by the theme toggle, or from the system setting. The
+   flyover's palette: navy-black, ivory ink, champagne. Text keeps at least 4.5:1 on every
+   surface, status tints become deep washes, and copper stays dark enough for white text. */
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --color-bg: #0d0f12;
-  --color-bg-alt: #15181c;
-  --color-bg-dark: #000000;
-  --color-surface: #1c2025;
-  --color-surface-dark: #262a30;
+  --color-bg: #0b1015;
+  --color-bg-alt: #0f151b;
+  --color-bg-dark: #06090c;
+  --color-surface: #151c23;
+  --color-surface-dark: #1e262e;
 
-  --color-text: #f2f2f4;
-  --color-text-secondary: #a9adb4;
-  --color-text-tertiary: #a1a1a6;
-  --color-text-tertiary-on-dark: #a1a1a6;
-  --color-on-solid: #0d0f12;
-  --color-border: #4a5058;
-  --color-hairline: rgb(255 255 255 / 10%);
-  --color-track: rgb(255 255 255 / 9%);
-  --color-nav-bg: rgb(13 15 18 / 82%);
-  --color-nav-link: rgb(255 255 255 / 72%);
-  --color-glass: rgb(28 32 37 / 90%);
-  --color-dark-hover: #d1d1d6;
+  --color-text: #f3ede2;
+  --color-text-secondary: #bdb5a8;
+  --color-text-tertiary: #a99f90;
+  --color-text-tertiary-on-dark: #a99f90;
+  --color-text-inverse: #f3ede2;
+  --color-on-solid: #0b1015;
+  --color-border: #4a525b;
+  --color-hairline: rgb(216 200 176 / 14%);
+  --color-hairline-dark: rgb(216 200 176 / 18%);
+  --color-track: rgb(243 237 226 / 8%);
+  --color-nav-bg: rgb(11 16 21 / 84%);
+  --color-nav-link: rgb(243 237 226 / 74%);
+  --color-glass: rgb(21 28 35 / 92%);
+  --color-dark-hover: #e6ddcd;
+  --color-danger: #b8372c;
+  --color-danger-hover: #9e2d23;
 
-  --color-link: #5eaeff;
-  --color-focus: rgb(94 174 255 / 85%);
-  --color-focus-ring: rgb(94 174 255 / 28%);
+  --color-accent: #9c5e24;
+  --color-accent-hover: #87501d;
+  --color-link: #dcc9aa;
+  --color-focus: rgb(216 200 176 / 85%);
+  --color-focus-ring: rgb(216 200 176 / 25%);
+  --color-champagne: #d8c8b0;
+  --color-route: rgb(216 200 176 / 45%);
 
-  --color-severity-low: #5cc97a;
-  --color-severity-low-tint: #13281a;
-  --color-severity-medium: #f0a050;
-  --color-severity-medium-tint: #2e2111;
-  --color-severity-high: #ff6b7a;
-  --color-severity-high-tint: #3a161b;
+  --color-severity-low: #9fc497;
+  --color-severity-low-tint: #17241a;
+  --color-severity-medium: #e2b07a;
+  --color-severity-medium-tint: #2a2015;
+  --color-severity-high: #ec9480;
+  --color-severity-high-tint: #321a16;
 
-  --color-rating: #e0b354;
+  --color-rating: #dcb984;
 
-  --color-trend-improving: #5cc97a;
-  --color-trend-steady: #a1a1a6;
-  --color-trend-slipping: #ff6b7a;
+  --color-trend-improving: #9fc497;
+  --color-trend-steady: #a99f90;
+  --color-trend-slipping: #ec9480;
 
   --shadow-sm: 0 1px 4px rgb(0 0 0 / 50%);
-  --shadow: 0 2px 12px rgb(0 0 0 / 45%);
-  --shadow-lg: 0 30px 80px rgb(0 0 0 / 60%);
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 12px 32px -12px rgb(0 0 0 / 60%);
+  --shadow-lg: 0 30px 80px -20px rgb(0 0 0 / 70%);
 }

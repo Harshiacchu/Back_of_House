@@ -14,9 +14,8 @@ import {
 import './WeatherMap.css';
 
 const COLUMNS = 26;
-// Same mixes as the legend swatches in KitchenWeather.css.
-const SOFT_RED = 0.4;
-const CALM_GREY = 0.6;
+// Same mix as the legend swatch in KitchenWeather.css: calm dots are a softened sage.
+const SOFT_SAGE = 0.75;
 const token = (name) =>
   getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
 
@@ -56,8 +55,9 @@ export default function WeatherMap({ data, cells, label, selected, onPick }) {
       selected,
       colors: {
         empty: token('color-border'),
-        low: mixColors(token('color-text-tertiary'), token('color-surface'), CALM_GREY),
-        medium: mixColors(token('color-severity-high'), token('color-surface'), SOFT_RED),
+        // The homepage map's colours: sage for calm, amber for some concerns, terracotta for many.
+        low: mixColors(token('color-severity-low'), token('color-surface'), SOFT_SAGE),
+        medium: token('color-severity-medium'),
         high: token('color-severity-high'),
         selected: token('color-text'),
       },

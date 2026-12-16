@@ -1,0 +1,103 @@
+.city-motif {
+  display: block;
+  overflow: visible;
+}
+
+.city-motif__hood {
+  fill: transparent;
+  stroke: var(--color-champagne);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  opacity: 0.5;
+  animation: city-motif-draw 1.6s var(--ease-out) both;
+  transition:
+    fill 0.6s ease,
+    opacity 0.6s ease;
+}
+
+.city-motif__hood--on {
+  fill: var(--color-focus-ring);
+  opacity: 1;
+}
+
+.city-motif__route {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 3;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.city-motif__stop {
+  fill: var(--color-bg);
+  stroke: var(--color-accent);
+  stroke-width: 3;
+}
+
+.city-motif__pin {
+  fill: var(--color-accent);
+  animation: city-motif-pulse 2.4s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* The plane follows the route with CSS motion paths, nose first, then loops. */
+.city-motif__plane {
+  fill: var(--color-text);
+  offset-rotate: auto 90deg;
+  animation: city-motif-fly 14s linear infinite;
+}
+
+@keyframes city-motif-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes city-motif-pulse {
+  0% {
+    box-shadow: none;
+    opacity: 1;
+    transform: scale(0.7);
+  }
+
+  70%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes city-motif-fly {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+
+  6% {
+    opacity: 1;
+  }
+
+  92% {
+    opacity: 1;
+  }
+
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .city-motif__hood,
+  .city-motif__pin {
+    animation: none;
+  }
+
+  .city-motif__plane {
+    display: none;
+  }
+}

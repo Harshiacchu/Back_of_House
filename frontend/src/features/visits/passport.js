@@ -15,6 +15,21 @@ function hash(text) {
   return h;
 }
 
+// The stamp a neighborhood gives: always the same ink, shape and tilt for the same name.
+export function stampFor(neighborhood, restaurant, date) {
+  const h = hash(neighborhood);
+  return {
+    key: `hood:${neighborhood}`,
+    neighborhood,
+    restaurant,
+    date,
+    reviews: 1,
+    ink: INKS[h % INKS.length],
+    shape: SHAPES[(h >> 3) % SHAPES.length],
+    tilt: ((h >> 5) % 23) - 11,
+  };
+}
+
 export const isReview = (visit) => Boolean(visit.notes?.trim());
 const hoodOf = (visit) => visit.restaurant.neighborhood || 'Boston';
 const scoreOf = (visit) => visit.inspectionAtVisit?.severityScore;
@@ -29,17 +44,7 @@ export function stampsFrom(visits) {
       stamps.get(neighborhood).reviews += 1;
       continue;
     }
-    const h = hash(neighborhood);
-    stamps.set(neighborhood, {
-      key: `hood:${neighborhood}`,
-      neighborhood,
-      restaurant: visit.restaurant.name,
-      date: visit.visitDate,
-      reviews: 1,
-      ink: INKS[h % INKS.length],
-      shape: SHAPES[(h >> 3) % SHAPES.length],
-      tilt: ((h >> 5) % 23) - 11,
-    });
+    stamps.set(neighborhood, stampFor(neighborhood, visit.restaurant.name, visit.visitDate));
   }
   return [...stamps.values()];
 }

@@ -6,6 +6,7 @@ import DecodeSection from '../components/DecodeSection.jsx';
 import FeatureTiles from '../components/FeatureTiles.jsx';
 import Flyover from '../components/Flyover.jsx';
 import InsightSection from '../components/InsightSection.jsx';
+import JourneyRoute from '../components/JourneyRoute.jsx';
 import PhotoCredits from '../components/PhotoCredits.jsx';
 import './IntroPage.css';
 
@@ -34,10 +35,12 @@ export default function IntroPage() {
         </div>
       </Flyover>
 
-      <DecodeSection />
-      <InsightSection />
-      <FeatureTiles />
-      <ClosingCta />
+      <JourneyRoute>
+        <DecodeSection />
+        <InsightSection />
+        <FeatureTiles />
+        <ClosingCta />
+      </JourneyRoute>
       <PhotoCredits />
     </div>
   );

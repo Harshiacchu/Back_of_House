@@ -70,11 +70,14 @@ export default function Layout() {
       <NavBar />
       <main id="main" className={fullBleed ? 'layout__main--bleed' : 'layout__main'}>
         <Suspense fallback={<LoadingState label="Loading page…" />}>
-          <Outlet />
+          <div key={pathname} className="layout__page">
+            <Outlet />
+          </div>
         </Suspense>
       </main>
       <footer className="layout__footer">
         <div className="layout__footer-inner">
+          <p className="layout__footer-brand">Back of House</p>
           <p>
             Inspection data from the City of Boston Food Establishment Inspections dataset,
             published on Analyze Boston. Scores and trajectories are calculated by Back of House.
