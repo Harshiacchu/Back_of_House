@@ -4,7 +4,7 @@
 
 .vote-button--chosen {
   background: var(--color-accent);
-  color: #ffffff;
+  color: var(--color-on-dark);
 }
 
 .vote-button--chosen:disabled {

@@ -164,21 +164,28 @@ comparison or your lists. Secondary information (dates, counts, footnotes) is sm
 On a restaurant report, the severity score and trajectory sit above the violation list because
 they answer "is this kitchen clean?" at a glance.
 
-**Alignment and spacing.** Content sits in one centred column (`--content-width`, 1024 px) with
+**Alignment and spacing.** Content sits in one centred column (`--content-width`, 1200 px) with
 left-aligned text. Spacing comes from a seven-step scale (`--space-1` to `--space-7`, 4 px to
-112 px), so gaps repeat instead of drifting. Cards are white, rounded 18 to 28 px, with no
-borders, on the light-grey app background.
+112 px), so gaps repeat instead of drifting. Cards use `--color-surface`, rounded 18 to 28 px,
+on the page background (`--color-bg`).
 
-**Colour.** The palette is neutral, so the colours that do appear carry meaning:
+**Colour.** The app reads like a city map of its kitchens, in two themes that swap colour tokens
+only. **Day** is ivory paper (`--color-bg` `#f6f1e7`) with ink text; **night** is the flyover's
+navy-black (`#0b1015`) with warm light text. The theme follows the system setting until the
+visitor picks one with the toggle. Apart from the neutrals, every colour carries meaning:
 
-| Role               | Token                                   | Used for                                 |
-| ------------------ | --------------------------------------- | ---------------------------------------- |
-| Approve / primary  | `--color-accent` (blue)                 | Save, Create, Vote, Share                |
-| Cancel / secondary | `.btn--ghost` (white, grey outline)     | Cancel, Keep, Edit                       |
-| Destructive        | `--color-danger` (red, `.btn--danger`)  | "Yes, delete" in polls, lists and visits |
-| Links              | `--color-link`                          | Navigation inside text                   |
-| Severity           | green / orange / red with a tinted fill | Low, medium and high kitchen severity    |
-| Trajectory         | green / grey / red with ↑ → ↓ arrows    | Improving, Steady, Slipping              |
+| Role               | Token                                        | Used for                                 |
+| ------------------ | -------------------------------------------- | ---------------------------------------- |
+| Approve / primary  | `--color-accent` (copper `#8a5320`)          | Save, Create, Vote, Share                |
+| Cancel / secondary | `.btn--ghost` (surface, grey outline)        | Cancel, Keep, Edit                       |
+| Destructive        | `--color-danger` (`#a8322a`, `.btn--danger`) | "Yes, delete" in polls, lists and visits |
+| Links              | `--color-link`                               | Navigation inside text                   |
+| Severity           | sage / amber / terracotta with a tinted fill | Low, medium and high kitchen severity    |
+| Trajectory         | sage / grey / terracotta with ↑ → ↓ arrows   | Improving, Steady, Slipping              |
+
+Small grey text uses `--color-text-tertiary` (`#645e54` by day, `#a99f90` by night), and
+`--color-text-tertiary-on-dark` on dark panels and share cards, so it stays at 4.5:1 or more on
+every surface.
 
 Colour never carries meaning alone: severity badges also print the score and a word, and
 trajectory badges print an arrow and a label.
@@ -218,82 +225,92 @@ issues (one grey token below 4.5:1, one link without an underline) are listed wi
 
 ### Method
 
-Moderated, think-aloud sessions on the deployed site, about 20 minutes each. Each of us ran three
-participants (six in total) who had not seen the app. Participants used their own laptop; we
-watched over video call or in person, recorded the screen with consent, and took notes. We gave
-the tasks one at a time, did not help unless a participant was stuck for two minutes, and timed
-each task.
+Moderated, think-aloud sessions on the deployed site. Each author runs three participants who
+had not used the app. Sessions ran over a video call with the participant sharing their screen;
+audio, video and the screen were recorded with consent. The moderator read the introduction
+script, asked the demographics questions (any could be skipped), then let the participant explore
+each module, using the task scripts below as prompts.
+
+Ayush's study ran in two rounds, so the second round tested the fixes from the first:
+
+- **Round 1 (Rutul):** findings U1 to U5 were fixed and deployed (PRs #24 to #27).
+- **Round 2 (Priya, Kunj):** findings U6 to U15, fixed in PRs #28 and #29.
 
 **Script.** "We're testing the website, not you. Please think out loud: say what you're looking
-for and what you expect to happen. There are no wrong answers."
+for and what you expect to happen. There are no wrong answers, and you can stop at any time."
 
 ### Tasks
 
-| #   | Task                                                                           | Success when                                   |
-| --- | ------------------------------------------------------------------------------ | ---------------------------------------------- |
-| T1  | Find out whether _Union Oyster House_ has had any serious violations recently. | Opens its report and reads the severity / list |
-| T2  | Make an account and log a visit to a restaurant you've eaten at.               | Visit appears in the Visit Log                 |
-| T3  | You and two friends can't decide on dinner. Start a poll with three places.    | Poll created with 3 restaurants                |
-| T4  | Send the poll to your friends, then vote for the cleanest kitchen.             | Link copied; vote shows as "Your pick"         |
-| T5  | Save two restaurants to a "Date night" list with a note on one.                | List shows both places and the note            |
-| T6  | Using only the keyboard (no mouse), delete the "Date night" list.              | List deleted without touching the mouse        |
+| #   | Task                                                                        | Success when                                  |
+| --- | --------------------------------------------------------------------------- | --------------------------------------------- |
+| T0  | First look at the home page without guidance                                | Says what the site is for                     |
+| T1  | Find out how clean a chosen restaurant's kitchen is                         | Opens its report and reads the score or trend |
+| T2  | Make an account and log a visit to a restaurant you've eaten at             | Visit appears in the Visit Log                |
+| T3  | You and two friends can't decide on dinner. Start a poll with three places. | Poll created with 3 restaurants               |
+| T4  | Send the poll to your friends, then vote                                    | Link copied; vote shows as "Your pick"        |
+| T5  | Save two restaurants to a list, with a note on one                          | List shows both places and the note           |
+| T6  | Using only the keyboard, delete that list                                   | List deleted without touching the mouse       |
 
 ### Measures
 
-- **Completion** (completed / with help / failed), **time on task**, **errors** (wrong turns).
-- After each task, a single ease question: "This task was easy" (1 = strongly disagree,
-  5 = strongly agree).
-- After the session, a short survey on the same 5-point Likert scale:
-  1. I understood what the app is for from the home page.
-  2. The kitchen report told me whether a restaurant is clean.
-  3. Starting and sharing a poll was straightforward.
-  4. I would use this to choose where to eat with friends.
-  5. The design looked consistent and easy to read.
-- Debrief: "What was confusing?", "What would you change first?", "Would you use this? Why?"
+- What each participant did, said and struggled with in each module (from the notes and the
+  recording).
+- Post-test questionnaire on a 1 to 5 Likert scale: how effective and how easy to use the
+  application was, and final comments.
+- Each finding is given a MoSCoW priority and traced to the change it led to.
 
 ### Participants
 
-| ID  | Run by    | Background | Date |
-| --- | --------- | ---------- | ---- |
-| P1  | Ayush     |            |      |
-| P2  | Ayush     |            |      |
-| P3  | Ayush     |            |      |
-| P4  | Harshitha |            |      |
-| P5  | Harshitha |            |      |
-| P6  | Harshitha |            |      |
+| ID  | Run by    | Background                                                                        | Recording                    |
+| --- | --------- | --------------------------------------------------------------------------------- | ---------------------------- |
+| P1  | Ayush     | Rutul: data science master's student, eats out 3 to 4 times a week                | https://youtu.be/MXNAbGE9Fto |
+| P2  | Ayush     | Priya: plans large group hangouts                                                 | https://youtu.be/8R1KhjxEQRc |
+| P3  | Ayush     | Kunj: lives alone, eats out about 4 times a week, plans with friends twice a week | https://youtu.be/KAYf18azk1A |
+| P4  | Harshitha | See Harshitha's report                                                            |                              |
+| P5  | Harshitha | See Harshitha's report                                                            |                              |
+| P6  | Harshitha | See Harshitha's report                                                            |                              |
 
 ### Results
 
-Completion (✓ completed, ~ with help, ✗ failed) and time in seconds:
+| Participant | Overall rating (1-5) | First confusion                              | Liked most                        |
+| ----------- | -------------------- | -------------------------------------------- | --------------------------------- |
+| Rutul       | Effective 4, easy 4  | Green bar on a failed inspection; dot sizes  | Not stated                        |
+| Priya       | 4.5                  | Score read like a decimal or a temperature   | Official data source; Group Picks |
+| Kunj        | 4.5                  | Dot meaning on the map; filters vs. the list | Map timeline playback             |
 
-| Task | P1  | P2  | P3  | P4  | P5  | P6  | Success rate | Median time | Mean ease (1-5) |
-| ---- | --- | --- | --- | --- | --- | --- | ------------ | ----------- | --------------- |
-| T1   |     |     |     |     |     |     |              |             |                 |
-| T2   |     |     |     |     |     |     |              |             |                 |
-| T3   |     |     |     |     |     |     |              |             |                 |
-| T4   |     |     |     |     |     |     |              |             |                 |
-| T5   |     |     |     |     |     |     |              |             |                 |
-| T6   |     |     |     |     |     |     |              |             |                 |
-
-Survey (mean of 6, 1-5): Q1 \_\_, Q2 \_\_, Q3 \_\_, Q4 \_\_, Q5 \_\_.
+All three worked through Kitchen Reports, Visit Log, Group Picks and My Spots. Every first
+confusion was on Kitchen Reports (the map or the score).
 
 ### Findings and prioritisation
 
-Severity: 1 not a real problem, 2 cosmetic, 3 minor, 4 major, 5 critical. Priority: MoSCoW.
+Priority: MoSCoW (Must, Should, Could, Won't).
 
-| #   | Finding (what we saw, how many participants) | Task | Severity | Priority | Change made |
-| --- | -------------------------------------------- | ---- | -------- | -------- | ----------- |
-| U1  |                                              |      |          |          |             |
-| U2  |                                              |      |          |          |             |
-| U3  |                                              |      |          |          |             |
+| #   | Finding (who)                                                          | Priority | Change made                                                                                                   |
+| --- | ---------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
+| U1  | A failed inspection drawn as a green bar looked contradictory (Rutul)  | Must     | ✕ mark and key on failed bars; minor-issue fails explained (#26). Not a data bug: 59% of fails score under 20 |
+| U2  | Raw inspection dates were slow to read (Rutul)                         | Should   | Relative time ("39 days ago") with the exact date beside it (#24)                                             |
+| U3  | Blue map dots did not read as "concern" (Rutul)                        | Should   | Severity red on the map, legend and hotspot counts (#25)                                                      |
+| U4  | Bigger dots looked worse but only meant more inspections (Rutul, Kunj) | Should   | Lead text explains size; concern rates such as "19 of 102 (19%)" (#25)                                        |
+| U5  | "Share report" only made an image (Rutul)                              | Could    | The share sheet sends the link too; Copy link button (#27)                                                    |
+| U6  | "G" with Beacon Hill selected showed no suggestions (Kunj)             | Must     | Autocomplete from one letter, inside the chosen neighborhood (#29)                                            |
+| U7  | Filters and the list felt like separate sections (Kunj)                | Must     | Filters and results in one block; count names the neighborhood; Show all button (#29)                         |
+| U8  | The score read like a decimal or a temperature (Priya)                 | Must     | Score tiles read "18/100" (#29)                                                                               |
+| U9  | The map only showed the worst areas (Kunj)                             | Should   | "Cleanest this quarter" list (#29)                                                                            |
+| U10 | Only one vote per person in a poll (Kunj)                              | Should   | Vote for several places, tap again to take a vote back (#28)                                                  |
+| U11 | No way to get directions from a report (Priya)                         | Should   | Directions button opens Google Maps (#29)                                                                     |
+| U12 | Not checked on a phone (Priya)                                         | Should   | Checked at 390 px; nav and trend filter fixed (#29)                                                           |
+| U13 | Landing-page text looked off-centre (Priya)                            | Could    | Closing steps centred under the centred heading (#29)                                                         |
+| U14 | Search by cuisine (Priya)                                              | Won't    | The city data has no cuisine field                                                                            |
+| U15 | Open or closed status (Priya)                                          | Won't    | The data has no opening hours                                                                                 |
 
 ### Changes after the study
 
-For each **Must** and **Should**: what we changed, the commit or PR, and a before/after
-screenshot.
+Every Must and Should above was built, merged and deployed: PRs #24 to #29. The contrast fixes
+found while re-checking those changes are in #30 (axe: 0 violations on every page, in both
+themes).
 
 ### Limitations
 
-Six participants, mostly students, on laptops, so this says little about older users or phone
-use. Moderated sessions can make people try harder than they would at home (ecological validity),
-and time on task doesn't capture whether people trusted the scores.
+Three participants per author, all students on laptops, so this says little about older users.
+Moderated sessions can make people try harder than they would at home, and the two Won't items
+need data the city does not publish.

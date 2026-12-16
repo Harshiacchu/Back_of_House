@@ -49,6 +49,10 @@ npm run seed                         # loads Boston inspection data into MongoDB
 npm run dev                          # API on :3000, React on http://localhost:5173
 ```
 
+Optional: to show Google ratings and reviews on kitchen reports ("What diners say"), set
+`GOOGLE_PLACES_API_KEY` (a Places API (New) key) in `backend/.env`. `GOOGLE_PLACES_DAILY_LIMIT`
+caps the calls per day (default 300). Without a key the section is hidden.
+
 Production build (what the deployed server runs):
 
 ```bash
@@ -66,33 +70,40 @@ against the production database.
 
 ### Scripts (run from the repo root)
 
-| Command          | What it does                                |
-| ---------------- | ------------------------------------------- |
-| `npm run dev`    | Backend (watch mode) + Vite dev server      |
-| `npm run build`  | Production build of the React app           |
-| `npm start`      | Start Express (serves API + built frontend) |
-| `npm run seed`   | Seed restaurants and inspections            |
-| `npm run lint`   | ESLint across backend and frontend          |
-| `npm run format` | Prettier write                              |
-| `npm run check`  | Lint + Prettier check (also runs in CI)     |
+| Command                    | What it does                                       |
+| -------------------------- | -------------------------------------------------- |
+| `npm run dev`              | Backend (watch mode) + Vite dev server             |
+| `npm run build`            | Production build of the React app                  |
+| `npm start`                | Start Express (serves API + built frontend)        |
+| `npm run seed`             | Seed restaurants and inspections                   |
+| `npm run lint`             | ESLint across backend and frontend                 |
+| `npm run format`           | Prettier write                                     |
+| `npm run check`            | Lint + Prettier check + unit tests                 |
+| `npm test`                 | Unit tests (no database needed; runs in CI)        |
+| `npm run test:integration` | API tests against a separate MongoDB test database |
 
 ## How to use
 
 1. **Kitchen Reports**: search by name, or filter by neighborhood or trajectory. Open a
    restaurant to read its decoded violations, its severity score (0 = clean, 100 = serious
-   problems) and whether it is Improving, Steady or Slipping.
-2. **Sign up** with your email; we send a six-digit code to confirm it.
-3. **Visit Log**: log a meal with a rating and notes. Each visit records what the kitchen's last
-   inspection looked like on that day.
-4. **Group Picks**: start a poll with 2 to 5 restaurants, press **Share link** and send it to
-   friends. Everyone signs in and votes once (and can change their vote). The kitchens sit side by
-   side so the group can compare them.
-5. **My Spots**: keep your own lists, like "Date night", with a note on each place and today's
+   problems) and whether it is Improving, Steady or Slipping. **What diners say** sets the
+   Google rating, price and recent reviews beside what the inspectors found.
+2. **Insights** (`/insights`, "Boston at a glance"): city-wide numbers, neighborhoods ranked
+   against the Boston average, inspections over time and the most-cited problems.
+3. **Sign up** with your email; we send a six-digit code to confirm it.
+4. **Visit Log**: log a meal with a rating and notes. Each visit records what the kitchen's last
+   inspection looked like on that day. Writing a review stamps that neighborhood in your food
+   passport.
+5. **Group Picks**: start a poll with 2 to 5 restaurants, press **Share link** and send it to
+   friends. Everyone signs in and votes for every place they'd be happy with (tap a pick again to
+   take it back). The kitchens sit side by side so the group can compare them.
+6. **My Spots**: keep your own lists, like "Date night", with a note on each place and today's
    kitchen score next to it.
 
-Group Picks and My Spots each open with a short **How it works** panel. The whole app works with
-the keyboard alone: Tab through it, use Enter or Space on buttons, and use **Skip to content** to
-jump past the menu.
+A short guided tour runs on the first visit (**Take the tour** in the footer restarts it), and
+Group Picks and My Spots each open with a **How it works** panel. The **Dark mode** button in the
+menu switches between the day and night themes. The whole app works with the keyboard alone: Tab
+through it, use Enter or Space on buttons, and use **Skip to content** to jump past the menu.
 
 ## Design, accessibility and usability
 
@@ -105,9 +116,9 @@ The final iteration focused on design, accessibility and usability. Details are 
 - **Accessibility** ([§6](docs/DESIGN.md#6-accessibility)): checked with axe-core on every route,
   signed in and out. Semantic HTML, one `h1` per page, labelled inputs, focus moved into forms
   and confirms, and live announcements after saves and deletes.
-- **Usability** ([§7](docs/DESIGN.md#7-usability-study)): six think-aloud sessions (three per
-  author) on six tasks, with completion, time, ease ratings, severity-rated findings and the
-  changes we made.
+- **Usability** ([§7](docs/DESIGN.md#7-usability-study)): moderated think-aloud sessions with
+  three participants per author. Each finding is listed with its priority and the change it led
+  to.
 
 ## Project structure
 
@@ -141,3 +152,6 @@ and [docs/tasks/](docs/tasks/) for each teammate's progress.
 ## License
 
 [MIT](LICENSE)
+
+Photos, data and fonts are under their own licenses: see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

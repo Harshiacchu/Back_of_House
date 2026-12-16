@@ -24,26 +24,33 @@ in the navbar. Your pages are empty shells. See `docs/PROJECT_PLAN.md` §1a for 
 
 - [x] F-A4 Remove unused code/stubs in my areas; `npm run check` clean
 - [x] F-A1 README: screenshot, live link, video link
-- [ ] F-A2 Edit the narrated video (both of us present)
+- [ ] F-A2 Edit the narrated video (both of us present): cut both recordings, captions if
+      possible, upload as a **public** link
 - [ ] F-A3 Record my part of the video
 - [ ] F-A5 Peer review
+- [ ] F-A6 Video script (3 to 5 minutes, who says what): the problem, Kitchen Reports and Visit Log
+      (Harshitha), Group Picks and My Spots (Ayush), close. Both of us on camera. Share with
+      Harshitha at least 2 days before the freeze
+- [ ] F-A7 Presentation slides: problem, personas, the features, live-demo slot, tech stack
+      (no Mongoose, axios or CORS; Passport auth), what we'd build next. Match the site's look
 
 ## Final project: design, accessibility and usability
 
-| ID  | Task                                                                                      | Status |
-| --- | ----------------------------------------------------------------------------------------- | ------ |
-| F-1 | "How it works" instructions on Group Picks and My Spots                                   | ✅     |
-| F-2 | Keyboard focus: delete confirm, form open/close, status announcements; heading order      | ✅     |
-| F-3 | Red (danger) delete confirm in polls and spots (needs `.btn--danger`, see requests)       | ✅     |
-| F-4 | Vote button accessible name matches its visible text (axe `label-content-name-mismatch`)  | ✅     |
-| F-5 | `render.yaml`; deploy to Render; seed the production database                             | ✅     |
-| F-6 | `docs/DESIGN.md`: visual system, accessibility audit, usability study protocol and report | 🟡     |
-| F-7 | Run 3 usability sessions (Ayush) and fill in the report                                   | ⬜     |
-| F-8 | README: screenshot, live link, video link, design/accessibility/usability section         | 🟡     |
+| ID   | Task                                                                                      | Status |
+| ---- | ----------------------------------------------------------------------------------------- | ------ |
+| F-1  | "How it works" instructions on Group Picks and My Spots                                   | ✅     |
+| F-2  | Keyboard focus: delete confirm, form open/close, status announcements; heading order      | ✅     |
+| F-3  | Red (danger) delete confirm in polls and spots (needs `.btn--danger`, see requests)       | ✅     |
+| F-4  | Vote button accessible name matches its visible text (axe `label-content-name-mismatch`)  | ✅     |
+| F-5  | `render.yaml`; deploy to Render; seed the production database                             | ✅     |
+| F-6  | `docs/DESIGN.md`: visual system, accessibility audit, usability study protocol and report | 🟡     |
+| F-7  | Run 3 usability sessions (Ayush) and fill in the report                                   | ✅     |
+| F-8  | README: screenshot, live link, video link, design/accessibility/usability section         | ✅     |
+| F-9  | Session fixes: relative dates, map colour/rate, fail mark, share link, search, multi-vote | ✅     |
+| F-10 | CI runs the unit tests (`npm test`)                                                       | ✅     |
 
 **axe-core audit (local build, WCAG 2.1 AA + best practice, every route, signed in and out).**
-Group Picks and My Spots: 0 issues once F-2 to F-4 merge. Everything left is in shared styles and
-is listed below.
+0 violations on every route since PR #30 (contrast fixes) and Harshitha's R-1 to R-8 changes.
 
 ## Requests for Harshitha
 
