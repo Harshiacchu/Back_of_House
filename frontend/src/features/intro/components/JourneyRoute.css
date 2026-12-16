@@ -1,0 +1,63 @@
+.journey {
+  --journey-gutter: 22px;
+  --journey-spine: 0px;
+
+  position: relative;
+  overflow-x: clip;
+  background:
+    radial-gradient(900px 600px at 100% 0%, var(--color-focus-ring), transparent 70%),
+    var(--color-bg);
+}
+
+.journey__inner {
+  position: relative;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+/* Every section on the route: content starts right of the spine. */
+.journey__inner > section {
+  padding: var(--section-pad) 22px var(--section-pad) var(--journey-gutter);
+}
+
+.journey__spine {
+  display: none;
+}
+
+@media (width >= 1000px) {
+  .journey {
+    --journey-gutter: clamp(110px, 10vw, 150px);
+    --journey-spine: clamp(46px, 4.5vw, 70px);
+  }
+
+  .journey__spine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--journey-spine);
+    display: block;
+    width: 2px;
+    background: repeating-linear-gradient(180deg, var(--color-route) 0 6px, transparent 6px 14px);
+  }
+
+  .journey__fill {
+    position: absolute;
+    inset: 0;
+    background: var(--color-accent);
+    transform: scaleY(var(--journey-progress, 0));
+    transform-origin: top;
+  }
+
+  .journey__plane {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 26px;
+    height: 26px;
+    margin-top: -13px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    fill: var(--color-text);
+    filter: drop-shadow(0 2px 6px var(--color-focus-ring));
+  }
+}

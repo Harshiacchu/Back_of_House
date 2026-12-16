@@ -1,21 +1,47 @@
+/* Each result is an inspection ticket: a perforated stub across the top and a copper edge
+   that lights when you reach for it. */
 .restaurant-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
   height: 100%;
-  padding: 24px;
-  border-radius: var(--radius-lg);
+  padding: 22px 24px 20px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius);
   background: var(--color-surface);
   color: var(--color-text);
+  box-shadow: var(--shadow);
   transition:
-    transform 0.3s var(--ease-out),
-    box-shadow 0.3s var(--ease-out);
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out),
+    border-color 0.35s;
+}
+
+.restaurant-card::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  border-radius: var(--radius) 0 0 var(--radius);
+  background: var(--color-accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.35s var(--ease-out);
+  content: '';
 }
 
 .restaurant-card:hover {
+  border-color: var(--color-route);
   text-decoration: none;
   box-shadow: var(--shadow-lg);
-  transform: translateY(-4px);
+  transform: translateY(-4px) rotate(-0.4deg);
+}
+
+.restaurant-card:hover::after,
+.restaurant-card:focus-visible::after {
+  transform: scaleY(1);
 }
 
 .restaurant-card:focus-visible {
@@ -27,6 +53,19 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  min-height: 48px;
+  margin: 0 -24px 2px;
+  padding: 0 24px 16px;
+  border-bottom: 1.5px dashed var(--color-border);
+}
+
+.restaurant-card__top .score-tile {
+  transform: rotate(-4deg);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.restaurant-card:hover .score-tile {
+  transform: rotate(0) scale(1.06);
 }
 
 .restaurant-card__title {
@@ -36,15 +75,18 @@
 }
 
 .restaurant-card__hood {
-  font-size: 0.8rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  color: var(--color-text-secondary);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
 }
 
 .restaurant-card__name {
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }

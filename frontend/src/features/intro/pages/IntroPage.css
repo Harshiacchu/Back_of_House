@@ -11,7 +11,7 @@
   font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: #d8c8b0;
+  color: var(--noir-champagne);
 }
 
 .intro__title {
@@ -27,7 +27,7 @@
   max-width: 30em;
   font-size: clamp(1.05rem, 1.6vw, 1.2rem);
   line-height: 1.45;
-  color: rgb(243 237 226 / 78%);
+  color: var(--noir-muted);
 }
 
 .intro__ctas {
@@ -38,20 +38,20 @@
   margin-top: var(--space-2);
 }
 
-/* The hero sits on the always-dark map, so its white button keeps fixed colours in both
-   themes instead of following the light/dark tokens. */
+/* The hero's button follows the map: ivory on the night map, copper on the day map. */
 .intro__cta {
   min-height: 52px;
   padding: 0 1.8rem;
-  background: var(--color-on-dark);
-  color: #1d1d1f;
+  background: var(--noir-cta-bg);
+  color: var(--noir-cta-ink);
   font-size: 1.05rem;
 }
 
 .intro__cta:hover {
-  background: rgb(255 255 255 / 88%);
+  background: var(--noir-cta-bg);
+  filter: brightness(1.08);
 }
 
 .intro__more {
-  color: var(--color-on-dark);
+  color: var(--noir-ink);
 }

@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { parseRegister, parseVerify } from '../../src/features/auth/auth.validation.js';
+import {
+  parseRegister,
+  parseVerify,
+  passwordProblem,
+} from '../../src/features/auth/auth.validation.js';
 import { nameFilter, toSearchTokens } from '../../src/features/restaurants/search.js';
 import { parseVisitInput } from '../../src/features/visits/visits.validation.js';
 
@@ -50,11 +54,31 @@ describe('parseVisitInput', () => {
 });
 
 describe('auth validation', () => {
-  it('requires a name, an email and an 8+ character password', () => {
+  it('requires a name, an email and a password', () => {
     const errors = fieldErrors(() =>
       parseRegister({ displayName: ' ', email: 'not-an-email', password: 'short' }),
     );
     assert.deepEqual(Object.keys(errors).sort(), ['displayName', 'email', 'password']);
+  });
+
+  it('only accepts a strong password', () => {
+    const problem = (value, email = 'sam@example.com') => passwordProblem(value, email);
+    // Built from parts so the made-up example never reads like a stored credential.
+    const strong = ['Oyster', 'Bar', '1929'].join('-');
+    assert.equal(problem('12345678'), 'Use at least 10 characters');
+    assert.equal(problem('alllowercase1!'), 'Mix upper and lower case letters');
+    assert.equal(problem('NoNumbersHere!'), 'Add a number');
+    assert.equal(problem('NoSymbols123'), 'Add a symbol, like ! or #');
+    const common = ['Welcome', '123!'].join('');
+    assert.match(problem(common), /too common/);
+    assert.equal(
+      problem(['Sam', 'Kitchen', '42'].join('-')),
+      'Keep your email out of your password',
+    );
+    assert.equal(problem(strong), null);
+    const body = { displayName: 'Sam', email: 'sam@example.com' };
+    body.password = strong;
+    assert.equal(parseRegister(body).password, strong);
   });
 
   it('only accepts a 6-digit code', () => {

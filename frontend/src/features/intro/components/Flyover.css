@@ -1,21 +1,72 @@
-/* Homepage flyover: a tilted night map of Boston with every kitchen as a point of light. */
+/* Homepage flyover: a tilted map of Boston with every kitchen as a point of light. By night
+   (dark theme) it is navy and champagne; by day (light theme) an ivory paper map in ink. */
 .flyover {
   --noir-bg: #0b1015;
   --noir-ink: #f3ede2;
-  --noir-muted: rgb(243 237 226 / 70%);
-  --noir-faint: rgb(243 237 226 / 45%);
+  --noir-muted: rgb(243 237 226 / 74%);
+  --noir-faint: rgb(243 237 226 / 62%);
   --noir-line: rgb(216 200 176 / 22%);
   --noir-champagne: #d8c8b0;
   --noir-clean: #9fbf98;
+  --noir-minor: rgb(216 200 176 / 55%);
   --noir-serious: #e0907a;
+  --noir-glow-1: #142029;
+  --noir-glow-2: #090b0d;
+  --noir-land: #1b1a18;
+  --noir-land-line: rgb(216 200 176 / 30%);
+  --noir-land-on: #2a2722;
+  --noir-land-line-on: rgb(243 237 226 / 70%);
+  --noir-shade: rgb(11 16 21 / 70%);
+  --noir-panel: rgb(9 11 13 / 96%);
+  --noir-card: rgb(20 19 17 / 78%);
+  --noir-chip: rgb(22 21 19 / 94%);
+  --noir-ctrl: rgb(243 237 226 / 6%);
+  --noir-ctrl-hover: rgb(243 237 226 / 14%);
+  --noir-cta-bg: #f3ede2;
+  --noir-cta-ink: #1b1a18;
 
   position: relative;
   display: grid;
   min-height: min(calc(100vh - 52px), 900px);
   overflow: hidden;
-  background: radial-gradient(1200px 800px at 68% 55%, #142029, var(--noir-bg) 70%, #090b0d);
+  background: radial-gradient(
+    1200px 800px at 68% 55%,
+    var(--noir-glow-1),
+    var(--noir-bg) 70%,
+    var(--noir-glow-2)
+  );
   color: var(--noir-ink);
   isolation: isolate;
+  transition:
+    background 0.6s ease,
+    color 0.6s ease;
+}
+
+/* Day: the same map printed on ivory paper, in ink. */
+:root:not([data-theme='dark']) .flyover {
+  --noir-bg: #f2ebde;
+  --noir-ink: #1b1a18;
+  --noir-muted: rgb(27 26 24 / 76%);
+  --noir-faint: rgb(27 26 24 / 66%);
+  --noir-line: rgb(27 26 24 / 16%);
+  --noir-champagne: #7a4f1f;
+  --noir-clean: #4f7d48;
+  --noir-minor: rgb(154 98 40 / 62%);
+  --noir-serious: #b04a36;
+  --noir-glow-1: #fbf6ec;
+  --noir-glow-2: #e9e0cf;
+  --noir-land: #e7dcc8;
+  --noir-land-line: rgb(27 26 24 / 26%);
+  --noir-land-on: #d8c6a6;
+  --noir-land-line-on: rgb(27 26 24 / 70%);
+  --noir-shade: rgb(246 241 231 / 78%);
+  --noir-panel: rgb(244 238 227 / 96%);
+  --noir-card: rgb(252 249 243 / 86%);
+  --noir-chip: rgb(252 249 243 / 96%);
+  --noir-ctrl: rgb(27 26 24 / 5%);
+  --noir-ctrl-hover: rgb(27 26 24 / 11%);
+  --noir-cta-bg: #8a5320;
+  --noir-cta-ink: #ffffff;
 }
 
 .flyover__stage {
@@ -43,8 +94,8 @@
 }
 
 .flyover__land {
-  fill: #1b1a18;
-  stroke: rgb(216 200 176 / 30%);
+  fill: var(--noir-land);
+  stroke: var(--noir-land-line);
   stroke-width: 1.2;
   stroke-linejoin: round;
   transition:
@@ -53,8 +104,8 @@
 }
 
 .flyover__land--on {
-  fill: #2a2722;
-  stroke: rgb(243 237 226 / 70%);
+  fill: var(--noir-land-on);
+  stroke: var(--noir-land-line-on);
 }
 
 .flyover__dots {
@@ -64,7 +115,7 @@
 }
 
 .flyover__dots--minor {
-  stroke: rgb(216 200 176 / 55%);
+  stroke: var(--noir-minor);
 }
 
 .flyover__dots--clean {
@@ -78,7 +129,7 @@
 
 .flyover__jet {
   fill: var(--noir-ink);
-  filter: drop-shadow(0 0 4px rgb(243 237 226 / 90%));
+  filter: drop-shadow(0 0 4px var(--noir-line));
 }
 
 /* Pins live in a flat layer; the frame loop moves each one to its projected spot. */
@@ -112,7 +163,7 @@
   border: 2px solid var(--noir-ink);
   border-radius: 50%;
   background: var(--noir-bg);
-  box-shadow: 0 0 0 4px rgb(11 16 21 / 55%);
+  box-shadow: 0 0 0 4px var(--noir-shade);
   transition: transform 0.2s ease;
 }
 
@@ -136,7 +187,7 @@
   left: 12px;
   padding: 2px 6px;
   border-radius: 4px;
-  background: rgb(11 16 21 / 70%);
+  background: var(--noir-shade);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -165,7 +216,7 @@
   left: 50%;
   transform: translateX(-50%);
   border: 1px solid var(--noir-line);
-  background: rgb(22 21 19 / 94%);
+  background: var(--noir-chip);
   color: var(--noir-ink);
 }
 
@@ -181,7 +232,7 @@
   background: linear-gradient(
       90deg,
       transparent 43.5px,
-      rgb(243 237 226 / 70%) 43.5px 45px,
+      var(--noir-land-line-on) 43.5px 45px,
       transparent 45px
     )
     center bottom / 100% 76px no-repeat;
@@ -192,19 +243,19 @@
 .flyover__head-stat {
   width: 84px;
   height: 84px;
-  border: 4px solid #1d1b19;
+  border: 4px solid var(--noir-chip);
   border-radius: 50%;
   object-fit: cover;
   box-shadow:
-    0 0 0 1px rgb(216 200 176 / 50%),
-    0 0 0 7px rgb(243 237 226 / 18%),
+    0 0 0 1px var(--noir-land-line-on),
+    0 0 0 7px var(--noir-line),
     0 18px 30px rgb(0 0 0 / 60%);
 }
 
 .flyover__head-stat {
   display: grid;
   place-content: center;
-  background: radial-gradient(circle at 35% 30%, #2d2a25, #151412);
+  background: radial-gradient(circle at 35% 30%, var(--noir-land-on), var(--noir-land));
   font-family: var(--font-noir);
   font-size: 1.9rem;
   line-height: 1;
@@ -236,7 +287,7 @@
   gap: var(--space-3);
   width: min(100%, 480px);
   padding: var(--space-5) var(--space-5) var(--space-4);
-  background: linear-gradient(90deg, rgb(9 11 13 / 96%) 70%, transparent);
+  background: linear-gradient(90deg, var(--noir-panel) 70%, transparent);
   pointer-events: none;
 }
 
@@ -245,13 +296,33 @@
 }
 
 .flyover__card {
+  position: relative;
+  overflow: hidden;
   display: grid;
   gap: var(--space-1);
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--noir-line);
   border-radius: 18px;
-  background: rgb(20 19 17 / 78%);
+  background: var(--noir-card);
   backdrop-filter: blur(6px);
+}
+
+/* A thin line across the top of the card fills until the plane leaves for the next stop. */
+.flyover__progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--noir-champagne);
+  transform-origin: left;
+  animation: flyover-progress linear both;
+}
+
+@keyframes flyover-progress {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 .flyover__card-kicker {
@@ -315,7 +386,7 @@
   padding: 0 0.9rem;
   border: 1px solid var(--noir-line);
   border-radius: 999px;
-  background: rgb(243 237 226 / 6%);
+  background: var(--noir-ctrl);
   color: var(--noir-ink);
   font: inherit;
   font-size: 0.9rem;
@@ -324,7 +395,7 @@
 
 .flyover__ctrl:hover:not(:disabled),
 .flyover__jump select:hover:not(:disabled) {
-  background: rgb(243 237 226 / 14%);
+  background: var(--noir-ctrl-hover);
 }
 
 .flyover__ctrl:disabled,
@@ -347,7 +418,7 @@
 }
 
 .flyover__jump option {
-  background: #161513;
+  background: var(--noir-bg);
 }
 
 .flyover__legend {
@@ -403,7 +474,7 @@
   .flyover__panel {
     width: 100%;
     padding: var(--space-4) 22px var(--space-5);
-    background: linear-gradient(180deg, transparent, rgb(9 11 13 / 96%) 3rem);
+    background: linear-gradient(180deg, transparent, var(--noir-panel) 3rem);
   }
 }
 

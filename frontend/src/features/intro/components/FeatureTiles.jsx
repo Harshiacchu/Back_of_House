@@ -1,5 +1,7 @@
 import FeatureTile from './FeatureTile.jsx';
 import Reveal from '../../../components/Reveal.jsx';
+import { useInView } from '../../../hooks/useInView.js';
+import StopHeading from './StopHeading.jsx';
 import groupDinner from '../../../assets/photos/group-dinner.webp';
 import kitchenPass from '../../../assets/photos/kitchen-pass.webp';
 import platedDish from '../../../assets/photos/plated-dish.webp';
@@ -46,22 +48,24 @@ const TILES = [
 ];
 
 export default function FeatureTiles() {
+  const [ref, inView] = useInView({ threshold: 0.2 });
   return (
     <section className="tiles" aria-labelledby="tiles-title">
-      <div className="tiles__inner">
-        <Reveal>
-          <h2 id="tiles-title" className="tiles__title">
-            Eat out like you’ve seen the back.
-          </h2>
-        </Reveal>
-        <div className="tiles__grid">
-          {TILES.map((tile, i) => (
-            <Reveal key={tile.to} delay={(i % 2) * 100}>
+      <StopHeading
+        stop={4}
+        label="Where to next"
+        id="tiles-title"
+        title="Eat out like you’ve seen the back."
+      />
+      <ul ref={ref} className={inView ? 'tiles__route is-in' : 'tiles__route'}>
+        {TILES.map((tile, i) => (
+          <li key={tile.to}>
+            <Reveal delay={i * 140}>
               <FeatureTile {...tile} />
             </Reveal>
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

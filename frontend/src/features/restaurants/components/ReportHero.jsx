@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 
+import CityMotif from '../../../components/CityMotif.jsx';
 import { formatDate } from '../../../utils/format.js';
 import { seriousInPastYear, timeAgo } from '../../../utils/inspections.js';
 import { inspectionShape } from '../../../utils/propShapes.js';
@@ -33,6 +34,7 @@ export default function ReportHero({ restaurant, inspections, google, actions })
 
   return (
     <header className="report-hero">
+      <CityMotif className="report-hero__map" focus={restaurant.neighborhood} />
       <div className="report-hero__top">
         <div className="report-hero__heading">
           <p className="report-hero__eyebrow">Kitchen report</p>

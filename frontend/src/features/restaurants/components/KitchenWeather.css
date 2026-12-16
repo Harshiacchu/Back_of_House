@@ -9,6 +9,52 @@
   background: var(--color-surface);
 }
 
+.kitchen-weather--collapsed {
+  grid-template-columns: 1fr;
+  padding: var(--space-3) var(--space-4);
+}
+
+.kitchen-weather__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.kitchen-weather__toggle {
+  flex: none;
+  min-height: 36px;
+  padding: 0 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 980px;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.kitchen-weather__toggle:hover {
+  border-color: var(--color-text-tertiary);
+  background: var(--color-track);
+}
+
+.kitchen-weather__body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.kitchen-weather__body[hidden],
+.kitchen-weather__map[hidden] {
+  display: none;
+}
+
+.kitchen-weather--collapsed .kitchen-weather__title {
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+}
+
 .kitchen-weather__map {
   display: grid;
   min-height: 360px;
@@ -62,11 +108,11 @@
 }
 
 .kitchen-weather__swatch--low {
-  background: color-mix(in srgb, var(--color-text-tertiary) 60%, var(--color-surface));
+  background: color-mix(in srgb, var(--color-severity-low) 75%, var(--color-surface));
 }
 
 .kitchen-weather__swatch--medium {
-  background: color-mix(in srgb, var(--color-severity-high) 40%, var(--color-surface));
+  background: var(--color-severity-medium);
 }
 
 .kitchen-weather__swatch--high {

@@ -4,10 +4,19 @@ import { useId, useState } from 'react';
 import './PasswordField.css';
 
 // Password input with a show/hide toggle.
-export default function PasswordField({ label = 'Password', autoComplete, hint, error }) {
+export default function PasswordField({
+  label = 'Password',
+  autoComplete,
+  hint,
+  error,
+  describedBy: extraDescribedBy,
+  onChange,
+}) {
   const id = useId();
   const [visible, setVisible] = useState(false);
-  const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ');
+  const describedBy = [hint && `${id}-hint`, error && `${id}-error`, extraDescribedBy]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div className="password-field">
@@ -20,8 +29,8 @@ export default function PasswordField({ label = 'Password', autoComplete, hint, 
           name="password"
           type={visible ? 'text' : 'password'}
           autoComplete={autoComplete}
-          minLength={8}
           required
+          onChange={onChange}
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy || undefined}
         />
@@ -53,4 +62,7 @@ PasswordField.propTypes = {
   autoComplete: PropTypes.oneOf(['current-password', 'new-password']).isRequired,
   hint: PropTypes.string,
   error: PropTypes.string,
+  // Id of extra help (such as a rules checklist) the input should point to.
+  describedBy: PropTypes.string,
+  onChange: PropTypes.func,
 };

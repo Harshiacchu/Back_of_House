@@ -14,9 +14,12 @@ body {
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.47;
-  letter-spacing: -0.022em;
+  letter-spacing: -0.015em;
   color: var(--color-text);
   background: var(--color-bg);
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -26,9 +29,14 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-focus-ring);
 }
 
 p {
@@ -107,7 +115,8 @@ code {
   transition:
     background-color 0.2s,
     border-color 0.2s,
-    color 0.2s;
+    color 0.2s,
+    transform 0.15s;
 }
 
 .btn:hover {
@@ -116,14 +125,21 @@ code {
 
 .btn--primary {
   background: var(--color-accent);
-  color: var(--color-on-dark);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 18%),
+    0 6px 18px -8px var(--color-accent);
 }
 
 .btn--primary:hover {
   background: var(--color-accent-hover);
 }
 
-/* The link blue keeps 4.5:1 on both white and the light grey page background. */
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* The link colour keeps 4.5:1 on every page background in both themes. */
 .btn--secondary {
   border-color: var(--color-link);
   background: transparent;
@@ -131,8 +147,9 @@ code {
 }
 
 .btn--secondary:hover {
+  border-color: var(--color-accent);
   background: var(--color-accent);
-  color: var(--color-on-dark);
+  color: #ffffff;
 }
 
 .btn--ghost {
@@ -218,17 +235,35 @@ code {
   box-shadow: 0 0 0 4px var(--color-focus-ring);
 }
 
+/* The small-caps kicker over a title, as on the flyover's stop card. */
 .eyebrow {
-  font-size: 0.95rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--color-text-secondary);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
 }
 
 .card {
+  border: 1px solid var(--color-hairline);
   border-radius: var(--radius);
   background: var(--color-surface);
   box-shadow: var(--shadow);
+}
+
+/* Pages rise into place as they open. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* A dashed route line drawing itself, the same line the flyover's plane flies. */
+@keyframes route-draw {
+  from {
+    stroke-dashoffset: var(--route-length, 600);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

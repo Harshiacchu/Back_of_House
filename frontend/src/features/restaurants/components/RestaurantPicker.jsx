@@ -1,12 +1,16 @@
 import PropTypes from 'prop-types';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
-import { searchRestaurants } from '../../../api/restaurants.js';
+import { suggestRestaurants } from '../../../api/restaurants.js';
+import SeverityBadge from '../../../components/SeverityBadge.jsx';
 import { useDebouncedValue } from '../../../hooks/useDebouncedValue.js';
 import { useFetch } from '../../../hooks/useFetch.js';
+import MatchHighlight from './MatchHighlight.jsx';
 import './RestaurantPicker.css';
 
-const EMPTY = Promise.resolve({ items: [] });
+const EMPTY = Promise.resolve({ suggestions: [] });
+// Matches start listing from the first letter, like the Kitchen Reports search box.
+const MIN_CHARS = 1;
 
 // When was a restaurant last picked or cleared? Forms that collect several restaurants remount
 // the picker after each pick (to clear it), so the new picker reads this to take focus back
@@ -23,15 +27,14 @@ export default function RestaurantPicker({ label = 'Restaurant', value, onChange
   const changeRef = useRef(null);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(-1);
-  const debounced = useDebouncedValue(query.trim(), 250);
+  const debounced = useDebouncedValue(query.trim(), 150);
   const loader = useCallback(
-    (signal) =>
-      debounced.length < 2 ? EMPTY : searchRestaurants({ q: debounced, limit: 6 }, signal),
+    (signal) => (debounced.length < MIN_CHARS ? EMPTY : suggestRestaurants(debounced, '', signal)),
     [debounced],
   );
   const { data, loading } = useFetch(loader);
-  const open = !value && debounced.length >= 2;
-  const results = open ? (data?.items ?? []) : [];
+  const open = !value && debounced.length >= MIN_CHARS;
+  const results = open ? (data?.suggestions ?? []) : [];
   const activeIndex = active < results.length ? active : -1;
 
   // After a pick, move focus to what replaced the search box: "Change" once something is
@@ -160,8 +163,11 @@ export default function RestaurantPicker({ label = 'Restaurant', value, onChange
             onMouseEnter={() => setActive(i)}
             onClick={() => choose(r)}
           >
-            <strong>{r.name}</strong>
-            <span>{r.neighborhood}</span>
+            <span className="restaurant-picker__name">
+              <MatchHighlight text={r.name} query={debounced} />
+            </span>
+            <span className="restaurant-picker__hood">{r.neighborhood || 'Boston'}</span>
+            {r.summary?.severityScore != null && <SeverityBadge score={r.summary.severityScore} />}
           </li>
         ))}
       </ul>
