@@ -8,17 +8,6 @@
   font-size: 0.95rem;
 }
 
-.restaurant-detail__share {
-  border-color: var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text);
-}
-
-.restaurant-detail__share:hover {
-  border-color: var(--color-accent);
-  background: var(--color-track);
-}
-
 .restaurant-detail__section {
   display: grid;
   gap: var(--space-4);

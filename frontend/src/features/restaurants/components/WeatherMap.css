@@ -16,7 +16,7 @@
   padding: 2px 4px;
   border: 0;
   border-radius: 6px;
-  background: none;
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
   color: var(--color-text);
   font-size: 0.72rem;
   font-weight: 600;

@@ -1,10 +1,11 @@
 // ESLint flat config for the whole repo (backend + frontend).
 // Run from the root: `npm run lint` (or `npm run lint:fix`).
-// Formatting is Prettier's job; eslint-config-prettier (last) turns off every
-// stylistic rule that would fight it.
+// Formatting is Prettier's job, enforced through ESLint: eslint-plugin-prettier reports any
+// unformatted code as a lint error, and eslint-config-prettier turns off every stylistic rule
+// that would fight it.
 
 import js from '@eslint/js';
-import prettier from 'eslint-config-prettier';
+import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
@@ -196,6 +197,7 @@ export default [
     rules: { 'react-refresh/only-export-components': 'off' },
   },
 
-  // Must stay last: disables rules that conflict with Prettier.
-  prettier,
+  // Must stay last: runs Prettier as the rule "prettier/prettier" (reads .prettierrc) and
+  // disables every rule that conflicts with it.
+  prettierRecommended,
 ];

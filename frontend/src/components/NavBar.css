@@ -177,7 +177,10 @@
     flex-basis: 100%;
     justify-content: flex-start;
     margin: 0 -22px;
-    padding: 0 6px;
+    padding: 0 28px 0 6px;
+    /* The row scrolls sideways; fading its right edge shows there is more past it. */
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
   }
 
   .navbar__account {

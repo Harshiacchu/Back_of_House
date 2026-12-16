@@ -52,6 +52,18 @@ export default function VisitForm({
     form.querySelector('input, textarea')?.focus({ preventScroll: true });
   }, []);
 
+  // Escape inside the form closes it like Cancel, unless the restaurant picker just used it to
+  // clear itself. Listening on the document runs after React's own handlers, so their
+  // preventDefault() is already visible here.
+  useEffect(() => {
+    const onKey = (event) => {
+      const inside = formRef.current?.contains(event.target);
+      if (event.key === 'Escape' && inside && !event.defaultPrevented) onCancel();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onCancel]);
+
   async function handleSubmit(e) {
     e.preventDefault();
     if (!form.restaurant) {

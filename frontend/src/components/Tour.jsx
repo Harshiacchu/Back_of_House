@@ -243,7 +243,7 @@ export default function Tour() {
           </p>
         )}
         <div className="tour__actions">
-          <button type="button" className="tour__skip" onClick={close}>
+          <button type="button" className="btn btn--ghost btn--small tour__skip" onClick={close}>
             {last ? 'Close' : 'Skip tour'}
           </button>
           {!here && step.go ? (
