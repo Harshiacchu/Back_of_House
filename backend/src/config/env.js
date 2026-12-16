@@ -14,6 +14,9 @@ const optional = (name) => process.env[name] || null;
 
 export const env = Object.freeze({
   isProduction: process.env.NODE_ENV === 'production',
+  // Running behind a host's HTTPS proxy. Render sets RENDER=true on every service, so this
+  // holds even when NODE_ENV was never set in its dashboard.
+  isHosted: process.env.NODE_ENV === 'production' || process.env.RENDER === 'true',
   port: Number(process.env.PORT) || 3000,
   mongoUri: required('MONGODB_URI'),
   dbName: process.env.DB_NAME || 'back_of_house',

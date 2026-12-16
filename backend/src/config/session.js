@@ -23,7 +23,7 @@ export function createSessionMiddleware() {
     cookie: {
       httpOnly: true,
       sameSite: 'lax',
-      secure: env.isProduction,
+      secure: env.isHosted,
       maxAge: ONE_WEEK_MS,
     },
   });
