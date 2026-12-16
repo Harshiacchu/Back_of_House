@@ -164,21 +164,28 @@ comparison or your lists. Secondary information (dates, counts, footnotes) is sm
 On a restaurant report, the severity score and trajectory sit above the violation list because
 they answer "is this kitchen clean?" at a glance.
 
-**Alignment and spacing.** Content sits in one centred column (`--content-width`, 1024 px) with
+**Alignment and spacing.** Content sits in one centred column (`--content-width`, 1200 px) with
 left-aligned text. Spacing comes from a seven-step scale (`--space-1` to `--space-7`, 4 px to
-112 px), so gaps repeat instead of drifting. Cards are white, rounded 18 to 28 px, with no
-borders, on the light-grey app background.
+112 px), so gaps repeat instead of drifting. Cards use `--color-surface`, rounded 18 to 28 px,
+on the page background (`--color-bg`).
 
-**Colour.** The palette is neutral, so the colours that do appear carry meaning:
+**Colour.** The app reads like a city map of its kitchens, in two themes that swap colour tokens
+only. **Day** is ivory paper (`--color-bg` `#f6f1e7`) with ink text; **night** is the flyover's
+navy-black (`#0b1015`) with warm light text. The theme follows the system setting until the
+visitor picks one with the toggle. Apart from the neutrals, every colour carries meaning:
 
-| Role               | Token                                   | Used for                                 |
-| ------------------ | --------------------------------------- | ---------------------------------------- |
-| Approve / primary  | `--color-accent` (blue)                 | Save, Create, Vote, Share                |
-| Cancel / secondary | `.btn--ghost` (white, grey outline)     | Cancel, Keep, Edit                       |
-| Destructive        | `--color-danger` (red, `.btn--danger`)  | "Yes, delete" in polls, lists and visits |
-| Links              | `--color-link`                          | Navigation inside text                   |
-| Severity           | green / orange / red with a tinted fill | Low, medium and high kitchen severity    |
-| Trajectory         | green / grey / red with ↑ → ↓ arrows    | Improving, Steady, Slipping              |
+| Role               | Token                                        | Used for                                 |
+| ------------------ | -------------------------------------------- | ---------------------------------------- |
+| Approve / primary  | `--color-accent` (copper `#8a5320`)          | Save, Create, Vote, Share                |
+| Cancel / secondary | `.btn--ghost` (surface, grey outline)        | Cancel, Keep, Edit                       |
+| Destructive        | `--color-danger` (`#a8322a`, `.btn--danger`) | "Yes, delete" in polls, lists and visits |
+| Links              | `--color-link`                               | Navigation inside text                   |
+| Severity           | sage / amber / terracotta with a tinted fill | Low, medium and high kitchen severity    |
+| Trajectory         | sage / grey / terracotta with ↑ → ↓ arrows   | Improving, Steady, Slipping              |
+
+Small grey text uses `--color-text-tertiary` (`#645e54` by day, `#a99f90` by night), and
+`--color-text-tertiary-on-dark` on dark panels and share cards, so it stays at 4.5:1 or more on
+every surface.
 
 Colour never carries meaning alone: severity badges also print the score and a word, and
 trajectory badges print an arrow and a label.
