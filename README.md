@@ -12,7 +12,7 @@ eat knowing what happens behind the kitchen door.
   [Ayush Nimeshkumar Patel](https://github.com/ayushp2207)
 - **Class:** [CS5610 Web Development, Northeastern University](https://johnguerra.co/classes/webDevelopment_fall_2026/index.html)
 - **Live app:** https://back-of-house.onrender.com/
-- **Video demo:** https://youtu.be/nxsLy9KKVM4
+- **Video demo:** https://www.youtube.com/watch?v=eL48MuEToxc
 - **Slides:** [Google Slides](https://docs.google.com/presentation/d/1iMGqt6Wa3bbmrpkO99h1jIDTV9JVM1bI1avUeHUzhRQ/edit?usp=sharing)
 - **Design document:** [docs/DESIGN.md](docs/DESIGN.md) (personas, stories, mockups, design
   system, accessibility, usability study)
