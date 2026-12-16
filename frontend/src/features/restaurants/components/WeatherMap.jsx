@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+import { useTheme } from '../../../hooks/useTheme.js';
 import {
   buildGrid,
   drawDots,
@@ -26,6 +27,8 @@ export default function WeatherMap({ data, cells, label, selected, onPick }) {
   const canvasRef = useRef(null);
   const [size, setSize] = useState(null);
   const [hover, setHover] = useState(null);
+  // The canvas reads its colours from the theme tokens, so it redraws when the theme changes.
+  const { theme } = useTheme();
 
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) => {
@@ -59,7 +62,7 @@ export default function WeatherMap({ data, cells, label, selected, onPick }) {
         selected: token('color-text'),
       },
     });
-  }, [size, grid, stats, selected]);
+  }, [size, grid, stats, selected, theme]);
 
   function handlePointerMove(event) {
     if (!grid) return;

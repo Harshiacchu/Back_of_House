@@ -66,6 +66,12 @@ button:disabled {
   outline-offset: 2px;
 }
 
+/* Page headings take focus after navigation (see Layout) only so screen readers announce
+   them; they are not controls, so they get no focus ring. */
+h1[tabindex='-1']:focus {
+  outline: none;
+}
+
 code {
   font-family: var(--font-mono);
 }

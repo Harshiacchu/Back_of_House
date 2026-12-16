@@ -58,7 +58,7 @@
 }
 
 .quarter-scrubber__range:focus-visible + .quarter-scrubber__ends {
-  color: var(--color-accent);
+  color: var(--color-link);
 }
 
 .quarter-scrubber__track:has(.quarter-scrubber__range:focus-visible) .quarter-scrubber__bars {

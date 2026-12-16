@@ -38,16 +38,18 @@
   margin-top: var(--space-2);
 }
 
+/* The hero sits on the always-dark map, so its white button keeps fixed colours in both
+   themes instead of following the light/dark tokens. */
 .intro__cta {
   min-height: 52px;
   padding: 0 1.8rem;
   background: var(--color-on-dark);
-  color: var(--color-text);
+  color: #1d1d1f;
   font-size: 1.05rem;
 }
 
 .intro__cta:hover {
-  background: var(--color-glass);
+  background: rgb(255 255 255 / 88%);
 }
 
 .intro__more {

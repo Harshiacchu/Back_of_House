@@ -85,7 +85,7 @@
   border: 0;
   border-radius: 980px;
   background: var(--color-text);
-  color: var(--color-on-dark);
+  color: var(--color-bg);
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1;
@@ -96,6 +96,27 @@
 .navbar__action:hover {
   background: var(--color-dark-hover);
   text-decoration: none;
+}
+
+.navbar__theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-nav-link);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.navbar__theme:hover {
+  background: var(--color-bg-alt);
+  color: var(--color-text);
 }
 
 .navbar__action--quiet {
