@@ -32,7 +32,7 @@ export default function NavBar() {
         <ul className="navbar__links">
           {LINKS.map(({ to, label }) => (
             <li key={to}>
-              <NavLink to={to} className="navbar__link">
+              <NavLink to={to} className="navbar__link" data-tour={`nav-${to}`}>
                 {label}
               </NavLink>
             </li>
@@ -42,6 +42,7 @@ export default function NavBar() {
           <button
             type="button"
             className="navbar__theme"
+            data-tour="theme"
             aria-label="Dark mode"
             aria-pressed={dark}
             title={dark ? 'Switch to light mode' : 'Switch to dark mode'}

@@ -75,9 +75,9 @@
 }
 
 .restaurant-card__hood {
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-champagne);
 }
@@ -85,7 +85,7 @@
 .restaurant-card__name {
   font-family: var(--font-display);
   font-size: 1.35rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0;
   line-height: 1.2;
   overflow-wrap: anywhere;

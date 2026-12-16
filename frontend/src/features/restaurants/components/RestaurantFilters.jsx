@@ -67,6 +67,7 @@ export default function RestaurantFilters({
                 key={label}
                 type="button"
                 aria-pressed={trajectory === value}
+                data-tour={`trend-${label}`}
                 className={`restaurant-filters__chip restaurant-filters__chip--${label.toLowerCase()}`}
                 onClick={() => onChange({ trajectory: value })}
               >

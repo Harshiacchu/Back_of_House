@@ -27,7 +27,8 @@
 
   position: relative;
   display: grid;
-  min-height: min(calc(100vh - 52px), 900px);
+  /* The map fills the screen under the nav. */
+  min-height: calc(100svh - var(--nav-height));
   overflow: hidden;
   background: radial-gradient(
     1200px 800px at 68% 55%,
@@ -67,6 +68,19 @@
   --noir-ctrl-hover: rgb(27 26 24 / 11%);
   --noir-cta-bg: #8a5320;
   --noir-cta-ink: #ffffff;
+}
+
+/* The map's lower edge melts into the page, where the route carries on down the side. */
+.flyover::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: 140px;
+  background: linear-gradient(180deg, transparent, var(--color-bg));
+  pointer-events: none;
+  content: '';
 }
 
 .flyover__stage {
@@ -188,12 +202,12 @@
   padding: 2px 6px;
   border-radius: 4px;
   background: var(--noir-shade);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   white-space: nowrap;
   text-transform: uppercase;
-  color: var(--noir-muted);
+  color: var(--noir-ink);
   transition: opacity 0.25s ease;
 }
 
@@ -265,8 +279,9 @@
 .flyover__head-stat small {
   margin-top: 2px;
   font-family: var(--font-sans);
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--noir-muted);
 }
@@ -281,7 +296,7 @@
 /* Left column: headline, the stop card, controls and legend. */
 .flyover__panel {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   align-content: center;
   gap: var(--space-3);
@@ -326,9 +341,9 @@
 }
 
 .flyover__card-kicker {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--noir-faint);
 }
@@ -336,7 +351,7 @@
 .flyover__card-title {
   font-family: var(--font-noir);
   font-size: 1.8rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.05;
 }
 

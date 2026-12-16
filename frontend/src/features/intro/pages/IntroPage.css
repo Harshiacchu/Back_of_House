@@ -1,5 +1,5 @@
 .intro {
-  --section-pad: clamp(3.5rem, 8vw, 5.5rem);
+  --section-pad: clamp(2.5rem, 5vw, 4rem);
 }
 
 .intro__hero-text {
@@ -18,7 +18,7 @@
   max-width: 12em;
   font-family: var(--font-noir);
   font-size: clamp(2.4rem, 4vw, 3.5rem);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1;
 }

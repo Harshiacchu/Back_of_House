@@ -27,8 +27,8 @@
 }
 
 .quadrant-filter__option[aria-pressed='true'] {
-  background: var(--color-map-bg);
-  color: var(--color-on-dark);
+  background: var(--color-accent);
+  color: #ffffff;
 }
 
 .quadrant-filter__count {
@@ -46,6 +46,6 @@
 }
 
 .quadrant-filter__option[aria-pressed='true'] .quadrant-filter__count {
-  background: var(--color-hairline-dark);
-  color: var(--color-on-dark);
+  background: rgb(255 255 255 / 22%);
+  color: #ffffff;
 }

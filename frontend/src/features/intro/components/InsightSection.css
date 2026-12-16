@@ -2,19 +2,3 @@
   display: grid;
   gap: var(--space-5);
 }
-
-.insight__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.insight__grid > .reveal {
-  display: grid;
-}
-
-@media (width <= 860px) {
-  .insight__grid {
-    grid-template-columns: 1fr;
-  }
-}

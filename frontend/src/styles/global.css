@@ -29,8 +29,8 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.005em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1.06;
   text-wrap: balance;
 }
@@ -237,9 +237,9 @@ code {
 
 /* The small-caps kicker over a title, as on the flyover's stop card. */
 .eyebrow {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-champagne);
 }

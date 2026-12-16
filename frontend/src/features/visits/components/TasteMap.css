@@ -1,76 +1,130 @@
+/* Your travel chart: a map-like plot in the page's own theme, with tinted regions, a faint
+   Boston underlay, a compass and a pin for every meal. */
 .taste-map {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
   margin: 0;
-  padding: 28px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--color-hairline);
   border-radius: var(--radius-lg);
-  background: var(--color-map-bg);
-  color: var(--color-on-dark);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow);
 }
 
 .taste-map__caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2);
-  font-size: 0.9rem;
-  color: var(--color-map-text);
+  display: grid;
+  gap: 6px;
 }
 
 .taste-map__eyebrow {
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-on-dark);
+  color: var(--color-champagne);
+}
+
+.taste-map__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.taste-map__lead {
+  max-width: 46em;
+  color: var(--color-text-secondary);
 }
 
 .taste-map__plot {
   position: relative;
   aspect-ratio: 16 / 8;
-  border-radius: var(--radius);
   overflow: hidden;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius);
+  /* A chart grid, like an aviation map. */
+  background:
+    linear-gradient(var(--color-hairline) 1px, transparent 1px) 0 0 / 100% 12.5%,
+    linear-gradient(90deg, var(--color-hairline) 1px, transparent 1px) 0 0 / 6.25% 100%,
+    var(--color-bg-alt);
+  isolation: isolate;
 }
 
-/* The two quadrant lines through the centre */
+.taste-map__city {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 46%;
+  opacity: 0.35;
+  transform: translate(-50%, -50%);
+}
+
+.taste-map__compass {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 50%;
+  background:
+    conic-gradient(from -8deg, var(--color-accent) 0 16deg, transparent 16deg) center / 100% 100%,
+    var(--color-surface);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* The two quadrant lines through the centre, dashed like a route. */
 .taste-map__axis {
   position: absolute;
-  background: var(--color-map-line);
+  z-index: 0;
 }
 
 .taste-map__axis--x {
   top: 50%;
   right: 0;
   left: 0;
-  height: 1px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--color-route) 0 6px, transparent 6px 14px);
 }
 
 .taste-map__axis--y {
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 1px;
+  width: 2px;
+  background: repeating-linear-gradient(180deg, var(--color-route) 0 6px, transparent 6px 14px);
 }
 
-/* Quadrant names sit in each corner; the active filter lights its quarter up */
+/* Each region is tinted by what it means; the active filter deepens its tint. */
 .taste-map__zone {
   position: absolute;
+  z-index: 0;
   display: flex;
   width: 50%;
   height: 50%;
-  padding: 14px 16px;
-  font-size: 0.8rem;
+  padding: 14px 18px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--color-map-text);
-  transition: background-color 0.25s;
+  color: var(--color-text-secondary);
+  transition:
+    background-color 0.25s,
+    color 0.25s;
 }
 
 .taste-map__zone--keepers {
   top: 0;
   right: 0;
   justify-content: flex-end;
+  background: color-mix(in srgb, var(--color-severity-low-tint) 70%, transparent);
 }
 
 .taste-map__zone--second-look {
@@ -78,6 +132,8 @@
   bottom: 0;
   align-items: flex-end;
   justify-content: flex-end;
+  padding-right: 72px;
+  background: color-mix(in srgb, var(--color-severity-medium-tint) 70%, transparent);
 }
 
 .taste-map__zone--forgettable {
@@ -89,24 +145,27 @@
   bottom: 0;
   left: 0;
   align-items: flex-end;
+  background: color-mix(in srgb, var(--color-severity-high-tint) 70%, transparent);
 }
 
 .taste-map__zone--active {
-  background: var(--color-map-zone);
-  color: var(--color-on-dark);
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 2px var(--color-accent);
 }
 
 .taste-map__tick {
   position: absolute;
-  font-size: 0.72rem;
-  color: var(--color-map-text);
+  z-index: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
   white-space: nowrap;
 }
 
 .taste-map__tick--left,
 .taste-map__tick--right {
   top: 50%;
-  transform: translateY(6px);
+  transform: translateY(8px);
 }
 
 .taste-map__tick--left {
@@ -120,7 +179,7 @@
 .taste-map__tick--top,
 .taste-map__tick--bottom {
   left: 50%;
-  transform: translateX(8px);
+  transform: translateX(10px);
 }
 
 .taste-map__tick--top {
@@ -131,48 +190,53 @@
   bottom: 14px;
 }
 
-/* A meal. Colour still means severity, as everywhere else in the app. */
+/* A meal, as a map pin. Colour still means severity, as everywhere else in the app. */
 .taste-map__dot {
   position: absolute;
   z-index: 1;
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   padding: 0;
-  border: 2px solid var(--color-map-bg-deep);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
+  border: 3px solid var(--color-surface);
+  border-radius: 50% 50% 50% 0;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 30%);
+  transform: translate(-50%, -100%) rotate(-45deg);
   cursor: pointer;
+  animation: taste-map-drop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
   transition:
     transform 0.2s,
-    opacity 0.2s,
-    box-shadow 0.2s;
+    opacity 0.2s;
+}
+
+@keyframes taste-map-drop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -260%) rotate(-45deg);
+  }
 }
 
 .taste-map__dot--low {
-  background: var(--color-severity-low-tint);
-  box-shadow: 0 0 0 3px var(--color-severity-low);
+  background: var(--color-severity-low);
 }
 
 .taste-map__dot--medium {
-  background: var(--color-severity-medium-tint);
-  box-shadow: 0 0 0 3px var(--color-severity-medium);
+  background: var(--color-severity-medium);
 }
 
 .taste-map__dot--high {
-  background: var(--color-severity-high-tint);
-  box-shadow: 0 0 0 3px var(--color-severity-high);
+  background: var(--color-severity-high);
 }
 
 .taste-map__dot:hover,
 .taste-map__dot:focus-visible,
 .taste-map__dot--selected {
   z-index: 2;
-  transform: translate(-50%, -50%) scale(1.35);
+  transform: translate(-50%, -100%) rotate(-45deg) scale(1.3);
 }
 
 .taste-map__dot--selected {
-  outline: 2px solid var(--color-on-dark);
-  outline-offset: 5px;
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
 }
 
 .taste-map__dot--dimmed {
@@ -181,17 +245,19 @@
 
 .taste-map__label {
   position: absolute;
-  bottom: calc(100% + 10px);
+  bottom: calc(100% + 8px);
   left: 50%;
   padding: 4px 10px;
+  border: 1px solid var(--color-hairline);
   border-radius: 980px;
   background: var(--color-glass);
   color: var(--color-text);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
   white-space: nowrap;
   opacity: 0;
-  transform: translateX(-50%) scale(0.74);
+  transform: translateX(-50%) rotate(45deg);
+  transform-origin: left bottom;
   pointer-events: none;
   transition: opacity 0.15s;
 }
@@ -203,21 +269,28 @@
 }
 
 @media (max-width: 640px) {
-  .taste-map {
-    padding: 20px;
-  }
-
   .taste-map__plot {
     aspect-ratio: 1;
   }
 
-  /* Too tight for axis captions on a phone; the corner names carry the meaning. */
-  .taste-map__tick {
+  /* Too tight for axis captions on a phone; the region names carry the meaning. */
+  .taste-map__tick,
+  .taste-map__compass {
     display: none;
   }
 
   .taste-map__zone {
     padding: 10px;
-    font-size: 0.7rem;
+    font-size: 0.82rem;
+  }
+
+  .taste-map__zone--second-look {
+    padding-right: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taste-map__dot {
+    animation: none;
   }
 }

@@ -3,6 +3,7 @@ import { Outlet, useLocation, useNavigationType } from 'react-router-dom';
 
 import LoadingState from './LoadingState.jsx';
 import NavBar from './NavBar.jsx';
+import Tour, { START_TOUR_EVENT } from './Tour.jsx';
 import { prefetchPage } from '../pageLoaders.js';
 import './Layout.css';
 
@@ -83,8 +84,16 @@ export default function Layout() {
             published on Analyze Boston. Scores and trajectories are calculated by Back of House.
           </p>
           <p>Back of House · CS5610 Web Development · Northeastern University</p>
+          <button
+            type="button"
+            className="btn btn--ghost btn--small layout__tour"
+            onClick={() => window.dispatchEvent(new Event(START_TOUR_EVENT))}
+          >
+            Take the tour
+          </button>
         </div>
       </footer>
+      <Tour />
     </div>
   );
 }

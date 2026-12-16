@@ -64,3 +64,8 @@
   letter-spacing: 0;
   color: var(--color-text);
 }
+
+.layout__tour {
+  justify-self: start;
+  margin-top: var(--space-2);
+}

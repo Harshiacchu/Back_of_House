@@ -1,5 +1,5 @@
 /* Design tokens. Back of House reads like a city map of its kitchens: by day an ivory paper
-   map in ink, by night the flyover's navy-black with champagne light. Bodoni headings over
+   map in ink, by night the flyover's navy-black with champagne light. Fraunces headings over
    Inter text. Components use these tokens, never raw colours. Night (below) swaps colour
    tokens only; spacing, type and shape stay the same. */
 :root {
@@ -72,12 +72,12 @@
   --color-trend-steady: #645e54;
   --color-trend-slipping: #a8322a;
 
-  /* Type: Bodoni Moda for every heading, the flyover's high-contrast serif, over Inter for
-     body text, numbers and controls. */
+  /* Type: Fraunces for every heading (a sturdy, low-contrast serif that stays crisp on screen
+     at any size) over Inter for body text, numbers and controls. */
   --font-sans: 'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif;
-  --font-display: 'Bodoni Moda', 'Didot', Georgia, 'Times New Roman', serif;
-  /* High-contrast serif for the dark 'noir' features: the homepage flyover and the passport. */
-  --font-noir: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  /* The flyover and the passport use the same heading face. */
+  --font-noir: var(--font-display);
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   /* Space */

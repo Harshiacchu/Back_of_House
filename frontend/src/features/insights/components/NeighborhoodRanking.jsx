@@ -19,7 +19,7 @@ export default function NeighborhoodRanking({ neighborhoods, cityAverage }) {
   const at = (score) => `${(score / max) * 100}%`;
 
   return (
-    <div className="hood-ranking">
+    <div className="hood-ranking" data-tour="insights-ranking">
       <div className="hood-ranking__controls">
         <div className="hood-ranking__toggle" role="group" aria-label="Order">
           {ORDERS.map((o) => (
