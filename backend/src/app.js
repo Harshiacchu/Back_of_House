@@ -1,3 +1,4 @@
+import compression from 'compression';
 import express from 'express';
 import path from 'node:path';
 
@@ -17,6 +18,10 @@ export function createApp() {
   // Behind the host's proxy: read the visitor's real IP (for rate limits) and HTTPS state.
   if (env.isHosted) app.set('trust proxy', 1);
   app.disable('x-powered-by');
+
+  // Gzip API responses and the React build at the fastest level: the map data drops from 201 KB
+  // to 82 KB for little CPU (docs/ENGINEERING.md). Responses under 1 KB are sent as they are.
+  app.use(compression({ threshold: 1024, level: 1 }));
 
   app.use('/api', requestLog);
   app.use(express.json({ limit: '100kb' }));
