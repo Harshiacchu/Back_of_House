@@ -67,6 +67,7 @@ export default function SearchBox({ value, neighborhood = '', onChange }) {
         type="search"
         role="combobox"
         className="search-box__input"
+        data-tour="search"
         value={value}
         placeholder={
           neighborhood ? `Search in ${neighborhood}` : 'Try “oyster”, “pizza”, “north end cafe”'

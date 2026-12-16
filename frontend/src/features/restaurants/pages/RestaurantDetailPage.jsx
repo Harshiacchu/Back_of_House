@@ -64,7 +64,7 @@ export default function RestaurantDetailPage() {
         google={google.data?.status === 'ok' ? google.data.place : null}
         actions={
           <>
-            <Link to={visitLink} className="btn btn--primary">
+            <Link to={visitLink} className="btn btn--primary" data-tour="log-visit">
               Log a visit &amp; review
             </Link>
             <ShareButton

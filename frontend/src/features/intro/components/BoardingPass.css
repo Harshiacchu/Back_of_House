@@ -1,0 +1,369 @@
+/* Stop 3: a boarding pass, perforated between the pass and its stub. */
+.boarding-pass {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.boarding-pass__main {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding-bottom: clamp(24px, 3vw, 36px);
+}
+
+.boarding-pass__band {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px clamp(22px, 3vw, 36px);
+  background: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.boarding-pass__fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0 clamp(22px, 3vw, 36px);
+}
+
+.boarding-pass__fields dt,
+.boarding-pass__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.boarding-pass__fields dd {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.boarding-pass__score {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) clamp(22px, 3vw, 36px) 0;
+  border-top: 1.5px dashed var(--color-border);
+}
+
+.boarding-pass__gauge {
+  position: relative;
+}
+
+.boarding-pass__gauge svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.boarding-pass__arc {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: butt;
+}
+
+.boarding-pass__arc--low {
+  stroke: var(--color-severity-low);
+}
+
+.boarding-pass__arc--medium {
+  stroke: var(--color-severity-medium);
+}
+
+.boarding-pass__arc--high {
+  stroke: var(--color-severity-high);
+}
+
+.boarding-pass__tick {
+  stroke: var(--color-text-secondary);
+  stroke-width: 2;
+}
+
+.boarding-pass__needle {
+  transform-box: view-box;
+  transform-origin: 120px 124px;
+  transition: transform 1s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.boarding-pass__needle line {
+  stroke: var(--color-text);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.boarding-pass__needle circle {
+  fill: var(--color-text);
+}
+
+.boarding-pass__number {
+  margin-top: -6px;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.boarding-pass__number span {
+  font-size: 1.1rem;
+  color: var(--color-text-secondary);
+}
+
+.boarding-pass__number--low {
+  color: var(--color-severity-low);
+}
+
+.boarding-pass__number--medium {
+  color: var(--color-severity-medium);
+}
+
+.boarding-pass__number--high {
+  color: var(--color-severity-high);
+}
+
+.boarding-pass__classes {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.boarding-pass__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.boarding-pass__class,
+.boarding-pass__trend {
+  display: grid;
+  gap: 2px;
+  min-height: var(--tap);
+  padding: 8px 16px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: left;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    transform 0.2s var(--ease-out);
+}
+
+.boarding-pass__class span {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.boarding-pass__class:hover,
+.boarding-pass__trend:hover {
+  transform: translateY(-2px);
+}
+
+.boarding-pass__class--low[aria-pressed='true'] {
+  border-color: var(--color-severity-low);
+  background: var(--color-severity-low-tint);
+}
+
+.boarding-pass__class--medium[aria-pressed='true'] {
+  border-color: var(--color-severity-medium);
+  background: var(--color-severity-medium-tint);
+}
+
+.boarding-pass__class--high[aria-pressed='true'] {
+  border-color: var(--color-severity-high);
+  background: var(--color-severity-high-tint);
+}
+
+.boarding-pass__trend {
+  place-items: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.boarding-pass__trend[aria-pressed='true'] {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.boarding-pass__finding {
+  color: var(--color-text-secondary);
+}
+
+.boarding-pass__finding strong {
+  color: var(--color-text);
+}
+
+/* The stub: perforated edge with punched notches, holding the flight path. */
+.boarding-pass__stub {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: clamp(22px, 3vw, 36px);
+  border-left: 2px dashed var(--color-border);
+  background: var(--color-bg-alt);
+}
+
+.boarding-pass__stub::before,
+.boarding-pass__stub::after {
+  position: absolute;
+  left: -13px;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 50%;
+  background: var(--color-bg);
+  content: '';
+}
+
+.boarding-pass__stub::before {
+  top: -13px;
+}
+
+.boarding-pass__stub::after {
+  bottom: -13px;
+}
+
+.boarding-pass__route {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.boarding-pass__axis {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--color-text-secondary);
+}
+
+.boarding-pass__line {
+  fill: none;
+  stroke-width: 3;
+  stroke-dasharray: 0.012 0.012;
+  stroke-linecap: round;
+  animation: boarding-pass-draw 1.4s var(--ease-out) both;
+}
+
+.boarding-pass__stop {
+  stroke: var(--color-bg-alt);
+  stroke-width: 3;
+  animation: boarding-pass-pop 0.4s var(--ease-out) both;
+}
+
+.boarding-pass__plane {
+  fill: var(--color-text);
+  offset-rotate: auto 90deg;
+  animation: boarding-pass-fly 1.6s var(--ease-out) both;
+}
+
+.boarding-pass__route--improving .boarding-pass__line {
+  stroke: var(--color-trend-improving);
+}
+
+.boarding-pass__route--improving .boarding-pass__stop {
+  fill: var(--color-trend-improving);
+}
+
+.boarding-pass__route--steady .boarding-pass__line {
+  stroke: var(--color-trend-steady);
+}
+
+.boarding-pass__route--steady .boarding-pass__stop {
+  fill: var(--color-trend-steady);
+}
+
+.boarding-pass__route--slipping .boarding-pass__line {
+  stroke: var(--color-trend-slipping);
+}
+
+.boarding-pass__route--slipping .boarding-pass__stop {
+  fill: var(--color-trend-slipping);
+}
+
+.boarding-pass__caption {
+  color: var(--color-text-secondary);
+}
+
+.boarding-pass__caption strong {
+  color: var(--color-text);
+}
+
+@keyframes boarding-pass-draw {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes boarding-pass-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+@keyframes boarding-pass-fly {
+  from {
+    offset-distance: 0%;
+  }
+
+  to {
+    offset-distance: 100%;
+  }
+}
+
+.boarding-pass__stop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (width <= 980px) {
+  .boarding-pass {
+    grid-template-columns: 1fr;
+  }
+
+  .boarding-pass__stub {
+    border-top: 2px dashed var(--color-border);
+    border-left: 0;
+  }
+
+  .boarding-pass__stub::before,
+  .boarding-pass__stub::after {
+    display: none;
+  }
+}
+
+@media (width <= 620px) {
+  .boarding-pass__score {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .boarding-pass__fields {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boarding-pass__plane {
+    animation: none;
+    offset-distance: 100%;
+  }
+}

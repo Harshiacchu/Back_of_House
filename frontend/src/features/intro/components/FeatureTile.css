@@ -1,81 +1,143 @@
-.feature-tile {
+/* A postcard: photo front on the left, the written side on the right. */
+.postcard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-hairline);
+  border-radius: 10px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  transform: rotate(var(--tilt, 0deg));
+  transition:
+    transform 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
+}
+
+.postcard:hover,
+.postcard:focus-within {
+  box-shadow: 0 40px 80px -24px rgb(0 0 0 / 35%);
+  transform: rotate(0) translateY(-8px);
+}
+
+.postcard__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  object-fit: cover;
+}
+
+.postcard__back {
+  position: relative;
   display: grid;
   align-content: start;
-  gap: var(--space-4);
-  height: 100%;
-}
-
-.feature-tile__pin {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  padding-bottom: 66px;
-}
-
-.feature-tile__image {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: min(190px, 100%);
-  aspect-ratio: 1;
-  object-fit: cover;
-  border: 6px solid var(--color-surface);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 1px var(--color-route),
-    0 0 0 12px var(--color-focus-ring),
-    0 24px 40px -18px rgb(0 0 0 / 55%);
-  transition: transform 0.5s var(--ease-out);
-}
-
-/* The stem from the photo down to the route, and the stop where it lands. */
-.feature-tile__stem {
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  width: 2px;
-  height: 66px;
-  background: var(--color-text);
-  opacity: 0.55;
-  transform-origin: bottom;
-  transition: transform 0.5s var(--ease-out);
-}
-
-.feature-tile__stop {
-  position: absolute;
-  bottom: 0;
-  left: calc(50% - 9px);
-  z-index: 1;
-  width: 20px;
-  height: 20px;
-  border: 3px solid var(--color-accent);
-  border-radius: 50%;
-  background: var(--color-bg);
-}
-
-.feature-tile:hover .feature-tile__image,
-.feature-tile:focus-within .feature-tile__image {
-  transform: translateY(-12px) scale(1.03);
-}
-
-.feature-tile:hover .feature-tile__stem,
-.feature-tile:focus-within .feature-tile__stem {
-  transform: scaleY(1.2);
-}
-
-.feature-tile__body {
-  display: grid;
   gap: var(--space-2);
-  justify-items: center;
+  padding: 22px 22px 22px 26px;
+  /* Ruled address lines, like the back of a real card. */
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 31px,
+    var(--color-hairline) 31px 32px
+  );
+}
+
+.postcard__back::before {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 0;
+  width: 1px;
+  background: var(--color-border);
+  content: '';
+}
+
+/* A postage stamp, top right: dotted page-coloured edge reads as perforations. */
+.postcard__stamp {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 60px;
+  height: 70px;
+  padding: 4px;
+  border: 4px dotted var(--color-bg-alt);
+  background: var(--color-surface);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+  transform: rotate(3deg);
+}
+
+.postcard__stamp span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.1;
   text-align: center;
+  color: #ffffff;
 }
 
-.feature-tile__title {
-  font-size: clamp(1.4rem, 2vw, 1.75rem);
-  font-weight: 500;
-}
-
-.feature-tile__text {
-  max-width: 22em;
+/* A round postmark inked over the stamp's corner, with wavy cancel lines. */
+.postcard__postmark {
+  position: absolute;
+  top: 46px;
+  right: 50px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--color-text-secondary);
+  border-radius: 50%;
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--color-text-secondary);
+  opacity: 0.5;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+
+.postcard__label {
+  max-width: calc(100% - 110px);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+}
+
+.postcard__title {
+  margin-top: 52px;
+  font-size: clamp(1.35rem, 1.9vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.postcard__text {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 32px;
+  color: var(--color-text-secondary);
+}
+
+.postcard__link {
+  justify-self: start;
+  margin-top: var(--space-1);
+  font-weight: 600;
+}
+
+@media (width <= 560px) {
+  .postcard {
+    grid-template-columns: 1fr;
+  }
+
+  .postcard__photo {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
 }

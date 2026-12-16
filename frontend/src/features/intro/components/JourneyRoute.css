@@ -3,15 +3,14 @@
   --journey-spine: 0px;
 
   position: relative;
+  z-index: 2;
   overflow-x: clip;
-  background:
-    radial-gradient(900px 600px at 100% 0%, var(--color-focus-ring), transparent 70%),
-    var(--color-bg);
+  background: var(--color-bg);
 }
 
 .journey__inner {
   position: relative;
-  max-width: 1360px;
+  max-width: 1480px;
   margin: 0 auto;
 }
 
@@ -30,9 +29,10 @@
     --journey-spine: clamp(46px, 4.5vw, 70px);
   }
 
+  /* Starts up inside the map's faded edge, so the route visibly leaves the flyover. */
   .journey__spine {
     position: absolute;
-    top: 0;
+    top: -150px;
     bottom: 0;
     left: var(--journey-spine);
     display: block;

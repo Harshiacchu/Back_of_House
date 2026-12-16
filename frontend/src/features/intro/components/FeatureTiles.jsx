@@ -1,6 +1,5 @@
 import FeatureTile from './FeatureTile.jsx';
 import Reveal from '../../../components/Reveal.jsx';
-import { useInView } from '../../../hooks/useInView.js';
 import StopHeading from './StopHeading.jsx';
 import groupDinner from '../../../assets/photos/group-dinner.webp';
 import kitchenPass from '../../../assets/photos/kitchen-pass.webp';
@@ -16,6 +15,7 @@ const TILES = [
     title: 'Every kitchen. No sugarcoating.',
     text: 'Search any restaurant in Boston. Filter by neighborhood or by which way it’s trending.',
     to: '/restaurants',
+    stamp: 'Reports',
     linkLabel: 'Browse reports',
   },
   {
@@ -25,6 +25,7 @@ const TILES = [
     title: 'Remember the meal. And the kitchen.',
     text: 'Log what you ate. We pin it to the inspection record from that day.',
     to: '/visits',
+    stamp: 'Visits',
     linkLabel: 'Open your log',
   },
   {
@@ -34,6 +35,7 @@ const TILES = [
     title: 'End the group-chat standoff.',
     text: 'Put a few places to a vote and compare their kitchens side by side.',
     to: '/polls',
+    stamp: 'Picks',
     linkLabel: 'Start a poll',
   },
   {
@@ -43,12 +45,12 @@ const TILES = [
     title: 'Your shortlist, vetted.',
     text: 'Save the places you love and the ones you want to try, with your own notes.',
     to: '/spots',
+    stamp: 'Spots',
     linkLabel: 'See your spots',
   },
 ];
 
 export default function FeatureTiles() {
-  const [ref, inView] = useInView({ threshold: 0.2 });
   return (
     <section className="tiles" aria-labelledby="tiles-title">
       <StopHeading
@@ -57,10 +59,10 @@ export default function FeatureTiles() {
         id="tiles-title"
         title="Eat out like you’ve seen the back."
       />
-      <ul ref={ref} className={inView ? 'tiles__route is-in' : 'tiles__route'}>
+      <ul className="tiles__cards">
         {TILES.map((tile, i) => (
-          <li key={tile.to}>
-            <Reveal delay={i * 140}>
+          <li key={tile.to} style={{ '--tilt': `${[-1.6, 1.2, 1.4, -1.1][i]}deg` }}>
+            <Reveal delay={(i % 2) * 140}>
               <FeatureTile {...tile} />
             </Reveal>
           </li>

@@ -1,134 +1,224 @@
-.closing__card {
+/* An open passport. Its pages are paper in both themes, the way a real one is, so the text on
+   them uses fixed inks rather than the theme's. */
+.passport-spread {
+  --paper: #f4eddf;
+  --paper-ink: #1b1a18;
+  --paper-soft: #4f4a43;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 14px;
+  border-radius: 22px;
+  background: #1f2a3a;
+  box-shadow: var(--shadow-lg);
+}
+
+.passport-spread__page {
   position: relative;
   display: grid;
-  gap: var(--space-5);
-  overflow: hidden;
-  padding: clamp(28px, 5vw, 64px);
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-lg);
-  isolation: isolate;
+  align-content: start;
+  gap: var(--space-4);
+  padding: clamp(24px, 4vw, 48px);
+  background:
+    repeating-linear-gradient(135deg, rgb(27 26 24 / 2.5%) 0 2px, transparent 2px 9px), var(--paper);
+  color: var(--paper-ink);
 }
 
-.closing__map {
-  position: absolute;
-  top: -12%;
-  right: -6%;
-  z-index: -1;
-  width: min(520px, 60%);
-  opacity: 0.55;
+.passport-spread__page--left {
+  border-radius: 12px 4px 4px 12px;
+  box-shadow: inset -18px 0 24px -18px rgb(0 0 0 / 35%);
 }
 
-.closing__head {
+.passport-spread__page--right {
+  border-radius: 4px 12px 12px 4px;
+  box-shadow: inset 18px 0 24px -18px rgb(0 0 0 / 35%);
+}
+
+.passport-spread__issuer {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7a4f1f;
+}
+
+.passport-spread__id {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4);
 }
 
-.closing__photo {
-  width: 120px;
-  height: 120px;
+.passport-spread__photo {
+  width: 104px;
+  height: 128px;
   object-fit: cover;
-  border: 5px solid var(--color-bg);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 1px var(--color-route),
-    0 0 0 10px var(--color-focus-ring);
+  border: 4px solid #ffffff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+  filter: saturate(0.85);
 }
 
-/* The closing card's heading has no route spine beside it. */
-.closing .stop-heading__pin {
+.passport-spread__fields {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.passport-spread__fields dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper-soft);
+}
+
+.passport-spread__fields dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* The heading sits on paper: fixed inks, and no route pin inside the passport. */
+.passport-spread .stop-heading__pin {
   display: none;
 }
 
-.closing__steps {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.passport-spread .stop-heading__kicker {
+  color: #7a4f1f;
 }
 
-/* The final legs: a copper line drawn through the four numbered stops. */
-.closing__steps::before {
-  position: absolute;
-  top: 19px;
-  right: 12%;
-  left: 20px;
-  height: 2px;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1.4s var(--ease-out);
-  content: '';
+.passport-spread .stop-heading__kicker span {
+  color: var(--paper-ink);
 }
 
-.closing__steps.is-in::before {
-  transform: scaleX(1);
+.passport-spread .stop-heading__title {
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
 }
 
-.closing__steps li {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: var(--space-3);
-  color: var(--color-text-secondary);
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.6s var(--ease-out),
-    transform 0.6s var(--ease-out);
-  transition-delay: calc(var(--i) * 260ms + 200ms);
-}
-
-.closing__steps.is-in li {
-  opacity: 1;
-  transform: none;
-}
-
-.closing__number {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 2px solid var(--color-accent);
-  border-radius: 50%;
-  background: var(--color-surface);
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  color: var(--color-text);
-}
-
-.closing__cta {
+.passport-spread__cta {
   justify-self: start;
   min-height: 52px;
   padding: 0 2rem;
   font-size: 1.05rem;
 }
 
-@media (width <= 860px) {
-  .closing__steps {
-    grid-template-columns: 1fr 1fr;
+/* The machine-readable line along the bottom of a passport page. */
+.passport-spread__mrz {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+  color: var(--paper-soft);
+}
+
+.passport-spread__visas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A visa stamp: a double inked border in its own shape, pressed at an angle. */
+.visa {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  min-height: 170px;
+  padding: 18px;
+  border: 3px solid var(--ink);
+  outline: 1.5px solid var(--ink);
+  outline-offset: -9px;
+  color: var(--ink);
+  text-align: center;
+  opacity: 0;
+  transform: rotate(var(--tilt)) scale(1.7);
+  transition:
+    opacity 0.25s ease-out,
+    transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition-delay: calc(var(--i) * 260ms + 150ms);
+}
+
+.is-in .visa {
+  opacity: 0.92;
+  transform: rotate(var(--tilt));
+}
+
+.visa:hover,
+.visa:focus-visible {
+  text-decoration: none;
+  opacity: 1;
+  transform: rotate(0) scale(1.04);
+  transition-delay: 0s;
+}
+
+.visa--circle {
+  border-radius: 50%;
+}
+
+.visa--oval {
+  border-radius: 50% / 40%;
+}
+
+.visa--rect {
+  border-radius: 10px;
+}
+
+.visa--octagon {
+  border-radius: 28px;
+}
+
+.visa__number {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.visa__step {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.visa__text {
+  max-width: 15em;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@media (width <= 900px) {
+  .passport-spread {
+    grid-template-columns: 1fr;
   }
 
-  .closing__steps::before {
-    display: none;
+  .passport-spread__page--left,
+  .passport-spread__page--right {
+    border-radius: 12px;
+    box-shadow: none;
+  }
+
+  .passport-spread__page--right {
+    margin-top: 10px;
   }
 }
 
-@media (width <= 520px) {
-  .closing__steps {
+@media (width <= 480px) {
+  .passport-spread__visas {
     grid-template-columns: 1fr;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .closing__steps li {
-    opacity: 1;
-    transform: none;
+  .visa {
+    opacity: 0.92;
+    transform: rotate(var(--tilt));
   }
 }

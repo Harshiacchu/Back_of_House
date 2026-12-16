@@ -382,6 +382,7 @@ export default function Flyover({ children }) {
           <button
             type="button"
             className="flyover__ctrl flyover__ctrl--wide"
+            data-tour="flyover-play"
             onClick={() => {
               // Play takes off for the next stop at once instead of waiting out this one.
               if (!playing) goTo(active + 1);
@@ -400,7 +401,7 @@ export default function Flyover({ children }) {
             <span aria-hidden="true">→</span>
             <span className="visually-hidden">Next neighborhood</span>
           </button>
-          <label className="flyover__jump">
+          <label className="flyover__jump" data-tour="flyover-jump">
             <span className="visually-hidden">Fly to a neighborhood</span>
             <select
               value={current?.name ?? ''}

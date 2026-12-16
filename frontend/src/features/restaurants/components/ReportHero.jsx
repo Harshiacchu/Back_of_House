@@ -43,7 +43,7 @@ export default function ReportHero({ restaurant, inspections, google, actions })
             {[restaurant.address, restaurant.neighborhood].filter(Boolean).join(' · ')}
           </p>
         </div>
-        <div className="report-hero__verdict">
+        <div className="report-hero__verdict" data-tour="report-verdict">
           <ScoreTile score={score} size="large" />
           <span className="report-hero__verdict-text">
             {score === 0 ? 'Spotless lately' : SEVERITY_LABELS[severityLevel(score)]}
