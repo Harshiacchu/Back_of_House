@@ -49,7 +49,7 @@ More screens, one per user story, are in [the design document](docs/DESIGN.md#4-
 | **Kitchen Reports** | Search 3,334 Boston kitchens by name, neighborhood or trend. Each report decodes every inspection and shows the severity score, trend, inspection timeline and recurring problems. | Harshitha |
 | **Google reviews**  | The rating and recent reviews from Google sit next to the inspection record, with a verdict that weighs both ("Loved by diners and clean in the kitchen").                         | Harshitha |
 | **Kitchen Weather** | A dot map of Boston showing where inspectors found concerns each quarter since 2023. Press play to watch it change.                                                                | Harshitha |
-| **Insights**        | The whole city at a glance: neighborhoods ranked, where kitchens are heading, and inspections over time.                                                                           | Harshitha |
+| **Insights**        | The whole city at a glance: neighborhoods ranked against the Boston average, where kitchens are heading, inspections over time and the most-cited problems.                        | Harshitha |
 | **Visit Log**       | Log a meal with a rating, dish and review. Each review stamps that neighborhood in a food passport, and a travel chart plots taste against kitchen cleanliness.                    | Harshitha |
 | **Group Picks**     | Start a poll with 2 to 5 restaurants and share the link. Friends vote and see the kitchens compared side by side, with the most-voted and cleanest picks highlighted.              | Ayush     |
 | **My Spots**        | Personal lists such as "Date night", with a note on each place and today's kitchen score.                                                                                          | Ayush     |
@@ -161,7 +161,7 @@ repo, then enter `MONGODB_URI` and, optionally, the email and Google keys in the
 | `npm run lint`             | ESLint across backend and frontend, Prettier included            |
 | `npm run format`           | Format everything with Prettier                                  |
 | `npm test`                 | Unit tests (scoring, validation, middleware, passport, map math) |
-| `npm run test:integration` | API tests against a real database                                |
+| `npm run test:integration` | API tests against a separate MongoDB test database               |
 | `npm run check`            | Lint, Prettier check and unit tests (also runs in CI)            |
 
 ## Quality
@@ -189,9 +189,9 @@ Full details, with the mockups, are in [docs/DESIGN.md](docs/DESIGN.md).
 - **Accessibility** ([§6](docs/DESIGN.md#6-accessibility)): semantic HTML in reading order, one
   `h1` per page, labelled inputs, visible focus, focus moved into forms and confirms and back,
   live announcements after saves and deletes, and reduced-motion support.
-- **Usability** ([§7](docs/DESIGN.md#7-usability-study)): six think-aloud sessions (three per
-  author) on six tasks, measuring completion, time and ease, with severity-rated findings and the
-  changes we made in response.
+- **Usability** ([§7](docs/DESIGN.md#7-usability-study)): moderated think-aloud sessions with
+  three participants per author. Each finding is listed with its priority and the change it led
+  to.
 
 ## Project structure
 
@@ -231,3 +231,6 @@ and [docs/tasks/](docs/tasks/) for each author's progress.
 ## License
 
 [MIT](LICENSE) © 2026 Harshitha Seetharaman and Ayush Nimeshkumar Patel
+
+Photos, data and fonts are under their own licenses: see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
