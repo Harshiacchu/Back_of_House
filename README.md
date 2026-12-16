@@ -13,7 +13,7 @@ eat knowing what happens behind the kitchen door.
 - **Class:** [CS5610 Web Development, Northeastern University](https://johnguerra.co/classes/webDevelopment_fall_2026/index.html)
 - **Live app:** https://back-of-house.onrender.com/
 - **Video demo:** https://www.youtube.com/watch?v=eL48MuEToxc
-- **Slides:** [Google Slides](https://docs.google.com/presentation/d/1iMGqt6Wa3bbmrpkO99h1jIDTV9JVM1bI1avUeHUzhRQ/edit?usp=sharing)
+- **Slides:** [Google Slides](https://docs.google.com/presentation/d/10-L0PCYCebaWwImh6r630bAyuF1DBeEsYraw76TJOeQ/edit?usp=sharing)
 - **Design document:** [docs/DESIGN.md](docs/DESIGN.md) (personas, stories, mockups, design
   system, accessibility, usability study)
 
