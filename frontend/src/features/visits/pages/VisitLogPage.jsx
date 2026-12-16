@@ -130,9 +130,27 @@ export default function VisitLogPage() {
     reload();
   }
 
+  // After a delete, focus moves to the next visit's Edit button (or the previous one, or
+  // "+ Log a visit" when none are left), so keyboard users keep their place in the list.
+  const focusAfterDelete = useRef(null);
+  useEffect(() => {
+    const target = focusAfterDelete.current;
+    if (!target || document.getElementById(`visit-${target.removed}`)) return;
+    focusAfterDelete.current = null;
+    const next = target.next && document.querySelector(`#visit-${target.next} [data-edit-visit]`);
+    (next || newButtonRef.current)?.focus();
+  });
+
   // The visit disappears straight away; if the server refuses, it comes back with the error.
   async function handleDelete(id) {
     setActionError(null);
+    const editButtons = [...document.querySelectorAll('[data-edit-visit]')];
+    const at = editButtons.findIndex((b) => b.closest(`#visit-${id}`));
+    const neighbour = editButtons[at + 1] ?? editButtons[at - 1];
+    focusAfterDelete.current = {
+      removed: id,
+      next: neighbour?.closest('li[id^="visit-"]')?.id.slice('visit-'.length),
+    };
     setOptimistic({ ...pending, data, removed: [...pending.removed, id] });
     try {
       await deleteVisit(id);

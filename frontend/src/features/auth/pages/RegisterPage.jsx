@@ -10,6 +10,18 @@ import SubmitButton from '../components/SubmitButton.jsx';
 import TextField from '../components/TextField.jsx';
 import './RegisterPage.css';
 
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// The same rules (and wording) the server applies, checked first so an incomplete form is
+// answered at once, without a round trip.
+function checkFields({ displayName, email, password }) {
+  const errors = {};
+  if (!displayName.trim()) errors.displayName = 'Enter your name';
+  if (!EMAIL.test(email.trim())) errors.email = 'Enter a valid email address';
+  if (password.length < 8) errors.password = 'Use at least 8 characters';
+  return errors;
+}
+
 export default function RegisterPage() {
   useDocumentTitle('Create account');
   const { register } = useAuth();
@@ -20,16 +32,24 @@ export default function RegisterPage() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    setBusy(true);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
+    const fields = {
+      displayName: String(form.get('displayName')),
+      email: String(form.get('email')),
+      password: String(form.get('password')),
+    };
     setError(null);
-    setFieldErrors({});
+    const problems = checkFields(fields);
+    setFieldErrors(problems);
+    const firstProblem = Object.keys(problems)[0];
+    if (firstProblem) {
+      formEl.elements.namedItem(firstProblem)?.focus();
+      return;
+    }
+    setBusy(true);
     try {
-      const { email } = await register({
-        displayName: String(form.get('displayName')),
-        email: String(form.get('email')),
-        password: String(form.get('password')),
-      });
+      const { email } = await register(fields);
       navigate(`/verify?email=${encodeURIComponent(email)}`);
     } catch (err) {
       if (err.details) setFieldErrors(err.details);

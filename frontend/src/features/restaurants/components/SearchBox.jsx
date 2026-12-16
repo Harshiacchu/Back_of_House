@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import { suggestRestaurants } from '../../../api/restaurants.js';
 import SeverityBadge from '../../../components/SeverityBadge.jsx';
@@ -87,22 +87,25 @@ export default function SearchBox({ value, neighborhood = '', onChange }) {
       />
       <ul id={listId} role="listbox" className="search-box__list" hidden={!expanded}>
         {suggestions.map((s, i) => (
+          // Keyboard choice lives on the combobox input (arrow keys + Enter via
+          // aria-activedescendant); an option holds no link, so it is not a nested control.
+          // eslint-disable-next-line jsx-a11y/click-events-have-key-events
           <li
             key={s._id}
             id={`${listId}-${i}`}
             role="option"
+            tabIndex={-1}
             aria-selected={i === activeIndex}
             className="search-box__option"
+            onMouseDown={(e) => e.preventDefault()}
+            onMouseEnter={() => setActive(i)}
+            onClick={() => navigate(`/restaurants/${s._id}`)}
           >
-            <Link to={`/restaurants/${s._id}`} tabIndex={-1} className="search-box__link">
-              <span className="search-box__name">
-                <MatchHighlight text={s.name} query={typed} />
-              </span>
-              <span className="search-box__hood">{s.neighborhood || 'Boston'}</span>
-              {s.summary?.severityScore != null && (
-                <SeverityBadge score={s.summary.severityScore} />
-              )}
-            </Link>
+            <span className="search-box__name">
+              <MatchHighlight text={s.name} query={typed} />
+            </span>
+            <span className="search-box__hood">{s.neighborhood || 'Boston'}</span>
+            {s.summary?.severityScore != null && <SeverityBadge score={s.summary.severityScore} />}
           </li>
         ))}
       </ul>
