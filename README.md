@@ -4,8 +4,9 @@
 
 Boston publishes every restaurant health inspection, but the data is buried in cryptic violation
 codes. **Back of House** turns it into plain-English kitchen reports with a severity score and a
-trajectory (Improving, Steady, Slipping), a personal visit log, and "Where are we eating?" group
-polls with a side-by-side kitchen comparison.
+trajectory (Improving, Steady, Slipping), a city-wide Insights page, a personal visit log with a
+food passport, "Where are we eating?" group polls with a side-by-side kitchen comparison, and
+private My Spots lists.
 
 - **Authors:** Harshitha Seetharaman, Ayush Nimeshkumar Patel
 - **Class:** [CS5610 Web Development, Northeastern University](https://johnguerra.co/classes/webDevelopment_fall_2026/index.html)
@@ -26,7 +27,7 @@ help groups agree on a place everyone trusts.
 
 ## Screenshot
 
-![Back of House home page](docs/mockups/home.png)
+![Back of House home page: a night map of Boston with every kitchen coloured by its latest inspection](docs/mockups/screenshot.png)
 
 ## Tech stack
 
@@ -65,7 +66,8 @@ npm start       # Express serves the API and the React build on PORT
 The live demo runs on Render as one web service: Express serves the API and the React build.
 [`render.yaml`](render.yaml) records its setup, so it can be recreated with **New → Blueprint**:
 pick this repo, then fill in `MONGODB_URI`, `APP_URL` (the Render URL) and, for real emails,
-`BREVO_API_KEY` and `MAIL_FROM`. `SESSION_SECRET` is generated for you. Run `npm run seed` once
+`BREVO_API_KEY` and `MAIL_FROM`, and optionally `GOOGLE_PLACES_API_KEY`. `SESSION_SECRET` is
+generated for you. Run `npm run seed` once
 against the production database.
 
 ### Scripts (run from the repo root)
@@ -81,6 +83,7 @@ against the production database.
 | `npm run check`            | Lint + Prettier check + unit tests                 |
 | `npm test`                 | Unit tests (no database needed; runs in CI)        |
 | `npm run test:integration` | API tests against a separate MongoDB test database |
+| `npm run benchmark`        | Load-test the public API                           |
 
 ## How to use
 
@@ -90,7 +93,8 @@ against the production database.
    Google rating, price and recent reviews beside what the inspectors found.
 2. **Insights** (`/insights`, "Boston at a glance"): city-wide numbers, neighborhoods ranked
    against the Boston average, inspections over time and the most-cited problems.
-3. **Sign up** with your email; we send a six-digit code to confirm it.
+3. **Sign up** with your email and a password of 10+ characters (mixed case, a number and a
+   symbol); we send a six-digit code to confirm the email.
 4. **Visit Log**: log a meal with a rating and notes. Each visit records what the kitchen's last
    inspection looked like on that day. Writing a review stamps that neighborhood in your food
    passport.
@@ -101,8 +105,8 @@ against the production database.
    kitchen score next to it.
 
 A short guided tour runs on the first visit (**Take the tour** in the footer restarts it), and
-Group Picks and My Spots each open with a **How it works** panel. The **Dark mode** button in the
-menu switches between the day and night themes. The whole app works with the keyboard alone: Tab
+Group Picks and My Spots each open with a **How it works** panel. The sun/moon button in the menu
+switches between the day and night themes (it starts from your system setting). The whole app works with the keyboard alone: Tab
 through it, use Enter or Space on buttons, and use **Skip to content** to jump past the menu.
 
 ## Design, accessibility and usability
@@ -111,10 +115,11 @@ The final iteration focused on design, accessibility and usability. Details are 
 [docs/DESIGN.md](docs/DESIGN.md).
 
 - **Design** ([§5](docs/DESIGN.md#5-visual-design-system)): the main answer sits top-left on
-  every page, spacing follows one scale, blue is for approve, white/grey for cancel, red for
-  delete, and severity colours only carry meaning. Fraunces headings are paired with Inter text.
-- **Accessibility** ([§6](docs/DESIGN.md#6-accessibility)): checked with axe-core on every route,
-  signed in and out. Semantic HTML, one `h1` per page, labelled inputs, focus moved into forms
+  every page, spacing follows one scale, copper is for approve, outlined for cancel, red for
+  delete, and severity colours only carry meaning, in day and night themes. Fraunces headings are
+  paired with Inter text.
+- **Accessibility** ([§6](docs/DESIGN.md#6-accessibility)): axe-core reports no violations on any
+  route, signed in and out, in both themes. Semantic HTML, one `h1` per page, labelled inputs, focus moved into forms
   and confirms, and live announcements after saves and deletes.
 - **Usability** ([§7](docs/DESIGN.md#7-usability-study)): moderated think-aloud sessions with
   three participants per author. Each finding is listed with its priority and the change it led
@@ -125,7 +130,8 @@ The final iteration focused on design, accessibility and usability. Details are 
 ```
 Back_of_House/
 ├── backend/                  Express API (own package.json)
-│   ├── scripts/              Data seeding (Analyze Boston → MongoDB)
+│   ├── scripts/              Data seeding (Analyze Boston → MongoDB), map shapes, benchmark
+│   ├── test/                 unit and integration tests (Node test runner)
 │   └── src/
 │       ├── config/           env, Passport, sessions
 │       ├── db/               connection, collection names, index registry
@@ -136,14 +142,15 @@ Back_of_House/
 │       ├── app.js            builds the Express app
 │       └── server.js         entry point
 ├── frontend/                 React app (own package.json)
+│   ├── test/                 unit tests
 │   └── src/
 │       ├── api/              Fetch wrappers, one file per feature
 │       ├── components/       shared components (Layout, NavBar, badges…)
-│       ├── context/ hooks/   auth state, reusable hooks
-│       ├── features/         intro · auth · restaurants · visits (H) · polls · spots (A)
-│       ├── pages/            Home, Not Found
+│       ├── context/ hooks/   auth and theme state, reusable hooks
+│       ├── features/         intro · auth · restaurants · insights · visits (H) · polls · spots (A)
+│       ├── pages/            Not Found
 │       └── styles/           design tokens + global styles
-└── docs/                     design document, project plan, mockups
+└── docs/                     design document, engineering notes, project plan, mockups
 ```
 
 See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) for the work split, data model and API contract,
