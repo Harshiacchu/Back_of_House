@@ -14,7 +14,8 @@ const FRONTEND_DIST = path.resolve(import.meta.dirname, '../../frontend/dist');
 export function createApp() {
   const app = express();
 
-  if (env.isProduction) app.set('trust proxy', 1);
+  // Behind the host's proxy: read the visitor's real IP (for rate limits) and HTTPS state.
+  if (env.isHosted) app.set('trust proxy', 1);
   app.disable('x-powered-by');
 
   app.use('/api', requestLog);
