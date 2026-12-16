@@ -1,0 +1,76 @@
+.trend-split {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.trend-split__bar {
+  display: flex;
+  gap: 2px;
+  height: 28px;
+}
+
+.trend-split__part {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.trend-split__part--improving {
+  background: var(--color-trend-improving);
+  color: var(--color-on-solid);
+}
+
+.trend-split__part--steady {
+  background: var(--color-border);
+  color: var(--color-text);
+}
+
+.trend-split__part--slipping {
+  background: var(--color-trend-slipping);
+  color: var(--color-on-solid);
+}
+
+/* "New" has no colour of its own, so an outline keeps the segment and its legend swatch
+   visible (3:1 or better) on the card in both themes. */
+.trend-split__part--new {
+  background: var(--color-bg-alt);
+  box-shadow: inset 0 0 0 1px var(--color-text-tertiary);
+  color: var(--color-text-secondary);
+}
+
+.trend-split__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.trend-split__legend strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.trend-split__swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  padding: 0;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+
+.trend-split__note {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}

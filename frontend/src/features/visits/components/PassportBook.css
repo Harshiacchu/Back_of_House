@@ -1,0 +1,125 @@
+/* An open passport on a dark leather cover: two paper pages with a faint security pattern. */
+.passport {
+  margin: var(--space-4) 0;
+}
+
+.passport__spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 10px;
+  border-radius: 18px;
+  background: radial-gradient(120% 90% at 30% 20%, #23344d, #13203a 60%, #0d1729), #13203a;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 6%),
+    inset 0 0 0 6px rgb(0 0 0 / 18%),
+    0 24px 40px -18px rgb(10 20 40 / 55%);
+}
+
+.passport__page {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-height: 420px;
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  background:
+    repeating-radial-gradient(circle at 50% 120%, transparent 0 7px, rgb(120 140 170 / 7%) 7px 8px),
+    linear-gradient(180deg, #f6f1e6, #efe8da);
+  color: #2b2620;
+}
+
+/* Gutter shading where the pages meet the spine. */
+.passport__page--left {
+  border-radius: 10px 2px 2px 10px;
+  box-shadow: inset -22px 0 26px -18px rgb(70 50 30 / 35%);
+}
+
+.passport__page--right {
+  border-radius: 2px 10px 10px 2px;
+  box-shadow: inset 22px 0 26px -18px rgb(70 50 30 / 35%);
+}
+
+.passport__kicker {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6b6152;
+}
+
+.passport__title {
+  font-family: var(--font-noir);
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.passport__count {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: #5c5346;
+}
+
+.passport__stamps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.passport__stamp,
+.passport__slot {
+  display: grid;
+  place-items: center;
+  min-height: 140px;
+}
+
+.passport__slot {
+  margin: 10px;
+  border: 1.5px dashed rgb(110 95 70 / 22%);
+  border-radius: 12px;
+}
+
+.passport__how {
+  font-size: 0.8rem;
+  color: #6b6152;
+}
+
+.passport__seals {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--space-4) var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+/* Machine-readable zone along the bottom, as on a real passport photo page. */
+.passport__mrz {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-3);
+  left: var(--space-4);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+  color: rgb(60 50 40 / 45%);
+}
+
+@media (width < 760px) {
+  .passport__spread {
+    grid-template-columns: 1fr;
+  }
+
+  .passport__page--left,
+  .passport__page--right {
+    border-radius: 10px;
+    box-shadow: none;
+  }
+
+  .passport__page--left {
+    margin-bottom: 8px;
+  }
+}

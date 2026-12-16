@@ -1,13 +1,17 @@
+import { logger } from '../lib/logger.js';
+
 export function apiNotFound(req, res) {
   res.status(404).json({ error: `No API route for ${req.method} ${req.originalUrl}` });
 }
 
-export function errorHandler(err, _req, res, _next) {
+export function errorHandler(err, req, res, _next) {
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ error: 'Request body is not valid JSON' });
   }
   const status = err.status && err.status < 500 ? err.status : 500;
-  if (status === 500) console.error(err);
+  if (status === 500) {
+    logger.error('unhandled error', { requestId: req.id, error: err.message, stack: err.stack });
+  }
   const body = { error: status === 500 ? 'Internal server error' : err.message };
   if (err.details) body.details = err.details;
   return res.status(status).json(body);

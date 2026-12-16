@@ -1,0 +1,38 @@
+.insights {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.insights__section {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+  padding: clamp(20px, 4vw, 40px);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.insights__head {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.insights__head h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.insights__head p {
+  color: var(--color-text-secondary);
+}
+
+.insights__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+.insights__cta {
+  justify-self: center;
+  padding: var(--space-4) 0;
+}

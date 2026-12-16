@@ -23,7 +23,12 @@ export default function DecodeSection() {
             into a sentence a human can read.
           </p>
           <figure className="decode__photo">
-            <img src={cooks1930} alt="Two cooks in white uniforms at a restaurant stove, 1930" />
+            <img
+              src={cooks1930}
+              alt="Two cooks in white uniforms at a restaurant stove, 1930"
+              loading="lazy"
+              decoding="async"
+            />
             <figcaption>
               Kitchens have been inspected for a century. The paperwork shows it.
             </figcaption>

@@ -40,6 +40,12 @@ export const visitShape = PropTypes.shape({
     _id: PropTypes.string.isRequired,
     name: PropTypes.string.isRequired,
     neighborhood: PropTypes.string,
+    // The kitchen as it is today, so the log can flag places that have slipped since.
+    summary: PropTypes.shape({
+      severityScore: PropTypes.number,
+      trajectory: PropTypes.oneOf(TRAJECTORIES),
+      lastInspectionDate: PropTypes.string,
+    }),
   }).isRequired,
   visitDate: PropTypes.string.isRequired,
   dish: PropTypes.string,

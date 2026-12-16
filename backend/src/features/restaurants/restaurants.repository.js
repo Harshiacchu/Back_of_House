@@ -1,6 +1,7 @@
 import { ObjectId } from 'mongodb';
 
 import { SORTS, afterCursor, encodeCursor, nameFilter } from './search.js';
+import { isGoogleEnabled } from '../../config/env.js';
 import { getDb } from '../../db/connection.js';
 import { COLLECTIONS } from '../../db/collections.js';
 
@@ -96,7 +97,8 @@ export async function findReport(id) {
     .find({ restaurantId: id }, { projection: { restaurantId: 0, licenseNo: 0 } })
     .sort({ date: -1 })
     .toArray();
-  return { restaurant, inspections: history };
+  // googleReviews tells the page whether to ask for Google ratings at all.
+  return { restaurant, inspections: history, googleReviews: isGoogleEnabled };
 }
 
 export function exists(id) {

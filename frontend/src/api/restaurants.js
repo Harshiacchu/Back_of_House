@@ -17,3 +17,9 @@ export const getNeighborhoods = (signal) => request('/restaurants/neighborhoods'
 
 // GET /api/restaurants/:id -> { restaurant, inspections: [inspection] } (newest first)
 export const getRestaurant = (id, signal) => request(`/restaurants/${id}`, { signal });
+
+// GET /api/restaurants/insights -> { asOf, city, neighborhoods, quarters, pastYear }
+export const getInsights = (signal) => request('/restaurants/insights', { signal });
+
+// GET /api/restaurants/:id/google -> { status: 'ok' | 'disabled' | 'not_found' | 'busy' | 'unavailable', place? }
+export const getGoogleSummary = (id, signal) => request(`/restaurants/${id}/google`, { signal });

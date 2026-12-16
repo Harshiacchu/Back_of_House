@@ -15,6 +15,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
+  color: var(--color-text);
   font-size: 1rem;
 }
 
@@ -26,6 +27,7 @@
 
 .restaurant-picker__results {
   display: grid;
+  gap: 2px;
   margin: 0;
   padding: 6px;
   border: 1px solid var(--color-hairline);
@@ -47,10 +49,18 @@
   background: transparent;
   text-align: left;
   align-items: center;
+  cursor: pointer;
 }
 
-.restaurant-picker__option:hover {
+.restaurant-picker__results[hidden] {
+  display: none;
+}
+
+/* The option picked by the arrow keys (or under the pointer) gets a tint and an edge bar,
+   so the choice is not shown by colour alone. */
+.restaurant-picker__option[aria-selected='true'] {
   background: var(--color-bg-alt);
+  box-shadow: inset 3px 0 0 var(--color-accent);
 }
 
 .restaurant-picker__option strong {
@@ -63,7 +73,8 @@
 }
 
 .restaurant-picker__hint {
-  padding: 10px 12px;
+  padding: 4px 2px;
+  font-size: 0.9rem;
   color: var(--color-text-secondary);
 }
 

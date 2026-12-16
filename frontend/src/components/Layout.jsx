@@ -1,7 +1,9 @@
-import { useEffect } from 'react';
+import { Suspense, useEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigationType } from 'react-router-dom';
 
+import LoadingState from './LoadingState.jsx';
 import NavBar from './NavBar.jsx';
+import { prefetchPage } from '../pageLoaders.js';
 import './Layout.css';
 
 // Pages that draw edge to edge (no centred content column).
@@ -17,6 +19,49 @@ export default function Layout() {
     if (navigationType !== 'POP') window.scrollTo(0, 0);
   }, [pathname, navigationType]);
 
+  // After moving to another page, focus its main heading: screen readers announce the new
+  // page, and Tab carries on from there instead of from the link that was clicked. A page
+  // that already put focus inside itself (an opened form, say) keeps it. Lazy pages and
+  // pages that fetch before showing their title get up to two seconds to render it.
+  const firstPage = useRef(true);
+  useEffect(() => {
+    if (firstPage.current) {
+      firstPage.current = false;
+      return undefined;
+    }
+    let tries = 0;
+    let timer;
+    const focusHeading = () => {
+      const main = document.getElementById('main');
+      const active = document.activeElement;
+      if (!main || (main.contains(active) && active !== main)) return;
+      const heading = main.querySelector('h1');
+      if (!heading) {
+        tries += 1;
+        if (tries < 40) timer = setTimeout(focusHeading, 50);
+        return;
+      }
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+    };
+    timer = setTimeout(focusHeading, 0);
+    return () => clearTimeout(timer);
+  }, [pathname]);
+
+  // Prefetch a page's code when a pointer rests on, or keyboard focus reaches, a link to it.
+  useEffect(() => {
+    const onIntent = (event) => {
+      const link = event.target.closest?.('a[href^="/"]');
+      if (link) prefetchPage(link.getAttribute('href'));
+    };
+    document.addEventListener('pointerover', onIntent, { passive: true });
+    document.addEventListener('focusin', onIntent);
+    return () => {
+      document.removeEventListener('pointerover', onIntent);
+      document.removeEventListener('focusin', onIntent);
+    };
+  }, []);
+
   return (
     <div className={fullBleed ? 'layout' : 'layout layout--app'}>
       <a className="layout__skip" href="#main">
@@ -24,7 +69,9 @@ export default function Layout() {
       </a>
       <NavBar />
       <main id="main" className={fullBleed ? 'layout__main--bleed' : 'layout__main'}>
-        <Outlet />
+        <Suspense fallback={<LoadingState label="Loading page…" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <footer className="layout__footer">
         <div className="layout__footer-inner">

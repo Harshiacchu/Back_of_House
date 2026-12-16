@@ -14,7 +14,10 @@ export default function TasteMap({ visits, quadrant, selectedId, onSelect }) {
     <figure className="taste-map">
       <figcaption className="taste-map__caption">
         <span className="taste-map__eyebrow">Taste × Kitchen</span>
-        <span>Each dot is a meal. Pick one to jump to it in your log.</span>
+        <span>
+          Each dot is a meal: your rating runs left to right, and how clean the kitchen was that day
+          runs top to bottom. Only you can see this. Pick a dot to jump to it in your log.
+        </span>
       </figcaption>
 
       <div className="taste-map__plot">

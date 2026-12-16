@@ -5,7 +5,16 @@ import { PAGE_SIZES, SORT_OPTIONS } from '../searchOptions.js';
 import SearchBox from './SearchBox.jsx';
 import './RestaurantFilters.css';
 
-const TRENDS = ['All', ...TRAJECTORIES];
+const HINTS = {
+  Improving: 'getting cleaner over time',
+  Steady: 'about the same over time',
+  Slipping: 'getting worse over time',
+};
+const ARROWS = { Improving: '↗', Steady: '→', Slipping: '↘' };
+const TRENDS = [
+  { value: '', label: 'All' },
+  ...TRAJECTORIES.map((t) => ({ value: t, label: t, hint: HINTS[t] })),
+];
 
 export default function RestaurantFilters({
   query,
@@ -16,13 +25,23 @@ export default function RestaurantFilters({
   size,
   neighborhoods,
   onChange,
+  onSubmit,
 }) {
   return (
-    <form className="restaurant-filters" role="search" onSubmit={(e) => e.preventDefault()}>
-      <div className="restaurant-filters__row">
-        <div className="restaurant-filters__query">
-          <SearchBox value={query} neighborhood={neighborhood} onChange={onQueryChange} />
-        </div>
+    <form
+      className="restaurant-filters"
+      role="search"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit?.();
+      }}
+    >
+      <div className="restaurant-filters__query">
+        <SearchBox value={query} onChange={onQueryChange} neighborhood={neighborhood} />
+      </div>
+
+      {/* Where and which way: the two filters people use to answer "is it getting cleaner?" */}
+      <div className="restaurant-filters__row restaurant-filters__row--main">
         <label className="restaurant-filters__field restaurant-filters__hood">
           <span className="restaurant-filters__label">Neighborhood</span>
           <span className="restaurant-filters__select">
@@ -39,29 +58,37 @@ export default function RestaurantFilters({
             </select>
           </span>
         </label>
-      </div>
 
-      <div className="restaurant-filters__row">
-        <fieldset className="restaurant-filters__group">
+        <fieldset className="restaurant-filters__group restaurant-filters__trend">
           <legend>Trajectory</legend>
           <div className="restaurant-filters__toggle">
-            {TRENDS.map((option) => {
-              const value = option === 'All' ? '' : option;
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  aria-pressed={trajectory === value}
-                  className="restaurant-filters__chip"
-                  onClick={() => onChange({ trajectory: value })}
-                >
-                  {option}
-                </button>
-              );
-            })}
+            {TRENDS.map(({ value, label, hint }) => (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={trajectory === value}
+                className={`restaurant-filters__chip restaurant-filters__chip--${label.toLowerCase()}`}
+                onClick={() => onChange({ trajectory: value })}
+              >
+                {ARROWS[label] && (
+                  <span className="restaurant-filters__arrow" aria-hidden="true">
+                    {ARROWS[label]}
+                  </span>
+                )}
+                {label}
+                {hint && <span className="visually-hidden">, {hint}</span>}
+              </button>
+            ))}
           </div>
+          <p className="restaurant-filters__hint" aria-hidden="true">
+            {trajectory
+              ? `Showing kitchens ${HINTS[trajectory]}.`
+              : 'Tip: Improving means the kitchen is getting cleaner.'}
+          </p>
         </fieldset>
+      </div>
 
+      <div className="restaurant-filters__row restaurant-filters__row--quiet">
         <label className="restaurant-filters__field restaurant-filters__sort">
           <span className="restaurant-filters__label">Sort by</span>
           <span className="restaurant-filters__select">
@@ -105,4 +132,5 @@ RestaurantFilters.propTypes = {
   size: PropTypes.number.isRequired,
   neighborhoods: PropTypes.arrayOf(PropTypes.string).isRequired,
   onChange: PropTypes.func.isRequired,
+  onSubmit: PropTypes.func,
 };

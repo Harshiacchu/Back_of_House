@@ -1,0 +1,134 @@
+.city-trend {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.city-trend__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.city-trend__toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 980px;
+  background: var(--color-bg-alt);
+}
+
+.city-trend__toggle button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 980px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.city-trend__toggle button[aria-pressed='true'] {
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow);
+}
+
+.city-trend__readout {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+}
+
+.city-trend__readout strong {
+  font-size: 1.4rem;
+  color: var(--color-text);
+}
+
+.city-trend__chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.city-trend__grid {
+  stroke: var(--color-hairline);
+  stroke-width: 1;
+}
+
+.city-trend__tick {
+  font-size: 12px;
+  fill: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.city-trend__cross {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.city-trend__line {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.city-trend__line--partial {
+  stroke-dasharray: 6 4;
+}
+
+.city-trend__dot {
+  fill: var(--color-accent);
+  stroke: var(--color-surface);
+  stroke-width: 2;
+}
+
+.city-trend__dot--partial {
+  fill: var(--color-surface);
+  stroke: var(--color-accent);
+}
+
+.city-trend__hit {
+  fill: transparent;
+}
+
+.city-trend__caption {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.city-trend__table summary {
+  min-height: var(--tap);
+  padding: 10px 0;
+  color: var(--color-link);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.city-trend__table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.city-trend__table th,
+.city-trend__table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-hairline);
+  text-align: right;
+}
+
+.city-trend__table th:first-child {
+  text-align: left;
+}
+
+.city-trend__table thead th {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}

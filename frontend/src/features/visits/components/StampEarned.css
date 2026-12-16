@@ -1,0 +1,128 @@
+.stamp-earned {
+  position: fixed;
+  bottom: var(--space-4);
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: min(calc(100% - 2rem), 520px);
+  padding: var(--space-3) var(--space-5) var(--space-3) var(--space-3);
+  border-radius: 20px;
+  background: #13203a;
+  color: #f3ede2;
+  box-shadow: 0 24px 50px -12px rgb(0 0 0 / 50%);
+  transform: translateX(-50%);
+  animation: stamp-earned-in 0.35s ease-out both;
+}
+
+.stamp-earned__page {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 150px;
+  height: 150px;
+  border-radius: 12px;
+  background:
+    repeating-radial-gradient(circle at 50% 120%, transparent 0 7px, rgb(120 140 170 / 8%) 7px 8px),
+    #f4eee2;
+}
+
+/* The thud: arrives big and light, lands with a small bounce, the page shakes once. */
+.stamp-earned__stamp {
+  animation: stamp-earned-thud 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) 0.25s both;
+}
+
+.stamp-earned__page {
+  animation: stamp-earned-shake 0.25s ease-out 0.62s;
+}
+
+.stamp-earned__kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(243 237 226 / 65%);
+}
+
+.stamp-earned__title {
+  margin-top: 0.2rem;
+  font-family: var(--font-noir);
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.stamp-earned__detail {
+  margin-top: 0.3rem;
+  font-size: 0.88rem;
+  color: rgb(243 237 226 / 78%);
+}
+
+.stamp-earned__link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-weight: 600;
+  color: #d8c8b0;
+}
+
+.stamp-earned__close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: rgb(243 237 226 / 75%);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.stamp-earned__close:hover {
+  background: rgb(243 237 226 / 10%);
+}
+
+@keyframes stamp-earned-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 24px);
+  }
+}
+
+@keyframes stamp-earned-thud {
+  from {
+    opacity: 0;
+    transform: scale(1.9) rotate(calc(var(--stamp-tilt, 0deg) - 14deg));
+  }
+
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes stamp-earned-shake {
+  30% {
+    transform: translateY(2px) scale(0.985);
+  }
+}
+
+@media (width < 520px) {
+  .stamp-earned__page {
+    width: 104px;
+    height: 104px;
+  }
+
+  .stamp-earned__page svg {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-earned,
+  .stamp-earned__stamp,
+  .stamp-earned__page {
+    animation: none;
+  }
+}

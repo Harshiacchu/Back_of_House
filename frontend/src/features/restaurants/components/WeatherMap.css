@@ -29,12 +29,12 @@
 }
 
 .weather-map__place:hover {
-  color: var(--color-accent);
+  color: var(--color-link);
 }
 
 .weather-map__place[aria-pressed='true'] {
   background: var(--color-text);
-  color: var(--color-text-inverse);
+  color: var(--color-bg);
   text-shadow: none;
 }
 

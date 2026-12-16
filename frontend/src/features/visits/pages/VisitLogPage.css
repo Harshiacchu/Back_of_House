@@ -39,3 +39,15 @@
 .visit-log__none {
   color: var(--color-text-secondary);
 }
+
+.visit-log__more {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.visit-log__more-count {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}

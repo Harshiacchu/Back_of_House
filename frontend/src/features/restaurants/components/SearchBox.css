@@ -45,7 +45,7 @@
   list-style: none;
 }
 
-.search-box__link {
+.search-box__option {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
@@ -56,12 +56,14 @@
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   color: var(--color-text);
+  cursor: pointer;
 }
 
-.search-box__link:hover,
-.search-box__option[aria-selected='true'] .search-box__link {
+/* The option picked by the arrow keys (or under the pointer): a tint plus an edge bar, so
+   the choice is not shown by colour alone. */
+.search-box__option[aria-selected='true'] {
   background: var(--color-bg-alt);
-  text-decoration: none;
+  box-shadow: inset 3px 0 0 var(--color-accent);
 }
 
 .search-box__name {
@@ -74,7 +76,7 @@
 
 .search-box__name mark {
   background: none;
-  color: var(--color-accent);
+  color: var(--color-link);
 }
 
 .search-box__hood {
@@ -83,6 +85,6 @@
   color: var(--color-text-secondary);
 }
 
-.search-box__link .severity-badge {
+.search-box__option .severity-badge {
   grid-area: badge;
 }

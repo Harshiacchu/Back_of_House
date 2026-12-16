@@ -38,6 +38,19 @@ Re-run with `npm run seed`, or `npm run seed -- --refresh` to download fresh dat
 
 _(Write here when you need something changed in Ayush's files. He makes the change.)_
 
+- **CI: run the tests.** `.github/workflows/ci.yml` (yours): after `npm run format:check`, add
+  `- run: npm test`. It needs no database or secrets (37 unit tests, about a second). The
+  integration tests (`npm run test:integration`) need MongoDB, so they stay local for now.
+
+- **Final iteration (usability fixes), please add to the README and DESIGN.md:**
+  - README features: the new **Insights** page (`/insights`, “Boston at a glance”) and the
+    **What diners say** section on each kitchen report (Google rating, price and reviews).
+  - README setup: the optional `GOOGLE_PLACES_API_KEY` (Places API (New)) and
+    `GOOGLE_PLACES_DAILY_LIMIT` in `backend/.env`; without a key the Google section is hidden.
+  - DESIGN.md typography: headings are now **Fraunces** (serif) over **Inter** body text, and
+    `--color-text-tertiary` is `#707075` (4.5:1 on the light greys) with
+    `--color-text-tertiary-on-dark` `#a1a1a6` for dark panels.
+
 - README: in the License section, add “Photos, data and fonts are under their own licenses: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).”
 - Deployment (A-7): Harshitha is deploying to Render herself, so A-7 comes off your list.
 - **Mockups for my screens (A-8 follow-up), done with your OK:** `visits.png` predated Visit Log
@@ -58,6 +71,13 @@ _(Write here when you need something changed in Ayush's files. He makes the chan
     `- **Slides:** [Google Slides](https://docs.google.com/presentation/d/1iMGqt6Wa3bbmrpkO99h1jIDTV9JVM1bI1avUeHUzhRQ/edit?usp=sharing)`
 
 ## Notes
+
+- Done for Ayush's requests (R-1 to R-8 in `docs/tasks/ayush.md`): R-3 `.btn--danger` style and
+  red "Yes, delete" in Visit Log; R-4 Inter first in `--font-sans` (no system font ahead of it);
+  R-5 keyboard focus in Visit Log (Delete/Keep keep focus, closing a form returns focus to the
+  button that opened it); R-6 `.visually-hidden` resets. R-1, R-2 and R-8 were already in.
+- Engineering checklist (indexes, pagination, caching, rate limits, tests, logging, code
+  splitting, benchmark): see `docs/ENGINEERING.md`.
 
 - Tested end to end (API + browser): sign-up with code, sign in/out, visits CRUD with owner
   scoping, both share cards, search and paging, polls (vote, re-vote, creator-only edit/delete)

@@ -1,0 +1,35 @@
+.city-numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.city-numbers__tile {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.city-numbers__tile dt {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.city-numbers__tile dd {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+@media (max-width: 760px) {
+  .city-numbers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

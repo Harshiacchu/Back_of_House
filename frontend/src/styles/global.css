@@ -27,7 +27,7 @@ h3 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
   line-height: 1.08;
 }
 
@@ -66,6 +66,12 @@ button:disabled {
   outline-offset: 2px;
 }
 
+/* Page headings take focus after navigation (see Layout) only so screen readers announce
+   them; they are not controls, so they get no focus ring. */
+h1[tabindex='-1']:focus {
+  outline: none;
+}
+
 code {
   font-family: var(--font-mono);
 }
@@ -75,6 +81,9 @@ code {
   width: 1px;
   height: 1px;
   overflow: hidden;
+  margin: -1px;
+  padding: 0;
+  border: 0;
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
@@ -114,10 +123,11 @@ code {
   background: var(--color-accent-hover);
 }
 
+/* The link blue keeps 4.5:1 on both white and the light grey page background. */
 .btn--secondary {
-  border-color: var(--color-accent);
+  border-color: var(--color-link);
   background: transparent;
-  color: var(--color-accent);
+  color: var(--color-link);
 }
 
 .btn--secondary:hover {
@@ -133,6 +143,16 @@ code {
 
 .btn--ghost:hover {
   border-color: var(--color-text-tertiary);
+}
+
+/* Destructive confirms are red, so they never look like Save. */
+.btn--danger {
+  background: var(--color-danger);
+  color: var(--color-on-dark);
+}
+
+.btn--danger:hover {
+  background: var(--color-danger-hover);
 }
 
 .btn--small {

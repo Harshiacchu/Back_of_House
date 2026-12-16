@@ -21,7 +21,7 @@
 .decode__title {
   font-size: clamp(3.5rem, 9vw, 6.5rem);
   font-weight: 700;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.015em;
   line-height: 1;
 }
 

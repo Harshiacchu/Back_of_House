@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import RatingInput from './RatingInput.jsx';
 import ErrorMessage from '../../../components/ErrorMessage.jsx';
@@ -20,12 +20,35 @@ function initialState(visit, restaurant) {
   };
 }
 
+// What a review here will add to the food passport.
+function reviewHint(hood, stampedHoods) {
+  if (!hood) return 'Writing a review earns a neighborhood stamp in your food passport.';
+  if (stampedHoods.includes(hood)) {
+    return `You already have the ${hood} stamp; this review still counts toward your seals.`;
+  }
+  return `Writing a review stamps ${hood} in your food passport.`;
+}
+
 // Create or edit a visit. onSubmit receives the API body; onCancel closes the form.
-export default function VisitForm({ visit, initialRestaurant, onSubmit, onCancel }) {
+export default function VisitForm({
+  visit,
+  initialRestaurant,
+  stampedHoods = [],
+  onSubmit,
+  onCancel,
+}) {
   const [form, setForm] = useState(() => initialState(visit, initialRestaurant));
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
+  const formRef = useRef(null);
   const set = (field) => (value) => setForm((f) => ({ ...f, [field]: value }));
+
+  // Bring the form into view and put the cursor in it, so opening it is never silent.
+  useEffect(() => {
+    const form = formRef.current;
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    form.querySelector('input, textarea')?.focus({ preventScroll: true });
+  }, []);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -50,7 +73,7 @@ export default function VisitForm({ visit, initialRestaurant, onSubmit, onCancel
   }
 
   return (
-    <form className="visit-form" onSubmit={handleSubmit}>
+    <form ref={formRef} className="visit-form" onSubmit={handleSubmit}>
       <h2 className="visit-form__title">{visit ? 'Edit visit' : 'Log a visit'}</h2>
       {error && <ErrorMessage message={error} />}
 
@@ -81,13 +104,17 @@ export default function VisitForm({ visit, initialRestaurant, onSubmit, onCancel
       <RatingInput name="rating" value={form.rating} onChange={set('rating')} />
 
       <label className="field">
-        Notes
+        Your review
         <textarea
           maxLength={1000}
-          placeholder="Anything worth remembering?"
+          placeholder="How was it? What would you tell a friend?"
+          aria-describedby="visit-review-hint"
           value={form.notes}
           onChange={(e) => set('notes')(e.target.value)}
         />
+        <span id="visit-review-hint" className="visit-form__hint">
+          {reviewHint(form.restaurant?.neighborhood, stampedHoods)}
+        </span>
       </label>
 
       <div className="visit-form__actions">
@@ -107,7 +134,9 @@ VisitForm.propTypes = {
   initialRestaurant: PropTypes.shape({
     _id: PropTypes.string.isRequired,
     name: PropTypes.string.isRequired,
+    neighborhood: PropTypes.string,
   }),
+  stampedHoods: PropTypes.arrayOf(PropTypes.string),
   onSubmit: PropTypes.func.isRequired,
   onCancel: PropTypes.func.isRequired,
 };

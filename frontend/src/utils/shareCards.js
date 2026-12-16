@@ -107,7 +107,7 @@ export async function drawKitchenCard({ restaurant, inspections }) {
   const seriousThisYear = seriousInPastYear(inspections);
 
   const ink = token('color-text-inverse');
-  const soft = token('color-text-tertiary');
+  const soft = token('color-text-tertiary-on-dark');
   roundRect(ctx, 0, 0, WIDTH, HEIGHT, 0, token('color-surface-dark'));
   eyebrow(ctx, font, 'Kitchen report', soft);
 

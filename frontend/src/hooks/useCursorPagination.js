@@ -1,37 +1,57 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
+import { useLocation, useSearchParams } from 'react-router-dom';
 
-const FIRST_PAGE = { stack: [], total: null };
+// URL keys owned by pagination. Any filter change should drop them to start again at page 1.
+export const PAGE_KEYS = ['page', 'cursor'];
 
-// Client side of keyset pagination. Keeps the cursors of the pages already visited so Previous
-// needs no extra API, and the total from page 1 so later pages can skip the count query.
-// Changing `resetKey` (e.g. the filters) starts again at page 1.
-export function useCursorPagination(resetKey) {
-  const [state, setState] = useState({ key: resetKey, ...FIRST_PAGE });
-  const current = state.key === resetKey ? state : FIRST_PAGE;
+// Client side of keyset pagination, kept in the URL (?page=3&cursor=…) so Back, Forward,
+// refresh and shared links all land on the same page. History state remembers the cursors of
+// the pages before this one (so Previous is exact without another API) and the total counted
+// on page 1. A shared link has no history state: there Previous goes back to the first page.
+export function useCursorPagination() {
+  const [params, setParams] = useSearchParams();
+  const location = useLocation();
+  const cursor = params.get('cursor') || null;
+  const page = cursor ? Math.max(2, Number.parseInt(params.get('page'), 10) || 2) : 1;
+  const saved = location.state?.pagination;
+  const stack = cursor && saved?.stack?.at(-1) === cursor ? saved.stack : [cursor].filter(Boolean);
+  const knownTotal = Number.isFinite(saved?.total) ? saved.total : null;
+  const exactPrevious = page <= 2 || stack.length >= 2;
+
+  const go = useCallback(
+    (nextStack, nextPage, total) =>
+      setParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (nextStack.length) {
+            next.set('page', String(nextPage));
+            next.set('cursor', nextStack.at(-1));
+          } else {
+            PAGE_KEYS.forEach((key) => next.delete(key));
+          }
+          return next;
+        },
+        { state: { pagination: { stack: nextStack, total } } },
+      ),
+    [setParams],
+  );
 
   const next = useCallback(
-    (cursor, total) =>
-      setState((s) => {
-        const base = s.key === resetKey ? s : FIRST_PAGE;
-        return { key: resetKey, stack: [...base.stack, cursor], total: base.total ?? total };
-      }),
-    [resetKey],
+    (nextCursor, total) => go([...stack, nextCursor], page + 1, total ?? knownTotal),
+    [go, stack, page, knownTotal],
   );
 
   const previous = useCallback(
-    () =>
-      setState((s) => {
-        const base = s.key === resetKey ? s : FIRST_PAGE;
-        return { ...base, key: resetKey, stack: base.stack.slice(0, -1) };
-      }),
-    [resetKey],
+    () => (exactPrevious ? go(stack.slice(0, -1), page - 1, knownTotal) : go([], 1, knownTotal)),
+    [go, stack, page, knownTotal, exactPrevious],
   );
 
   return {
-    cursor: current.stack.at(-1) ?? null,
-    pageIndex: current.stack.length,
-    knownTotal: current.total,
+    cursor,
+    pageIndex: page - 1,
+    knownTotal,
     next,
     previous,
+    previousLabel: exactPrevious ? 'Previous' : 'First page',
   };
 }

@@ -32,3 +32,9 @@
     grid-template-columns: 1fr;
   }
 }
+
+.visit-form__hint {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}

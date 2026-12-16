@@ -1,0 +1,48 @@
+.serious-problems {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: problem;
+}
+
+.serious-problems__item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-hairline);
+  counter-increment: problem;
+}
+
+.serious-problems__item:last-child {
+  border-bottom: 0;
+}
+
+.serious-problems__item::before {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-severity-high);
+  font-variant-numeric: tabular-nums;
+  content: counter(problem);
+}
+
+.serious-problems__text {
+  display: grid;
+  gap: 2px;
+  font-weight: 500;
+}
+
+.serious-problems__text small,
+.serious-problems__count small {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.serious-problems__count {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

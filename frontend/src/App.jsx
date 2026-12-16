@@ -1,18 +1,24 @@
+import { lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
 
 import Layout from './components/Layout.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
-import LoginPage from './features/auth/pages/LoginPage.jsx';
-import RegisterPage from './features/auth/pages/RegisterPage.jsx';
-import VerifyPage from './features/auth/pages/VerifyPage.jsx';
 import IntroPage from './features/intro/pages/IntroPage.jsx';
-import PollDetailPage from './features/polls/pages/PollDetailPage.jsx';
-import PollsPage from './features/polls/pages/PollsPage.jsx';
-import RestaurantDetailPage from './features/restaurants/pages/RestaurantDetailPage.jsx';
-import RestaurantsPage from './features/restaurants/pages/RestaurantsPage.jsx';
-import SpotsPage from './features/spots/pages/SpotsPage.jsx';
-import VisitLogPage from './features/visits/pages/VisitLogPage.jsx';
+import { pages } from './pageLoaders.js';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+
+// The home page ships in the main bundle; every other page is its own chunk, loaded the first
+// time someone opens it (and prefetched when they point at a link to it; see pageLoaders.js).
+const LoginPage = lazy(pages.login);
+const RegisterPage = lazy(pages.register);
+const VerifyPage = lazy(pages.verify);
+const RestaurantsPage = lazy(pages.restaurants);
+const RestaurantDetailPage = lazy(pages.restaurantDetail);
+const InsightsPage = lazy(pages.insights);
+const VisitLogPage = lazy(pages.visits);
+const PollsPage = lazy(pages.polls);
+const PollDetailPage = lazy(pages.pollDetail);
+const SpotsPage = lazy(pages.spots);
 
 export default function App() {
   return (
@@ -26,6 +32,7 @@ export default function App() {
         {/* Harshitha: Kitchen Reports (public) */}
         <Route path="restaurants" element={<RestaurantsPage />} />
         <Route path="restaurants/:id" element={<RestaurantDetailPage />} />
+        <Route path="insights" element={<InsightsPage />} />
 
         {/* Private: logged-in users only */}
         <Route element={<ProtectedRoute />}>
