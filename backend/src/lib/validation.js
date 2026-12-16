@@ -18,10 +18,6 @@ export function isIntInRange(value, min, max) {
   return Number.isInteger(value) && value >= min && value <= max;
 }
 
-export function isOneOf(value, allowed) {
-  return allowed.includes(value);
-}
-
 export function isObjectIdString(value) {
   return (
     typeof value === 'string' && ObjectId.isValid(value) && String(new ObjectId(value)) === value
@@ -32,12 +28,6 @@ export function isObjectIdString(value) {
 export function toObjectId(value, what = 'Resource') {
   if (!isObjectIdString(value)) throw notFound(what);
   return new ObjectId(value);
-}
-
-export function parseDate(value) {
-  if (value === undefined || value === null || value === '') return null;
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? undefined : date;
 }
 
 export function escapeRegex(text) {

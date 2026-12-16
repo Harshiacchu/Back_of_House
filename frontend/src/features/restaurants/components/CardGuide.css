@@ -1,5 +1,5 @@
 .card-guide {
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
 }

@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 
+import LoadingState from '../../../components/LoadingState.jsx';
 import StarRating from '../../../components/StarRating.jsx';
 import { googleVerdict } from '../googleVerdict.js';
 import { googleSummaryShape, mapsSearchUrl } from '../googleShapes.js';
@@ -34,7 +35,11 @@ export default function GoogleReviews({ restaurant, google, loading }) {
         <p>Ratings and recent reviews from Google, next to what the inspectors found.</p>
       </div>
 
-      {loading && <div className="google-reviews__loading">Loading Google reviews…</div>}
+      {loading && (
+        <div className="google-reviews__loading">
+          <LoadingState label="Fetching Google reviews…" />
+        </div>
+      )}
 
       {!loading && !place && (
         <p className="google-reviews__note">

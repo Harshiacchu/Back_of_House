@@ -21,6 +21,7 @@ export default function InspectionTimeline({ inspections, selectedId, onSelect }
         className="inspection-timeline__bars"
         role="group"
         aria-label="Inspections, oldest first"
+        data-top={top}
       >
         {oldestFirst.map((inspection, i) => {
           const newYear = i === 0 || year(inspection.date) !== year(oldestFirst[i - 1].date);

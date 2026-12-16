@@ -6,18 +6,7 @@
 // These 80 sections cover about 89% of failed violations since 2023. Anything else falls back
 // to the inspector's official description, cleaned up.
 
-export const CATEGORIES = Object.freeze({
-  pests: 'Pests',
-  temperature: 'Food temperature',
-  hygiene: 'Staff hygiene',
-  contamination: 'Contamination risk',
-  cleaning: 'Cleaning & sanitizing',
-  plumbing: 'Water & plumbing',
-  facility: 'Building & equipment',
-  management: 'Management & paperwork',
-  chemicals: 'Chemicals',
-});
-
+// Each section's category key is one of the labels in frontend/src/utils/severity.js.
 const S = (plain, category) => ({ plain, category });
 
 export const SECTIONS = Object.freeze({
